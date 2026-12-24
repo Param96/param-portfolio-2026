@@ -9,8 +9,8 @@ const experiments = [
   {
     id: "01",
     title: "AI Verify Agent",
-    description: "An intelligent educational verification infrastructure automating dataset validation through XGBoost-based workflows and scalable intelligence pipelines.",
-    status: "Active Infrastructure",
+    description: "An AI-powered prototype that helps verify cybersecurity course information, developed by the team as part of a CERT-In-backed research initiative.",
+    status: "Prototype",
     color: "#D4A373"
   },
   {

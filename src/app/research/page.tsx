@@ -40,17 +40,17 @@ export default async function CinematicResearchPage() {
     sanityFetch({ query: ALL_RESEARCH_QUERY }),
   ]);
   const fallbackContent = {
-    roleTitle: 'Lead — Data Analysis & Verification Team',
-    roleDescription: 'I lead the team that checks cybersecurity course data for an education research initiative. We design the verification workflow and build tools that compare each course record with its source.',
+    roleTitle: 'Data Verification Team Lead',
+    roleDescription: 'I served as Data Verification Team Lead in a cybersecurity course research initiative backed by CERT-In, the Indian Computer Emergency Response Team. The initiative researches, evaluates and verifies free and paid courses from different platforms and providers, across cybersecurity domains and from beginner to advanced level. The aim is more reliable course information for learners.',
     node1: {
       title: 'Structured Intelligence Systems',
       subtitle: 'Reading course records from PDFs, spreadsheets and web pages into one consistent format.',
-      content: 'Course details change often, and checking every record by hand is slow.\n\nAI Verify Agent reads course lists from PDFs and spreadsheets, opens each linked page, and extracts details such as fees, duration and institute so they can be compared field by field.'
+      content: 'The initiative covers free and paid courses from many providers, across different cybersecurity domains and from beginner to advanced level. Course details change often, and checking every record by hand is slow.\n\nAI Verify Agent, developed by the team as part of the initiative, reads course lists from PDFs and spreadsheets, opens each linked page, and extracts details such as fees, duration and institute so they can be compared field by field.'
     },
     node2: {
       title: 'AI-Assisted Validation',
-      subtitle: 'A prototype that flags course records which no longer match their source.',
-      content: 'The prototype measures how closely each record matches its web page, using text similarity and differences in fees and duration. An XGBoost classifier then suggests a status, such as valid, outdated or broken link.\n\nIt is still in development, and I have not published accuracy figures for it.',
+      subtitle: 'A prototype that flags course information that may be inaccurate, inconsistent or misleading.',
+      content: 'AI Verify Agent supports the team\'s verification work. The prototype measures how closely each record matches its web page, using text similarity and differences in fees and duration. An XGBoost classifier then suggests a status, such as valid, outdated or broken link.\n\nIt is still in development, and I have not published accuracy figures for it.',
       feature1Label: 'XGBoost Classifier',
       feature2Label: 'Text Similarity'
     }

@@ -21,7 +21,7 @@ export default function ResearchClientUI({ content }: { content: any }) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-16">
           <div className="md:col-span-4 flex flex-col gap-2">
             <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--amber)] font-inter">Operational Role</span>
-            <span className="text-xl font-medium text-[var(--text-main)]">{content.roleTitle || "Lead — Data Analysis & Verification Team"}</span>
+            <span className="text-xl font-medium text-[var(--text-main)]">{content.roleTitle || "Data Verification Team Lead"}</span>
           </div>
           
           <div className="md:col-span-8 flex flex-col gap-12">

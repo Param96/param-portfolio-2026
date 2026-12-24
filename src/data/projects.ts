@@ -18,10 +18,10 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "ai-verification-agent",
-    title: "AI-Verification-Agent",
+    title: "AI Verify Agent",
     category: "Machine Learning + Agentic AI",
     description:
-      "An intelligent AI-powered educational verification system capable of processing datasets such as Excel, CSV, and PDF files. The platform automatically scrapes educational pages concurrently and validates information using trained machine learning models and intelligent automation pipelines.",
+      "AI Verify Agent is an AI-powered educational data verification system, developed by the team behind a CERT-In-backed cybersecurity course research initiative, where I was Data Verification Team Lead. It supports the verification process by flagging course information that may be inaccurate, inconsistent or misleading. The current prototype compares course records from PDFs and spreadsheets with their web pages, using text similarity and an XGBoost classifier. In development.",
     features: [
       "Concurrent web scraping",
       "Automated educational verification",

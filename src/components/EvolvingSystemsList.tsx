@@ -19,7 +19,10 @@ export default function EvolvingSystemsList({ projects }: { projects: any[] }) {
 
   // Helper to determine simulated system status
   const getDeploymentState = (title: string) => {
-    if (title.toLowerCase().includes("jarvis") || title.toLowerCase().includes("verify")) {
+    if (title.toLowerCase().includes("verify")) {
+      return { status: "PROTOTYPE", color: "text-[#D4A373]", bg: "bg-[#D4A373]/10", border: "border-[#D4A373]/30" };
+    }
+    if (title.toLowerCase().includes("jarvis")) {
       return { status: "ACTIVE DEPLOYMENT", color: "text-[#84A98C]", bg: "bg-[#84A98C]/10", border: "border-[#84A98C]/30" };
     }
     if (title.toLowerCase().includes("pactify") || title.toLowerCase().includes("raksha")) {
@@ -46,10 +49,12 @@ export default function EvolvingSystemsList({ projects }: { projects: any[] }) {
                 <Globe className="w-5 h-5 text-[#84A98C]" />
                 <span className="font-inter uppercase tracking-widest text-[10px] text-xs uppercase tracking-widest text-[var(--text-main)] font-bold">Production</span>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1 bg-[var(--bg-page)] border border-[var(--text-main)]/10 rounded-full">
-                <div className="w-1.5 h-1.5 bg-[#84A98C] rounded-full animate-pulse" />
-                <span className="text-[9px] font-inter uppercase tracking-widest text-[10px] uppercase text-[#84A98C] tracking-wider">Live</span>
-              </div>
+              {project.liveUrl && (
+                <div className="flex items-center gap-2 px-3 py-1 bg-[var(--bg-page)] border border-[var(--text-main)]/10 rounded-full">
+                  <div className="w-1.5 h-1.5 bg-[#84A98C] rounded-full animate-pulse" />
+                  <span className="text-[9px] font-inter uppercase tracking-widest text-[10px] uppercase text-[#84A98C] tracking-wider">Live</span>
+                </div>
+              )}
             </div>
 
             <div className="flex flex-col gap-4 relative z-10 mt-12">

@@ -7,11 +7,11 @@ import React, { useRef, useState } from "react";
 
 const systems = [
   {
-    title: "AI-Verification-Agent",
+    title: "AI Verify Agent",
     category: "ML + Agentic AI",
-    description: "An advanced autonomous agent designed to verify complex datasets and execute multi-step logic workflows. Built with scalable Python microservices and fine-tuned LLM routing.",
+    description: "AI Verify Agent is an AI-powered educational data verification system, developed by the team behind a CERT-In-backed cybersecurity course research initiative, where I was Data Verification Team Lead. It supports the verification process by flagging course information that may be inaccurate, inconsistent or misleading. The current prototype compares course records from PDFs and spreadsheets with their web pages, using text similarity and an XGBoost classifier. In development.",
     icon: <Cpu className="w-5 h-5 text-[#D4A373]" />,
-    tags: ["Python", "LangChain", "FastAPI", "Agentic Workflow"],
+    tags: ["Python", "XGBoost", "FastAPI"],
     link: "#",
     github: "#",
     color: "#D4A373",

@@ -17,7 +17,7 @@
   {
     "id": "experience-certin",
     "category": "experience",
-    "text": "Leads the data analysis and verification team for a cybersecurity education research initiative that organizes and checks course information. Built AI Verify Agent, a prototype that compares course records with their web sources using text similarity, an XGBoost classifier and a language model. It is still in development."
+    "text": "Param served as Data Verification Team Lead in a cybersecurity course research initiative backed by CERT-In (Indian Computer Emergency Response Team). The initiative researches, evaluates and verifies free and paid cybersecurity courses from different providers, across domains and from beginner to advanced level. As part of it, the team developed AI Verify Agent, an AI-powered prototype that flags course information that may be inaccurate, inconsistent or misleading. The agent is in development and no accuracy figures are published. CERT-In backs the initiative; it has not certified or endorsed the agent."
   },
   {
     "id": "experience-ecell",

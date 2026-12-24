@@ -23,7 +23,7 @@ const updates = [
     matchTitle: 'AI Verify Agent',
     newTitle: 'AI Verify Agent',
     newStatus: 'In Development',
-    newDescription: 'An AI-assisted prototype that checks course records from PDFs and spreadsheets against their web sources. It compares details such as fees and duration, measures text similarity, and uses an XGBoost classifier to suggest which records are valid, outdated or broken. Built for a cybersecurity education research initiative. In development.'
+    newDescription: 'AI Verify Agent is an AI-powered educational data verification system, developed by the team behind a CERT-In-backed cybersecurity course research initiative, where I was Data Verification Team Lead. It supports the verification process by flagging course information that may be inaccurate, inconsistent or misleading. The current prototype compares course records from PDFs and spreadsheets with their web pages, using text similarity and an XGBoost classifier. In development.'
   },
   {
     matchTitle: 'Jarvis',

@@ -40,10 +40,10 @@ export default function ResearchSystems() {
             
             <div className="prose prose-p:text-[var(--text-dim)] prose-p:leading-relaxed prose-li:text-[var(--text-dim)] mb-10">
               <p>
-                Contributing to a cybersecurity education research initiative that collects, organizes, and verifies learning resources across multiple domains.
+                I served as Data Verification Team Lead in a cybersecurity course research initiative backed by CERT-In, the Indian Computer Emergency Response Team.
               </p>
               <p>
-                The initiative involves analyzing cybersecurity courses from global platforms ranging from free to paid learning ecosystems while building structured workflows for validating course information and educational datasets.
+                The initiative researches, evaluates and verifies free and paid courses from different platforms and providers, from beginner to advanced level. The aim is a more reliable course ecosystem for learners.
               </p>
               <p className="font-medium mt-6 mb-4">The overall system combines:</p>
               <ul className="space-y-2 list-none pl-0">
@@ -67,7 +67,7 @@ export default function ResearchSystems() {
             <div className="inline-flex items-center gap-3 px-4 py-2 border border-accent-sage/30 bg-[var(--bg-surface)]/50 rounded-sm transition-colors duration-1000 ease-in-out">
               <ShieldCheck className="w-4 h-4 text-[var(--moss)]" />
               <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--amber-deep)]">
-                Source-Checked Workflows
+                Backed by CERT-In
               </span>
             </div>
           </motion.div>
@@ -100,7 +100,7 @@ export default function ResearchSystems() {
               
               <div className="flex flex-wrap gap-2 mb-10">
                 {[
-                  "Cybersecurity Education Research",
+                  "CERT-In-Backed Research Initiative",
                   "Educational Intelligence Systems",
                   "AI-Assisted Verification",
                   "Cybersecurity Validation Workflows"
@@ -112,7 +112,7 @@ export default function ResearchSystems() {
               </div>
 
               <p className="text-sm text-[var(--text-dim)] leading-relaxed mb-6">
-                A cybersecurity education initiative focused on validating and organizing learning resources across multiple domains including:
+                The initiative assesses and verifies cybersecurity course information across domains including:
               </p>
 
               <div className="grid grid-cols-2 md:grid-cols-3 gap-y-3 gap-x-4 mb-12">
@@ -134,17 +134,17 @@ export default function ResearchSystems() {
                   <div className="flex items-center gap-3">
                     <Database className="w-4 h-4 text-[var(--moss)]" />
                     <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--amber-deep)] font-inter">
-                      Data Analysis &amp; Verification Team
+                      Data Verification Team Lead
                     </span>
                   </div>
                 </div>
 
                 <div className="prose prose-p:text-[var(--text-dim)] prose-p:text-sm prose-p:leading-relaxed">
                   <p>
-                    Leading the data analysis and verification team responsible for validating cybersecurity educational datasets and organizing structured course intelligence workflows.
+                    I led the team that verified cybersecurity course information and organized the educational data behind it.
                   </p>
                   <p>
-                    To support the verification process, an ML-assisted verification system called <strong>AI-Verify Agent</strong> is in development. The prototype uses text similarity and an XGBoost classifier to compare course records from PDFs and spreadsheets with their web sources.
+                    As part of the initiative, the team developed <strong>AI Verify Agent</strong>, an AI-powered system that helps identify inaccurate, inconsistent or misleading course information. It is a prototype in development, and uses text similarity and an XGBoost classifier to compare course records with their web pages.
                   </p>
                 </div>
 
@@ -156,7 +156,7 @@ export default function ResearchSystems() {
                     <ul className="space-y-2">
                       {[
                         "Verify cybersecurity course information",
-                        "Validate educational content accuracy",
+                        "Flag inconsistent course details",
                         "Analyze structured datasets",
                         "Process PDF-based information",
                         "Support scalable verification workflows",

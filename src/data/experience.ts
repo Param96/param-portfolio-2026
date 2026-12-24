@@ -54,12 +54,12 @@ export interface ResearchProject {
 export const researchProjects: ResearchProject[] = [
   {
     id: "cybersecurity-research",
-    title: "Cybersecurity Educational Intelligence System",
-    role: "Leading the Data Analysis Team",
-    roleBadge: "Research Lead — Data Analysis Team",
+    title: "Cybersecurity Course Research Initiative",
+    role: "Data Verification Team Lead",
+    roleBadge: "Data Verification Team Lead",
     category: "Cybersecurity + Data Analysis + Educational Intelligence Systems",
     description:
-      "Currently leading the data analysis team for a cybersecurity-focused research project aimed at analyzing, organizing, and verifying cybersecurity course data across multiple domains. The research focuses on building an intelligent system capable of helping learners discover and access both free and paid cybersecurity courses across various cybersecurity fields.",
+      "Served as Data Verification Team Lead in a cybersecurity course research initiative backed by CERT-In, the Indian Computer Emergency Response Team. The initiative researches, evaluates and verifies free and paid courses from different platforms and providers, across cybersecurity domains and from beginner to advanced level. The aim is more reliable course information for learners. The team developed AI Verify Agent, a prototype that supports course verification, as part of the initiative.",
     objectives: [
       "Analyze cybersecurity educational datasets",
       "Verify and validate course information",
@@ -82,7 +82,7 @@ export const researchProjects: ResearchProject[] = [
       "Penetration Testing",
     ],
     responsibilities: [
-      "Leading the data analysis team",
+      "Led the data verification team",
       "Managing educational data workflows",
       "Designing verification processes",
       "Organizing cybersecurity course datasets",
