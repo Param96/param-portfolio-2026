@@ -100,7 +100,7 @@ export default function ResearchClientUI({ content }: { content: any }) {
                           </div>
                           <div className="w-[1px] h-8 md:h-12 bg-accent-sage/30 mx-auto transition-colors duration-1000 ease-in-out" />
                           <div className="bg-[var(--bark)] text-bg-main p-4 rounded-lg flex items-center gap-4 shadow-lg shadow-[#84A98C]/20 transition-colors duration-1000 ease-in-out">
-                            <CheckCircle className="text-[var(--moss)]" /> <span className="text-sm font-medium">Structured Domain Database</span>
+                            <CheckCircle className="text-[var(--moss)]" /> <span className="text-sm font-medium">Structured Course Records</span>
                           </div>
                         </div>
                       </div>
@@ -108,7 +108,7 @@ export default function ResearchClientUI({ content }: { content: any }) {
                       {/* Right: Description */}
                       <div className="flex flex-col justify-center">
                         <span className="text-[10px] uppercase tracking-[0.3em] text-[var(--amber)] mb-6 block font-bold bg-[var(--bg-page)] px-3 py-1 border border-accent-primary/20 rounded-full w-fit transition-colors duration-1000 ease-in-out">
-                          ACTIVE PIPELINE
+                          PROTOTYPE
                         </span>
                         
                         <h3 className="text-4xl md:text-5xl font-light text-[var(--text-main)] mb-8 leading-[1.1]">
@@ -120,14 +120,18 @@ export default function ResearchClientUI({ content }: { content: any }) {
                         </div>
 
                         <div className="mt-auto grid grid-cols-2 gap-4">
-                          <div className="p-4 border border-accent-sage/20 rounded-xl bg-[var(--bg-surface)]/50 transition-colors duration-1000 ease-in-out">
-                            <span className="block text-2xl font-light text-[var(--text-main)] mb-1">{content.node1.stat1Value}</span>
-                            <span className="text-[10px] font-inter uppercase tracking-widest text-[var(--amber-deep)]">{content.node1.stat1Label}</span>
-                          </div>
-                          <div className="p-4 border border-accent-sage/20 rounded-xl bg-[var(--bg-surface)]/50 transition-colors duration-1000 ease-in-out">
-                            <span className="block text-2xl font-light text-[var(--text-main)] mb-1">{content.node1.stat2Value}</span>
-                            <span className="text-[10px] font-inter uppercase tracking-widest text-[var(--amber-deep)]">{content.node1.stat2Label}</span>
-                          </div>
+                          {content.node1.stat1Value && (
+                            <div className="p-4 border border-accent-sage/20 rounded-xl bg-[var(--bg-surface)]/50 transition-colors duration-1000 ease-in-out">
+                              <span className="block text-2xl font-light text-[var(--text-main)] mb-1">{content.node1.stat1Value}</span>
+                              <span className="text-[10px] font-inter uppercase tracking-widest text-[var(--amber-deep)]">{content.node1.stat1Label}</span>
+                            </div>
+                          )}
+                          {content.node1.stat2Value && (
+                            <div className="p-4 border border-accent-sage/20 rounded-xl bg-[var(--bg-surface)]/50 transition-colors duration-1000 ease-in-out">
+                              <span className="block text-2xl font-light text-[var(--text-main)] mb-1">{content.node1.stat2Value}</span>
+                              <span className="text-[10px] font-inter uppercase tracking-widest text-[var(--amber-deep)]">{content.node1.stat2Label}</span>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -166,7 +170,9 @@ export default function ResearchClientUI({ content }: { content: any }) {
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 z-10 w-full relative">
                             <div className="bg-[var(--bark)] text-white p-4 rounded-xl shadow-lg border border-[var(--border-line)] text-center flex flex-col justify-center items-center transition-colors duration-1000 ease-in-out"><span className="text-xs font-inter uppercase tracking-widest">XGBoost Baseline</span></div>
                             <div className="bg-[var(--bg-page)] text-[var(--text-main)] p-4 rounded-xl border border-accent-sage/30 text-center flex flex-col justify-center items-center transition-colors duration-1000 ease-in-out"><span className="text-xs font-inter uppercase tracking-widest">Heuristic Filter</span></div>
-                            <div className="col-span-2 bg-[var(--moss)] text-white p-4 rounded-xl shadow-lg border border-accent-sage/30 text-center mt-2 transition-colors duration-1000 ease-in-out"><span className="text-xs md:text-sm font-inter uppercase tracking-widest uppercase">{content.node2.confidenceScore}</span></div>
+                            {content.node2.confidenceScore && (
+                              <div className="col-span-2 bg-[var(--moss)] text-white p-4 rounded-xl shadow-lg border border-accent-sage/30 text-center mt-2 transition-colors duration-1000 ease-in-out"><span className="text-xs md:text-sm font-inter uppercase tracking-widest uppercase">{content.node2.confidenceScore}</span></div>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -174,7 +180,7 @@ export default function ResearchClientUI({ content }: { content: any }) {
                       {/* Right: Description */}
                       <div className="flex flex-col justify-center">
                         <span className="text-[10px] uppercase tracking-[0.3em] text-[var(--amber)] mb-6 block font-bold bg-[var(--bg-page)] px-3 py-1 border border-accent-primary/20 rounded-full w-fit transition-colors duration-1000 ease-in-out">
-                          ACTIVE MODEL
+                          PROTOTYPE
                         </span>
                         
                         <h3 className="text-4xl md:text-5xl font-light text-[var(--text-main)] mb-8 leading-[1.1]">

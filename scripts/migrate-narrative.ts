@@ -22,8 +22,8 @@ const updates = [
   {
     matchTitle: 'AI Verify Agent',
     newTitle: 'AI Verify Agent',
-    newStatus: 'Active Infrastructure',
-    newDescription: 'An AI-assisted verification workflow system designed to validate educational and course-related information from PDFs, datasets, web sources, and structured metadata. Built as part of a government-recognized cybersecurity educational initiative focused on organizing and validating cybersecurity learning resources across global platforms. Core Areas: XGBoost-based validation workflows, automation pipelines, intelligent verification systems, and scalable data validation.'
+    newStatus: 'In Development',
+    newDescription: 'An AI-assisted prototype that checks course records from PDFs and spreadsheets against their web sources. It compares details such as fees and duration, measures text similarity, and uses an XGBoost classifier to suggest which records are valid, outdated or broken. Built for a cybersecurity education research initiative. In development.'
   },
   {
     matchTitle: 'Jarvis',
@@ -47,7 +47,7 @@ const updates = [
     matchTitle: 'eRaksha',
     newTitle: 'eRaksha Deepfake Detection System',
     newStatus: 'Archived',
-    newDescription: 'A collaborative AI-assisted deepfake detection system developed during the IIT Delhi eRaksha Hackathon (Top 10 Finalist) focused on detecting manipulated images, videos, and audio. Focused on media authenticity analysis, AI-assisted verification, applied AI security systems, and deepfake detection workflows.'
+    newDescription: 'A team project that examines images, video and audio for signs of manipulation, with a web interface for uploading media and reviewing results. Built with PyTorch, FastAPI and React. Experimental.'
   },
   {
     matchTitle: 'drilexoil',

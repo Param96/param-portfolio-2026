@@ -777,7 +777,7 @@
   {
     "id": "project-deepfake-detection",
     "category": "project",
-    "text": "Built a deepfake detection system using a multi-model ensemble architecture: EfficientNet-B0 for spatial CNN analysis, LSTM for temporal patterns, Wav2Vec2 for audio analysis, plus frequency-domain and metadata detectors, combined via ensemble fusion.",
+    "text": "Contributed to a team deepfake detection project that examines images, video and audio for signs of manipulation. It uses PyTorch, FastAPI and React and is experimental. No accuracy figures are published for it.",
     "embedding": [
       0.01,
       0.01,
@@ -2327,7 +2327,7 @@
   {
     "id": "experience-certin",
     "category": "experience",
-    "text": "Worked on CERT-IN Verification engines. Scaled verification systems for chaotic, unstructured global educational resources. Focused on handling edge cases at scale and preventing LLM hallucinations.",
+    "text": "Leads the data analysis and verification team for a cybersecurity education research initiative that organizes and checks course information. Built AI Verify Agent, a prototype that compares course records with their web sources using text similarity, an XGBoost classifier and a language model. It is still in development.",
     "embedding": [
       0.01,
       0.01,

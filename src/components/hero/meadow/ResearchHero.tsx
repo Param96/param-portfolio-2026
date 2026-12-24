@@ -196,7 +196,7 @@ export default function ResearchHero() {
             The Ancient Library
           </h1>
           <p className="text-xl md:text-2xl text-white/90 leading-relaxed font-light drop-shadow-md">
-            Research, publications, and deep dives into AI verification, systems architecture, and scalable intelligence.
+            Notes and deep dives into AI verification, systems architecture, and scalable intelligence.
           </p>
         </div>
       </div>

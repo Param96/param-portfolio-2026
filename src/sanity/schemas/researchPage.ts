@@ -17,7 +17,7 @@ export default defineType({
       title: 'Role Description',
       type: 'text',
       description: 'The main paragraph explaining your role.',
-      initialValue: 'Tasked with designing and structuring verification workflows to process vast amounts of unstructured cybersecurity educational data. I lead the Data Analysis & Verification Team, focusing heavily on building automated pipelines to extract, route, and validate intelligence.'
+      initialValue: 'I lead the team that checks cybersecurity course data for an education research initiative. We design the verification workflow and build tools that compare each course record with its source.'
     }),
     defineField({
       name: 'node1',
@@ -25,12 +25,12 @@ export default defineType({
       type: 'object',
       fields: [
         { name: 'title', type: 'string', title: 'Title', initialValue: 'Structured Intelligence Systems' },
-        { name: 'subtitle', type: 'string', title: 'Subtitle', initialValue: 'Automated web extraction pipelines and PDF verification workflows converting raw text into scalable datasets.' },
-        { name: 'content', type: 'text', title: 'Expanded Content', initialValue: 'When dealing with thousands of unverified cybersecurity courses across multiple global platforms, manual curation fails at scale.\n\nI architected an automated extraction pipeline utilizing headless browsers and PDF parsing to constantly ingest raw educational metadata. The result is a continuously updated, fully structured intelligence database organized by core cybersecurity domains.' },
-        { name: 'stat1Value', type: 'string', title: 'Stat 1 Value', initialValue: '14+' },
-        { name: 'stat1Label', type: 'string', title: 'Stat 1 Label', initialValue: 'Global Platforms' },
-        { name: 'stat2Value', type: 'string', title: 'Stat 2 Value', initialValue: '100k+' },
-        { name: 'stat2Label', type: 'string', title: 'Stat 2 Label', initialValue: 'Nodes Validated' },
+        { name: 'subtitle', type: 'string', title: 'Subtitle', initialValue: 'Reading course records from PDFs, spreadsheets and web pages into one consistent format.' },
+        { name: 'content', type: 'text', title: 'Expanded Content', initialValue: 'Course details change often, and checking every record by hand is slow.\n\nAI Verify Agent reads course lists from PDFs and spreadsheets, opens each linked page, and extracts details such as fees, duration and institute so they can be compared field by field.' },
+        { name: 'stat1Value', type: 'string', title: 'Stat 1 Value' },
+        { name: 'stat1Label', type: 'string', title: 'Stat 1 Label' },
+        { name: 'stat2Value', type: 'string', title: 'Stat 2 Value' },
+        { name: 'stat2Label', type: 'string', title: 'Stat 2 Label' },
       ]
     }),
     defineField({
@@ -39,11 +39,11 @@ export default defineType({
       type: 'object',
       fields: [
         { name: 'title', type: 'string', title: 'Title', initialValue: 'AI-Assisted Validation' },
-        { name: 'subtitle', type: 'string', title: 'Subtitle', initialValue: 'Engineering XGBoost models and agentic workflows to validate course metadata and assess technical depth.' },
-        { name: 'content', type: 'text', title: 'Expanded Content', initialValue: 'Once structured intelligence is ingested, it must be validated for accuracy, relevance, and technical depth before being exposed to the educational platform.\n\nI engineered an XGBoost-based confidence model capable of programmatically assessing course metadata against established cybersecurity baselines, saving hundreds of hours of manual curation.' },
-        { name: 'confidenceScore', type: 'string', title: 'Confidence Score Display', initialValue: 'Confidence Score: 98.4%' },
-        { name: 'feature1Label', type: 'string', title: 'Feature 1 Label', initialValue: 'XGBoost Framework' },
-        { name: 'feature2Label', type: 'string', title: 'Feature 2 Label', initialValue: 'Automated Routing' },
+        { name: 'subtitle', type: 'string', title: 'Subtitle', initialValue: 'A prototype that flags course records which no longer match their source.' },
+        { name: 'content', type: 'text', title: 'Expanded Content', initialValue: 'The prototype measures how closely each record matches its web page, using text similarity and differences in fees and duration. An XGBoost classifier then suggests a status, such as valid, outdated or broken link.\n\nIt is still in development, and I have not published accuracy figures for it.' },
+        { name: 'confidenceScore', type: 'string', title: 'Confidence Score Display' },
+        { name: 'feature1Label', type: 'string', title: 'Feature 1 Label', initialValue: 'XGBoost Classifier' },
+        { name: 'feature2Label', type: 'string', title: 'Feature 2 Label', initialValue: 'Text Similarity' },
       ]
     })
   ]

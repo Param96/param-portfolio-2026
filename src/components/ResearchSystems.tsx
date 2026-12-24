@@ -40,7 +40,7 @@ export default function ResearchSystems() {
             
             <div className="prose prose-p:text-[var(--text-dim)] prose-p:leading-relaxed prose-li:text-[var(--text-dim)] mb-10">
               <p>
-                Contributing to a government-recognized cybersecurity research initiative focused on collecting, organizing, and verifying cybersecurity learning resources across multiple domains.
+                Contributing to a cybersecurity education research initiative that collects, organizes, and verifies learning resources across multiple domains.
               </p>
               <p>
                 The initiative involves analyzing cybersecurity courses from global platforms ranging from free to paid learning ecosystems while building structured workflows for validating course information and educational datasets.
@@ -67,7 +67,7 @@ export default function ResearchSystems() {
             <div className="inline-flex items-center gap-3 px-4 py-2 border border-accent-sage/30 bg-[var(--bg-surface)]/50 rounded-sm transition-colors duration-1000 ease-in-out">
               <ShieldCheck className="w-4 h-4 text-[var(--moss)]" />
               <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--amber-deep)]">
-                CERT-IN Aligned Workflows
+                Source-Checked Workflows
               </span>
             </div>
           </motion.div>
@@ -100,7 +100,7 @@ export default function ResearchSystems() {
               
               <div className="flex flex-wrap gap-2 mb-10">
                 {[
-                  "CERT-IN Research Initiative",
+                  "Cybersecurity Education Research",
                   "Educational Intelligence Systems",
                   "AI-Assisted Verification",
                   "Cybersecurity Validation Workflows"
@@ -112,7 +112,7 @@ export default function ResearchSystems() {
               </div>
 
               <p className="text-sm text-[var(--text-dim)] leading-relaxed mb-6">
-                A large-scale cybersecurity educational verification initiative focused on validating and organizing learning resources across multiple domains including:
+                A cybersecurity education initiative focused on validating and organizing learning resources across multiple domains including:
               </p>
 
               <div className="grid grid-cols-2 md:grid-cols-3 gap-y-3 gap-x-4 mb-12">
@@ -144,7 +144,7 @@ export default function ResearchSystems() {
                     Leading the data analysis and verification team responsible for validating cybersecurity educational datasets and organizing structured course intelligence workflows.
                   </p>
                   <p>
-                    To support the verification process, an ML-assisted verification system called <strong>AI-Verify Agent</strong> was developed using XGBoost-based validation workflows capable of analyzing and validating course-related information from PDFs, structured datasets, and web-based sources.
+                    To support the verification process, an ML-assisted verification system called <strong>AI-Verify Agent</strong> is in development. The prototype uses text similarity and an XGBoost classifier to compare course records from PDFs and spreadsheets with their web sources.
                   </p>
                 </div>
 
