@@ -4,30 +4,20 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Terminal } from "lucide-react";
 import posthog from "posthog-js";
+import { projects } from "@/content/projects";
 
-const experiments = [
-  {
-    id: "01",
-    title: "AI Verify Agent",
-    description: "An AI-powered prototype that helps verify cybersecurity course information, developed by the team as part of a CERT-In-backed research initiative.",
-    status: "Prototype",
-    color: "#D4A373"
-  },
-  {
-    id: "02",
-    title: "Jarvis",
-    description: "A modular agentic AI assistant exploring autonomous orchestration layers, experimental interaction systems, and automated copilots.",
-    status: "Experimental Engine",
-    color: "#84A98C"
-  },
-  {
-    id: "03",
-    title: "Pactify",
-    description: "An AI-powered founder workflow platform exploring safe generation systems and operational productivity infrastructure for startups.",
-    status: "Startup Tooling",
-    color: "#52796F"
-  }
-];
+const COLORS = ["#D4A373", "#84A98C", "#52796F"];
+
+const experiments = projects
+  .filter((project) => project.featured)
+  .map((project, index) => ({
+    id: String(index + 1).padStart(2, "0"),
+    slug: project.slug,
+    title: project.title,
+    description: project.summary,
+    status: project.status,
+    color: COLORS[index % COLORS.length],
+  }));
 
 export default function CurrentExperiments() {
   return (
@@ -45,7 +35,7 @@ export default function CurrentExperiments() {
             <div className="flex items-center gap-3 mb-6">
               <Terminal className="w-4 h-4 text-[var(--moss)]" />
               <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--moss)]">
-                Living Systems
+                Current Work
               </span>
             </div>
             <h2 className="text-4xl md:text-6xl font-light tracking-tight text-[var(--text-main)]">
@@ -54,7 +44,7 @@ export default function CurrentExperiments() {
             </h2>
           </div>
           <p className="text-[var(--text-dim)] max-w-sm text-sm leading-relaxed border-l border-accent-sage/20 pl-6">
-            These are not static products. They are living systems, architectural explorations, and active infrastructure built to test the limits of intelligent automation.
+            Three selected projects, each labelled with where it stands.
           </p>
         </div>
 
@@ -75,7 +65,7 @@ export default function CurrentExperiments() {
 
               <div className="md:w-1/4 flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-inter uppercase tracking-widest text-[10px] font-bold" style={{ color: exp.color }}>SYS_{exp.id}</span>
+                  <span className="text-xs font-inter uppercase tracking-widest text-[10px] font-bold" style={{ color: exp.color }}>{exp.id}</span>
                   <p className="text-[10px] uppercase tracking-widest text-[var(--amber-deep)] mt-2 font-bold">{exp.status}</p>
                 </div>
               </div>
@@ -89,7 +79,7 @@ export default function CurrentExperiments() {
               
               <div className="md:w-1/4 flex items-end justify-start md:justify-end z-10">
                 <Link
-                  href={`/projects`}
+                  href={`/projects#${exp.slug}`}
                   className="flex items-center gap-4 group/btn"
                   onClick={() => posthog.capture('experiment_accessed', {
                     experiment_id: exp.id,
@@ -97,7 +87,7 @@ export default function CurrentExperiments() {
                     experiment_status: exp.status,
                   })}
                 >
-                  <span className="text-xs font-bold uppercase tracking-widest text-[var(--moss)] group-hover/btn:text-[var(--text-main)] transition-colors">Access System</span>
+                  <span className="text-xs font-bold uppercase tracking-widest text-[var(--moss)] group-hover/btn:text-[var(--text-main)] transition-colors">View Project</span>
                   <div className="w-10 h-10 rounded-full border border-accent-sage/30 flex items-center justify-center group-hover/btn:border-[var(--moss)] group-hover/btn:bg-accent-sage/10 transition-all duration-500">
                     <ArrowRight className="w-4 h-4 text-[var(--moss)] group-hover/btn:text-[var(--text-main)]" />
                   </div>

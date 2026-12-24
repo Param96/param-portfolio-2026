@@ -9,7 +9,8 @@ import FounderIntro from "@/components/FounderIntro";
 import CurrentExperiments from "@/components/CurrentExperiments";
 import SystemsGrowthArchitecture from "@/components/SystemsGrowthArchitecture";
 import ResearchSystems from "@/components/ResearchSystems";
-import FounderECell from "@/components/FounderECell";
+import Experience from "@/components/Experience";
+import { BIO, HEADLINE } from "@/content/profile";
 
 export const metadata: Metadata = {
   alternates: {
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Param Patel",
     url: "/",
-    title: "Param Patel — AI/ML Engineer, Full Stack Engineer & Builder",
-    description: "Building agentic AI systems, intelligent products, and scalable software. AI/ML Engineer, Full Stack Engineer, and Builder from India.",
+    title: `Param Patel — ${HEADLINE}`,
+    description: BIO,
   },
 };
 
@@ -60,17 +61,17 @@ export default async function Home() {
       {/* SECTION 2: Founder Intro */}
       <FounderIntro />
 
-      {/* SECTION 3: Current Experiments */}
+      {/* SECTION 3: Experience & Education */}
+      <Experience />
+
+      {/* SECTION 4: Current Experiments */}
       <CurrentExperiments />
 
-      {/* SECTION 4: Systems Growth Architecture & Certifications */}
+      {/* SECTION 5: Systems Growth Architecture & Certifications */}
       <SystemsGrowthArchitecture />
 
       {/* SECTION 6: Research & Systems */}
       <ResearchSystems />
-
-      {/* SECTION 7: Founder & E-Cell */}
-      <FounderECell />
     </div>
   );
 }

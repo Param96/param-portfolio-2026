@@ -52,7 +52,7 @@ export default function PublicLayoutWrapper({ children }: { children: React.Reac
               Param Patel
             </span>
             <span className="hidden md:block font-inter text-[8px] md:text-[10px] uppercase tracking-widest mt-1 text-text-dim transition-colors duration-500">
-              From Concept to Production-Ready Systems
+              Computer Science Student · AI/ML & Research
             </span>
           </Link>
 

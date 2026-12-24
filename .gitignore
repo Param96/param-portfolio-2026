@@ -44,3 +44,6 @@ next-env.d.ts
 # original photos carry location metadata
 *.HEIC
 *.heic
+
+# personal evidence: never commit or serve
+/private-evidence/

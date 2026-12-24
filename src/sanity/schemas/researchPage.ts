@@ -1,4 +1,5 @@
 import { defineType, defineField } from 'sanity';
+import { initiative } from '../../content/profile';
 
 export default defineType({
   name: 'researchPage',
@@ -10,14 +11,14 @@ export default defineType({
       title: 'Operational Role Title',
       type: 'string',
       description: 'e.g. Data Verification Team Lead',
-      initialValue: 'Data Verification Team Lead'
+      initialValue: initiative.role
     }),
     defineField({
       name: 'roleDescription',
       title: 'Role Description',
       type: 'text',
       description: 'The main paragraph explaining your role.',
-      initialValue: 'I served as Data Verification Team Lead in a cybersecurity course research initiative backed by CERT-In, the Indian Computer Emergency Response Team. The initiative researches, evaluates and verifies free and paid courses from different platforms and providers, across cybersecurity domains and from beginner to advanced level. The aim is more reliable course information for learners.'
+      initialValue: `${initiative.summary} ${initiative.scope}`
     }),
     defineField({
       name: 'node1',

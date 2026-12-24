@@ -3,6 +3,8 @@
  * Single source of truth for all SEO-related configuration across the portfolio.
  */
 
+import { achievement, BIO, COLLEGE, HEADLINE, researchInterests } from "../content/profile";
+
 export const SITE_URL = "https://parampatel.in";
 export const SITE_NAME = "Param Patel";
 export const AUTHOR_NAME = "Param Patel";
@@ -11,7 +13,7 @@ export const DEFAULT_SOCIAL_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Param Patel — AI/ML Engineer, Full Stack Engineer & Builder",
+  alt: `Param Patel — ${HEADLINE}`,
 };
 
 export const SOCIAL_PROFILES = {
@@ -31,20 +33,11 @@ export const PERSON_JSONLD = {
   name: AUTHOR_NAME,
   url: SITE_URL,
   image: `${SITE_URL}/founder-portrait.webp`,
-  description:
-    "AI/ML Engineer, Full Stack Engineer, and Builder creating agentic AI systems, intelligent products, and scalable software from India.",
-  jobTitle: ["AI/ML Engineer", "Full Stack Engineer", "Software Engineer"],
+  description: BIO,
+  jobTitle: "Computer Science student",
   knowsAbout: [
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Agentic AI Systems",
-    "Full Stack Development",
-    "Deep Learning",
-    "Natural Language Processing",
-    "Computer Vision",
-    "Intelligent Systems",
-    "Software Engineering",
-    "Startup Building",
+    ...researchInterests,
+    "Software development",
     "Python",
     "TypeScript",
     "Next.js",
@@ -59,10 +52,11 @@ export const PERSON_JSONLD = {
     "@type": "Country",
     name: "India",
   },
-  alumniOf: {
-    "@type": "EducationalOrganization",
-    name: "University",
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: COLLEGE,
   },
+  award: `${achievement.title}, ${achievement.event}`,
 };
 
 /**
@@ -76,7 +70,7 @@ export const PROFILE_PAGE_JSONLD = {
   name: `${AUTHOR_NAME} — Portfolio`,
   url: SITE_URL,
   description:
-    "Official portfolio of Param Patel — AI/ML Engineer, Full Stack Engineer, and Builder based in India.",
+    BIO,
 };
 
 /**

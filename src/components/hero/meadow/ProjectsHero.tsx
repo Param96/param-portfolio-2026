@@ -133,7 +133,7 @@ export default function ProjectsHero() {
             The Workshop
           </h1>
           <p className="text-xl md:text-2xl text-white/90 leading-relaxed font-light drop-shadow-md">
-            Foundational architecture, deployed applications, and scalable products built from the ground up.
+            AI systems, team projects and working software, with an honest note on how finished each one is.
           </p>
         </div>
       </div>

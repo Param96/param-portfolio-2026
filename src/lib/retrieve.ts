@@ -62,8 +62,10 @@ export async function retrieveRelevantContext(
   const { kb, bm25 } = await loadKnowledgeBase();
 
   // ---- Semantic (vector) ranking ----
+  // Placeholder vectors are all the same number, so they would only add noise to the ranking.
+  const hasRealVectors = kb.some((entry) => entry.embedding.some((value) => value !== entry.embedding[0]));
   let queryEmbedding: number[] = [];
-  try {
+  if (hasRealVectors) try {
     const queryEmbeddingResult = await ai.models.embedContent({
       model: 'text-embedding-004',
       contents: query,
@@ -74,7 +76,7 @@ export async function retrieveRelevantContext(
     queryEmbedding = Array(768).fill(0.01);
   }
 
-  const vectorRanked = kb
+  const vectorRanked = (hasRealVectors ? kb : [])
     .map((entry) => ({ id: entry.id, score: cosineSimilarity(queryEmbedding, entry.embedding) }))
     .sort((a, b) => b.score - a.score);
 

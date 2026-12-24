@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BIO, HEADLINE } from "@/content/profile";
 
 /**
  * Web App Manifest — provides PWA metadata, "Add to Home Screen" support,
@@ -6,10 +7,9 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Param Patel — AI/ML Engineer, Full Stack Engineer & Builder",
+    name: `Param Patel — ${HEADLINE}`,
     short_name: "Param Patel",
-    description:
-      "Portfolio of Param Patel — AI/ML Engineer, Full Stack Engineer, and Builder creating agentic AI systems, intelligent products, and scalable software from India.",
+    description: BIO,
     start_url: "/",
     display: "standalone",
     background_color: "#F6F1E3",

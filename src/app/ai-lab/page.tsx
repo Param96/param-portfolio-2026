@@ -21,7 +21,7 @@ import { DEFAULT_SOCIAL_IMAGE, generateCollectionPageJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "AI Lab — Experiments & Engineering Demos",
   description:
-    "Param Patel's AI Lab — explore interactive AI experiments, engineering benchmarks, model demos, and lab notes on machine learning and agentic systems.",
+    "Param Patel's AI Lab: an interactive terminal, an AI assistant that answers questions about his work, and lab notes.",
   alternates: {
     canonical: "/ai-lab",
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "Param Patel",
     title: "AI Lab — Experiments & Engineering Demos | Param Patel",
     description:
-      "Param Patel's AI Lab — explore interactive AI experiments, engineering benchmarks, model demos, and lab notes on machine learning and agentic systems.",
+      "Param Patel's AI Lab: an interactive terminal, an AI assistant that answers questions about his work, and lab notes.",
     url: "/ai-lab",
   },
   twitter: {
@@ -40,25 +40,9 @@ export const metadata: Metadata = {
     creator: "@param_230",
     title: "AI Lab — Experiments & Engineering Demos | Param Patel",
     description:
-      "Param Patel's AI Lab — explore interactive AI experiments, engineering benchmarks, and agentic AI demos.",
+      "Param Patel's AI Lab: an interactive terminal, an AI assistant that answers questions about his work, and lab notes.",
   },
 };
-
-const terminalLines = [
-  { text: "initializing ai-lab environment...", type: "command" as const },
-  { text: "Python 3.12.0 | PyTorch 2.3 | CUDA 12.4", type: "output" as const },
-  { text: "loading model registry...", type: "command" as const },
-  { text: "✓ agent_v2.1 (production)", type: "success" as const },
-  { text: "✓ verifier_ml_v3 (staging)", type: "success" as const },
-  { text: "✓ deepfake_detector (research)", type: "success" as const },
-  { text: "running benchmark suite...", type: "command" as const },
-  { text: "latency: p50=12ms p99=45ms", type: "info" as const },
-  { text: "throughput: 847 req/s", type: "info" as const },
-  { text: "accuracy: 94.7% (validation set)", type: "success" as const },
-  { text: "deploying updated pipeline...", type: "command" as const },
-  { text: "nodes: 3 → 6 (auto-scaled)", type: "output" as const },
-  { text: "all systems nominal ✓", type: "success" as const },
-];
 
 import LabModulesGrid from "@/components/LabModulesGrid";
 
@@ -73,7 +57,7 @@ export default async function AILabPage() {
           __html: JSON.stringify(
             generateCollectionPageJsonLd({
               name: "AI Lab — Param Patel",
-              description: "Explore interactive AI experiments, engineering benchmarks, model demos, and lab notes.",
+              description: "Param Patel's AI Lab: an interactive terminal, an AI assistant that answers questions about his work, and lab notes.",
               url: "/ai-lab",
             })
           ),

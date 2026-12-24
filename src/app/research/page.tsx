@@ -3,13 +3,14 @@ import { DEFAULT_SOCIAL_IMAGE, generateCollectionPageJsonLd } from "@/lib/seo";
 import { sanityFetch } from "@/sanity/lib/live";
 import { ALL_RESEARCH_QUERY, RESEARCH_PAGE_QUERY } from "@/sanity/lib/queries";
 import Link from "next/link";
+import { initiative, researchInterests } from "@/content/profile";
 import ResearchClientUI from "./ResearchClientUI";
 import { ResearchHero } from "@/components/hero/meadow/ClientHeroes";
 
 export const metadata: Metadata = {
-  title: "Research — AI Verification & Agentic Workflows",
+  title: "Research — AI, Machine Learning & Data Verification",
   description:
-    "Param Patel's research on AI verification systems, agentic workflows, structured intelligence, and machine learning applications.",
+    "Param Patel's research interests in AI, machine learning and computer vision, and a CERT-In-backed cybersecurity course research initiative.",
   alternates: {
     canonical: "/research",
   },
@@ -18,17 +19,17 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Param Patel",
-    title: "Research — AI Verification & Agentic Workflows | Param Patel",
+    title: "Research — AI, Machine Learning & Data Verification | Param Patel",
     description:
-      "Param Patel's research on AI verification systems, agentic workflows, and structured intelligence.",
+      "Param Patel's research interests in AI, machine learning and computer vision, and a CERT-In-backed cybersecurity course research initiative.",
     url: "/research",
   },
   twitter: {
     card: "summary_large_image",
     creator: "@param_230",
-    title: "Research — AI Verification & Agentic Workflows | Param Patel",
+    title: "Research — AI, Machine Learning & Data Verification | Param Patel",
     description:
-      "Research on AI verification, agentic workflows, and structured intelligence by Param Patel.",
+      "Param Patel's research interests in AI, machine learning and computer vision, and a CERT-In-backed cybersecurity course research initiative.",
   },
 };
 
@@ -40,12 +41,12 @@ export default async function CinematicResearchPage() {
     sanityFetch({ query: ALL_RESEARCH_QUERY }),
   ]);
   const fallbackContent = {
-    roleTitle: 'Data Verification Team Lead',
-    roleDescription: 'I served as Data Verification Team Lead in a cybersecurity course research initiative backed by CERT-In, the Indian Computer Emergency Response Team. The initiative researches, evaluates and verifies free and paid courses from different platforms and providers, across cybersecurity domains and from beginner to advanced level. The aim is more reliable course information for learners.',
+    roleTitle: initiative.role,
+    roleDescription: `${initiative.summary} ${initiative.scope}`,
     node1: {
       title: 'Structured Intelligence Systems',
       subtitle: 'Reading course records from PDFs, spreadsheets and web pages into one consistent format.',
-      content: 'The initiative covers free and paid courses from many providers, across different cybersecurity domains and from beginner to advanced level. Course details change often, and checking every record by hand is slow.\n\nAI Verify Agent, developed by the team as part of the initiative, reads course lists from PDFs and spreadsheets, opens each linked page, and extracts details such as fees, duration and institute so they can be compared field by field.'
+      content: 'Course details change often, and checking every record by hand is slow.\n\nAI Verify Agent, developed by the team as part of the initiative, reads course lists from PDFs and spreadsheets, opens each linked page, and extracts details such as fees, duration and institute so they can be compared field by field.'
     },
     node2: {
       title: 'AI-Assisted Validation',
@@ -71,7 +72,7 @@ export default async function CinematicResearchPage() {
           __html: JSON.stringify(
             generateCollectionPageJsonLd({
               name: "Research — Param Patel",
-              description: "Research on AI verification systems, agentic workflows, and structured intelligence.",
+              description: "Param Patel's research interests in AI, machine learning and computer vision, and a CERT-In-backed cybersecurity course research initiative.",
               url: "/research",
             })
           ),
@@ -84,6 +85,15 @@ export default async function CinematicResearchPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10 pt-24 pb-40 mt-[100vh]">
+        <section aria-labelledby="interests-heading">
+          <h2 id="interests-heading" className="font-fraunces text-4xl md:text-5xl">Research interests</h2>
+          <ul className="mt-8 flex flex-wrap gap-3">
+            {researchInterests.map((interest) => (
+              <li key={interest} className="rounded-full border border-[var(--moss)] px-5 py-2.5 text-base">{interest}</li>
+            ))}
+          </ul>
+          <h2 className="mt-24 font-fraunces text-4xl md:text-5xl">Current work: {initiative.name}</h2>
+        </section>
         {content && <ResearchClientUI content={content} />}
         {researchArticles.length > 0 && (
           <section className="mt-24 border-t border-[var(--border-line)] pt-12">

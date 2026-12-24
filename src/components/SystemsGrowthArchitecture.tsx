@@ -2,8 +2,9 @@
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, AnimatePresence, useReducedMotion, useInView } from "framer-motion";
-import { Network, Server, Cloud, Users, Code, Database, ArrowRight, Award, BrainCircuit, Apple } from "lucide-react";
+import { Network, Server, Cloud, Users, Code, Database, ArrowRight, Award, Apple } from "lucide-react";
 import { useLivingSystemStore } from "@/lib/store";
+import { credentials } from "@/content/profile";
 
 // Local themes removed. Component now uses global CSS variables:
 // var(--footer-bg), var(--footer-ink), var(--footer-leaf), var(--footer-accent), var(--footer-text)
@@ -758,64 +759,30 @@ export default function SystemsGrowthArchitecture() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 md:pb-32 mt-12 md:mt-20">
         <div className="text-center mb-20" data-cursor="text">
           <h3 className="text-3xl md:text-5xl font-light tracking-tight mb-4 transition-colors duration-1000 ease-in-out" style={{ color: 'var(--footer-ink)' }}>
-            Learning Infrastructure
+            Certifications &amp; Programmes
           </h3>
           <p className="text-sm tracking-[0.2em] uppercase font-bold transition-colors duration-1000" style={{ color: 'var(--footer-ink)', opacity: 0.7 }}>
-            Technical Foundations & Certifications
+            Completed
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* IBM Full Stack */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            data-cursor="system"
-            className="group relative bg-text-body/10 border p-10 lg:p-14 rounded-3xl overflow-hidden transition-colors duration-1000 ease-in-out"
-            style={{ borderColor: `var(--footer-ink)`, opacity: 0.8 }}
-          >
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-[var(--footer-accent)] mix-blend-overlay" style={{ opacity: 0.05 }} />
-            <Award className="w-10 h-10 mb-8 transition-colors duration-1000" style={{ color: 'var(--footer-accent)' }} />
-            <h4 className="text-2xl font-bold mb-2 transition-colors duration-1000 ease-in-out" style={{ color: 'var(--footer-ink)' }}>IBM Full Stack Software Developer</h4>
-            <p className="opacity-70 mb-8 text-sm leading-relaxed" style={{ color: 'var(--footer-ink)' }}>
-              Comprehensive architectural certification spanning cloud native deployment, microservices, and modern frontend frameworks.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {["React", "Node.js", "Docker", "Kubernetes", "CI/CD"].map((tech) => (
-                <span key={tech} className="px-3 py-1 border text-xs font-bold tracking-wider uppercase rounded-sm transition-colors duration-1000 ease-in-out" style={{ borderColor: `var(--footer-ink)`, color: 'var(--footer-ink)' }}>
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Andrew Ng ML */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            data-cursor="system"
-            className="group relative bg-text-body/10 border p-10 lg:p-14 rounded-3xl overflow-hidden transition-colors duration-1000 ease-in-out"
-            style={{ borderColor: `var(--footer-ink)`, opacity: 0.8 }}
-          >
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-[var(--footer-accent)] mix-blend-overlay" style={{ opacity: 0.05 }} />
-            <BrainCircuit className="w-10 h-10 mb-8 transition-colors duration-1000" style={{ color: 'var(--footer-ink)' }} />
-            <h4 className="text-2xl font-bold mb-2 transition-colors duration-1000 ease-in-out" style={{ color: 'var(--footer-ink)' }}>Machine Learning Specialization</h4>
-            <p className="opacity-70 mb-8 text-sm leading-relaxed" style={{ color: 'var(--footer-ink)' }}>
-              Foundational intelligence systems certification by Stanford / Andrew Ng covering deep learning, neural networks, and model optimization.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {["Neural Networks", "Supervised Learning", "TensorFlow"].map((tech) => (
-                <span key={tech} className="px-3 py-1 border text-xs font-bold tracking-wider uppercase rounded-sm transition-colors duration-1000 ease-in-out" style={{ borderColor: `var(--footer-accent)`, backgroundColor: `var(--footer-accent)`, opacity: 0.9, color: 'var(--footer-bg)' }}>
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {credentials.map((credential) => (
+            <li
+              key={credential.title}
+              className="flex items-start gap-5 rounded-3xl border p-6 md:p-8 transition-colors duration-1000"
+              style={{ borderColor: 'color-mix(in srgb, var(--footer-ink) 30%, transparent)', color: 'var(--footer-ink)' }}
+            >
+              <Award className="w-8 h-8 shrink-0" style={{ color: 'var(--footer-accent)' }} aria-hidden="true" />
+              <div>
+                <h4 className="font-fraunces text-2xl leading-snug">{credential.title}</h4>
+                {(credential.provider || credential.date) && (
+                  <p className="mt-2 text-base">{[credential.provider, credential.date].filter(Boolean).join(", ")}</p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

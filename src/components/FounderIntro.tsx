@@ -46,7 +46,7 @@ export default function FounderIntro() {
             <div className="absolute inset-0 pointer-events-none" style={{ filter: 'sepia(0.15) saturate(1.08) brightness(0.98) contrast(1.05)' }}>
                <Image 
                 src="/founder-portrait.webp"
-                alt="Param Patel - Founder & Engineer"
+                alt="Param Patel outside IIT Delhi"
                 fill
                 className="object-cover object-center opacity-40 blur-md scale-110"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -124,7 +124,7 @@ export default function FounderIntro() {
               transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-lg md:text-xl text-[var(--amber-deep)] leading-[1.6] font-medium max-w-2xl mb-16 pl-6 border-l-2 border-accent-primary/30"
             >
-              Focused on building AI systems, startup products, intelligent workflows, and experimental digital environments through fast execution, continuous experimentation, and real-world iteration.
+              I am a Computer Science student focused on AI, machine learning and research. I lead data verification in a CERT-In-backed cybersecurity course research initiative, and I build the software around the ideas I study.
             </motion.p>
 
             {/* Live Status Fragments */}

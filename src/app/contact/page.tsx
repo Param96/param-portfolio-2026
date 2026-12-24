@@ -14,7 +14,7 @@ import PostSubmitLetter from "@/components/ui/PostSubmitLetter";
 
 const floatingConcepts = [
   { main: "Agentic AI Systems", sub: "orchestration layers, autonomous workflows, intelligent routing" },
-  { main: "Startup Infrastructure", sub: "scalable architecture, high-velocity deployments, zero-latency state" },
+  { main: "Machine Learning Research", sub: "computer vision, data verification, evaluation" },
   { main: "Experimental Interfaces", sub: "physics-based interactions, cinematic layouts, spatial design" },
   { main: "Intelligent Workflows", sub: "LLM integration, deterministic loops, data pipelines" },
   { main: "Building From 0 → 1", sub: "rapid prototyping, founder-led engineering, product strategy" },
@@ -22,9 +22,10 @@ const floatingConcepts = [
 ];
 
 const openForConcepts = [
-  "Startup Collaborations",
-  "AI Product Building",
+  "AI/ML Research Internships",
   "Research Collaborations",
+  "Fellowships",
+  "AI Product Building",
   "MVP Development",
   "Experimental Engineering",
   "Intelligent Automation Systems",
@@ -33,7 +34,7 @@ const openForConcepts = [
 
 const currentFocus = [
   "AI Verification Systems",
-  "Agentic AI Infrastructure",
+  "Machine Learning",
   "Experimental AI Workflows",
   "Intelligent Automation"
 ];

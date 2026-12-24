@@ -34,7 +34,7 @@ export default function Leadership() {
                     <Crown className="w-6 h-6 text-[#D4A373]" />
                   </div>
                   <div>
-                    <h3 className="text-xl md:text-2xl font-bold text-white">Founder & President</h3>
+                    <h3 className="text-xl md:text-2xl font-bold text-white">Founding President</h3>
                     <p className="text-sm text-slate-400 mt-1">Current Role</p>
                   </div>
                 </div>

@@ -22,7 +22,7 @@ const labModules = [
     icon: MessageSquare,
     title: "AI Assistant",
     description:
-      "A RAG-powered assistant trained on my projects, research, and background. Ask it anything you'd ask me directly.",
+      "An assistant that answers from a small set of notes about my projects, research and background.",
     status: "Live",
     glowColor: "violet" as const,
   },
@@ -40,7 +40,7 @@ const labModules = [
     icon: BarChart3,
     title: "Benchmark Dashboard",
     description:
-      "Real-time performance metrics, accuracy benchmarks, and system health monitoring for deployed AI systems.",
+      "Real-time performance metrics, accuracy benchmarks, and system health monitoring for my AI projects.",
     status: "Coming Soon",
     glowColor: "emerald" as const,
   },

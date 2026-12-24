@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { HEADLINE } from '@/content/profile';
 import { DEFAULT_SOCIAL_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo';
 
 export const runtime = 'edge';
@@ -79,7 +80,7 @@ export default async function Image() {
               maxWidth: '800px',
             }}
           >
-            AI/ML Engineer • Full Stack Engineer • Builder
+            {HEADLINE}
           </p>
           <div
             style={{

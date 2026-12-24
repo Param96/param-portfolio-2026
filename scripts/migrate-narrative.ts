@@ -1,5 +1,6 @@
 import { createClient } from 'next-sanity';
 import { loadEnvConfig } from '@next/env';
+import { cmsProjects } from './cms-projects';
 import path from 'path';
 
 // Load env vars using Next.js built-in loader
@@ -18,44 +19,12 @@ const client = createClient({
   useCdn: false,
 });
 
-const updates = [
-  {
-    matchTitle: 'AI Verify Agent',
-    newTitle: 'AI Verify Agent',
-    newStatus: 'In Development',
-    newDescription: 'AI Verify Agent is an AI-powered educational data verification system, developed by the team behind a CERT-In-backed cybersecurity course research initiative, where I was Data Verification Team Lead. It supports the verification process by flagging course information that may be inaccurate, inconsistent or misleading. The current prototype compares course records from PDFs and spreadsheets with their web pages, using text similarity and an XGBoost classifier. In development.'
-  },
-  {
-    matchTitle: 'Jarvis',
-    newTitle: 'Jarvis',
-    newStatus: 'Experimental Engine',
-    newDescription: 'An evolving agentic AI assistant system inspired by autonomous orchestration workflows and intelligent automation environments. Focused on AI copilots, intelligent workflows, automation systems, modular AI infrastructure, orchestration layers, and experimental interaction systems.'
-  },
-  {
-    matchTitle: 'rethink-mindful-flow',
-    newTitle: 'rethink mindful flow',
-    newStatus: 'Experimental',
-    newDescription: 'An experimental productivity and workflow platform exploring focused environments, interaction systems, and startup-oriented UX experiences. Focused on mindful workflows, interaction systems, focused productivity environments, experimental interfaces, and product experimentation.'
-  },
-  {
-    matchTitle: 'Pactify',
-    newTitle: 'Pactify',
-    newStatus: 'Active',
-    newDescription: 'A startup-oriented workflow platform exploring AI-assisted founder tooling, automation systems, and operational productivity infrastructure. Focused on AI-assisted founder tooling, startup workflow systems, operational automation, safe generation systems, and productivity infrastructure.'
-  },
-  {
-    matchTitle: 'eRaksha',
-    newTitle: 'eRaksha Deepfake Detection System',
-    newStatus: 'Archived',
-    newDescription: 'A team project that examines images, video and audio for signs of manipulation, with a web interface for uploading media and reviewing results. Built with PyTorch, FastAPI and React. Experimental.'
-  },
-  {
-    matchTitle: 'drilexoil',
-    newTitle: 'Drilex Oil',
-    newStatus: 'Active',
-    newDescription: 'A production-ready business website demonstrating frontend engineering, deployment workflows, client delivery capability, and production infrastructure understanding. This project communicates real-world execution capability.'
-  }
-];
+const updates = cmsProjects.map((project) => ({
+  matchTitle: project.title,
+  newTitle: project.title,
+  newStatus: project.status,
+  newDescription: project.description,
+}));
 
 async function migrate() {
   console.log("Fetching projects...");

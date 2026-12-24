@@ -15,7 +15,7 @@ export default function DownloadResumeCTA() {
             Want to take a piece of the ecosystem with you?
           </h2>
           <p className="font-inter text-sm md:text-base text-[var(--text-secondary)] tracking-wide max-w-lg">
-            Download the official dossier detailing my complete architectural blueprints, engineering background, and product philosophy.
+            Download my résumé, with my education, experience and projects.
           </p>
         </div>
 

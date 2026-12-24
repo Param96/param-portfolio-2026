@@ -3,7 +3,11 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import posthog from "posthog-js";
-import { Layers, Database, ShieldCheck, Workflow } from "lucide-react";
+import { Database, ShieldCheck, Workflow } from "lucide-react";
+import { initiative, researchInterests } from "@/content/profile";
+import { projects } from "@/content/projects";
+
+const agent = projects.find((project) => project.slug === "ai-verify-agent");
 
 export default function ResearchSystems() {
   return (
@@ -40,20 +44,14 @@ export default function ResearchSystems() {
             
             <div className="prose prose-p:text-[var(--text-dim)] prose-p:leading-relaxed prose-li:text-[var(--text-dim)] mb-10">
               <p>
-                I served as Data Verification Team Lead in a cybersecurity course research initiative backed by CERT-In, the Indian Computer Emergency Response Team.
+                {initiative.summary}
               </p>
               <p>
-                The initiative researches, evaluates and verifies free and paid courses from different platforms and providers, from beginner to advanced level. The aim is a more reliable course ecosystem for learners.
+                {initiative.scope}
               </p>
-              <p className="font-medium mt-6 mb-4">The overall system combines:</p>
+              <p className="font-medium mt-6 mb-4">Research interests</p>
               <ul className="space-y-2 list-none pl-0">
-                {[
-                  "Educational intelligence infrastructure",
-                  "AI-assisted verification workflows",
-                  "Data analysis pipelines",
-                  "Intelligent validation systems",
-                  "Scalable automation processes"
-                ].map((item, i) => (
+                {researchInterests.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span className="text-[var(--amber)] mt-1.5 opacity-60">
                       <Workflow className="w-3 h-3" />
@@ -141,10 +139,10 @@ export default function ResearchSystems() {
 
                 <div className="prose prose-p:text-[var(--text-dim)] prose-p:text-sm prose-p:leading-relaxed">
                   <p>
-                    I led the team that verified cybersecurity course information and organized the educational data behind it.
+                    I lead the team that checks course information against its source.
                   </p>
                   <p>
-                    As part of the initiative, the team developed <strong>AI Verify Agent</strong>, an AI-powered system that helps identify inaccurate, inconsistent or misleading course information. It is a prototype in development, and uses text similarity and an XGBoost classifier to compare course records with their web pages.
+                    <strong>AI Verify Agent</strong>: {agent.summary} {agent.status}.
                   </p>
                 </div>
 
@@ -159,7 +157,7 @@ export default function ResearchSystems() {
                         "Flag inconsistent course details",
                         "Analyze structured datasets",
                         "Process PDF-based information",
-                        "Support scalable verification workflows",
+                        "Open and read each linked course page",
                         "Improve learning resource reliability"
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-2 text-xs text-[var(--amber-deep)] leading-relaxed">
@@ -179,8 +177,8 @@ export default function ResearchSystems() {
                         "Machine learning",
                         "Automation systems",
                         "Web data extraction",
-                        "Educational intelligence workflows",
-                        "Scalable validation infrastructure"
+                        "Language-model comparison",
+                        "Text similarity"
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-2 text-xs text-[var(--amber-deep)] leading-relaxed">
                           <span className="text-[var(--moss)] mt-0.5 opacity-50">▹</span>

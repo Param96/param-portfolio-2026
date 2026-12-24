@@ -7,6 +7,7 @@ import OracleRootTerminal from "@/components/ui/OracleRootTerminal";
 import ConnectedOracleRootTrigger from "@/components/ui/OracleRootTrigger";
 import LivingSystemStatus from "@/components/ui/LivingSystemStatus";
 import SynestheticAudio from "@/components/global/SynestheticAudio";
+import { BIO, HEADLINE, researchInterests } from "@/content/profile";
 import { SITE_URL, PERSON_JSONLD, PROFILE_PAGE_JSONLD } from "@/lib/seo";
 
 const fraunces = localFont({
@@ -33,32 +34,11 @@ const caveat = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Param Patel \u2014 AI/ML Engineer, Full Stack Engineer & Builder",
+    default: `Param Patel \u2014 ${HEADLINE}`,
     template: "%s | Param Patel",
   },
-  description:
-    "Param Patel is an AI/ML Engineer, Full Stack Engineer, and Builder from India \u2014 creating agentic AI systems, intelligent products, and scalable software.",
-  keywords: [
-    "Param Patel",
-    "AI Engineer",
-    "Machine Learning Engineer",
-    "ML Engineer",
-    "Full Stack Engineer",
-    "Full Stack Developer",
-    "Software Engineer",
-    "AI Researcher",
-    "Agentic AI",
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Intelligent Systems",
-    "Deep Learning",
-    "Startup Founder",
-    "Builder",
-    "India",
-    "Next.js",
-    "React",
-    "Python",
-  ],
+  description: BIO,
+  keywords: ["Param Patel", "Computer Science student", ...researchInterests, "Python", "India"],
   authors: [{ name: "Param Patel", url: SITE_URL }],
   creator: "Param Patel",
   publisher: "Param Patel",
@@ -66,16 +46,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    title: "Param Patel \u2014 AI/ML Engineer, Full Stack Engineer & Builder",
-    description:
-      "Building agentic AI systems, intelligent products, and scalable software. AI/ML Engineer, Full Stack Engineer, and Builder from India.",
+    title: `Param Patel \u2014 ${HEADLINE}`,
+    description: BIO,
     siteName: "Param Patel",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Param Patel \u2014 AI/ML Engineer, Full Stack Engineer & Builder",
-    description:
-      "Building agentic AI systems, intelligent products, and scalable software.",
+    title: `Param Patel \u2014 ${HEADLINE}`,
+    description: BIO,
     creator: "@param_230",
   },
   robots: {

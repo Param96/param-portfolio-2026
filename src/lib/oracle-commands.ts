@@ -1,3 +1,5 @@
+import { BIO, education, HEADLINE } from "@/content/profile";
+import { projects } from "@/content/projects";
 import { HelpCircle, Trash2, Power, Palette, Github, MessageSquare, Navigation, User, FileDown, FolderOpen, Layers, Shield, Wind, Sparkles, Activity, BookOpen } from "lucide-react";
 
 export type CommandId = "help" | "clear" | "exit" | "theme" | "github" | "ask" | "reboot" | "goto" | "whoami" | "resume" | "projects" | "stack" | "sudo-hire-me" | "whisper" | "fortune" | "status" | "story";
@@ -332,10 +334,10 @@ export const ORACLE_COMMANDS: CommandDefinition[] = [
       setHistory(prev => [...prev, {
         id: generateId(),
         text: `Param Patel
-AI/ML Engineer · Full Stack Engineer · Builder · Aspiring Researcher
+${HEADLINE}
 
-Building Agentic AI Systems, Intelligent Products & Scalable Software.
-Currently growing systems that think, learn, and adapt — one root at a time.`,
+${BIO}
+${education.degree}, ${education.institution}. Expected ${education.expected}.`,
         type: "system",
         animate: "typewriter"
       }]);
@@ -376,10 +378,7 @@ Currently growing systems that think, learn, and adapt — one root at a time.`,
         id: generateId(),
         text: `Active builds in the clearing:
 
-  ◆ Agentic AI Systems    — Autonomous agents that plan, reason, and act
-  ◆ Intelligent Products  — AI-powered tools shipped to production
-  ◆ Scalable Software     — Full-stack systems built to grow
-  ◆ Research Prototypes    — Experiments at the edge of what's possible
+${projects.map((project) => `  ◆ ${project.title} — ${project.status}`).join("\n")}
 
 Type \`goto projects\` to explore the full clearing.`,
         type: "system",
@@ -400,10 +399,10 @@ Type \`goto projects\` to explore the full clearing.`,
         text: `Root system stack:
 
   Languages     Python · TypeScript · JavaScript
-  AI/ML         PyTorch · TensorFlow · LangChain · HuggingFace
+  AI/ML         PyTorch · XGBoost · Sentence Transformers
   Frontend      React · Next.js · Three.js · Framer Motion
   Backend       Node.js · FastAPI · PostgreSQL · Redis
-  Infra         Vercel · AWS · Docker · GitHub Actions
+  Infra         Vercel · Docker · GitHub Actions
   Tools         Git · Figma · Sanity CMS · PostHog`,
         type: "system",
         animate: "typewriter"
