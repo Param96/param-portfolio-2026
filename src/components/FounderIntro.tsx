@@ -45,7 +45,7 @@ export default function FounderIntro() {
             {/* Base Image fallback (while loading 3D or if R3F fails) */}
             <div className="absolute inset-0 pointer-events-none" style={{ filter: 'sepia(0.15) saturate(1.08) brightness(0.98) contrast(1.05)' }}>
                <Image 
-                src="/founder.jpg"
+                src="/founder-portrait.webp"
                 alt="Param Patel - Founder & Engineer"
                 fill
                 className="object-cover object-center opacity-40 blur-md scale-110"
@@ -162,7 +162,7 @@ export default function FounderIntro() {
 // ─────────────────────────────────────────────────────────────────
 
 function PortraitScene() {
-  const texture = useTexture("/founder.jpg");
+  const texture = useTexture("/founder-portrait.webp");
   const groupRef = useRef<THREE.Group>(null);
 
   // Cinematic Parallax based on mouse movement

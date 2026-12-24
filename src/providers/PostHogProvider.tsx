@@ -36,7 +36,8 @@ function PostHogUserIdentifier() {
         email: user.primaryEmailAddress?.emailAddress,
         name: user.fullName,
       });
-    } else {
+    } else if (posthog.__loaded && posthog._isIdentified()) {
+      // Only after a sign-out. Resetting anonymous visitors counts them again on every load.
       posthog.reset();
     }
   }, [isLoaded, user]);

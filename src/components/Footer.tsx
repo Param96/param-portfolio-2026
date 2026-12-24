@@ -632,6 +632,9 @@ export default function Footer() {
                 </Link>
               ))}
             </div>
+            <Link href="/privacy" className={cn("font-inter text-xs w-fit underline-offset-4 hover:underline", config.muted)}>
+              Privacy
+            </Link>
           </div>
         </div>
 

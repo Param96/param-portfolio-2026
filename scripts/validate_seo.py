@@ -395,7 +395,7 @@ class Audit:
             for path in PUBLIC_PATHS + [
                 "/_next/static/test.js",
                 "/_next/static/test.css",
-                "/founder.jpg",
+                "/founder-portrait.webp",
             ]:
                 self.check(
                     robots_allowed(robots["body"], path)

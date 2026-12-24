@@ -1,9 +1,15 @@
 import { NextResponse } from 'next/server';
 import { Redis } from '@upstash/redis';
+import { auth } from '@clerk/nextjs/server';
 
 export const revalidate = 0; // Live data, do not cache
 
 export async function GET() {
+  const { userId } = await auth();
+  if (!userId) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     if (!process.env.KV_REST_API_URL || !process.env.KV_REST_API_TOKEN) {
       return NextResponse.json({ error: 'KV not configured' }, { status: 500 });

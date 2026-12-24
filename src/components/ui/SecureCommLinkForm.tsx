@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, useAnimation, AnimatePresence } from "framer-motion";
 import { ArrowRight, Link as LinkIcon, Check } from "lucide-react";
 import FruitDrop from "./FruitDrop";
+import { CONTACT_LIMITS, CONTACT_MIN_MESSAGE } from "@/lib/contact";
 
 const REASONS = [
   "Research Collaboration",
@@ -24,6 +25,7 @@ export default function SecureCommLinkForm({ onSequenceComplete }: { onSequenceC
   const [formState, setFormState] = useState<"idle" | "transmitting" | "sent">("idle");
   const [dialogueLine, setDialogueLine] = useState(DIALOGUE_LINES[0]);
   const trackRef = useRef<HTMLDivElement>(null);
+  const websiteRef = useRef<HTMLInputElement>(null);
   const [sliderWidth, setSliderWidth] = useState(0);
 
   const [formData, setFormData] = useState({
@@ -44,10 +46,10 @@ export default function SecureCommLinkForm({ onSequenceComplete }: { onSequenceC
   const [shake, setShake] = useState(false);
   const controls = useAnimation();
 
-  const isNameValid = formData.name.trim().length > 0 && formData.name.length <= 100;
+  const isNameValid = formData.name.trim().length > 0 && formData.name.trim().length <= CONTACT_LIMITS.name;
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
   const isReasonValid = formData.reason !== "" && (formData.reason !== "Other" || formData.customReason.trim().length > 0);
-  const isMessageValid = formData.message.trim().length >= 10;
+  const isMessageValid = formData.message.trim().length >= CONTACT_MIN_MESSAGE;
   const isFormValid = isNameValid && isEmailValid && isReasonValid && isMessageValid;
 
   const triggerShake = () => {
@@ -76,12 +78,15 @@ export default function SecureCommLinkForm({ onSequenceComplete }: { onSequenceC
           name: formData.name,
           email: formData.email,
           reason: formData.reason === "Other" ? formData.customReason : formData.reason,
-          subject: "Secure Comm-Link Transmission",
           message: formData.message,
+          website: websiteRef.current?.value,
         }),
       });
 
-      if (!res.ok) throw new Error("Transmission failed");
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        throw new Error(body?.error || "The message could not be sent. Please try again.");
+      }
 
       setFormState("sent");
       setFormData({ name: "", email: "", reason: "", customReason: "", message: "" });
@@ -97,7 +102,7 @@ export default function SecureCommLinkForm({ onSequenceComplete }: { onSequenceC
       console.error(err);
       setFormState("idle");
       controls.set({ x: 0 });
-      alert("Transmission Failed. Please check your connection and try again.");
+      alert(err instanceof TypeError ? "The message was not sent. Please check your connection and try again." : (err as Error).message);
     }
   };
 
@@ -165,6 +170,11 @@ export default function SecureCommLinkForm({ onSequenceComplete }: { onSequenceC
           <LinkIcon className="w-4 h-4 text-[#84A98C]" />
         </div>
 
+        {/* Spam trap: hidden from people and assistive technology */}
+        <div className="hidden" aria-hidden="true">
+          <input ref={websiteRef} type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+
         <div className="flex flex-col gap-10">
           <div className="flex flex-col md:flex-row gap-8">
             <div className="flex flex-col gap-2 w-full group">
@@ -222,6 +232,7 @@ export default function SecureCommLinkForm({ onSequenceComplete }: { onSequenceC
                   animate={{ opacity: 1, height: "auto", marginTop: 8 }}
                   exit={{ opacity: 0, height: 0, marginTop: 0 }}
                   type="text"
+                  maxLength={CONTACT_LIMITS.reason}
                   value={formData.customReason}
                   onChange={(e) => setFormData(prev => ({...prev, customReason: e.target.value}))}
                   onBlur={() => handleBlur("reason")}
@@ -237,6 +248,7 @@ export default function SecureCommLinkForm({ onSequenceComplete }: { onSequenceC
             <label className={`font-fraunces text-lg transition-colors ${touched.message && !isMessageValid ? 'text-[#e07a5f]' : 'text-[#2F3E46]/60 group-focus-within:text-[#D4A373]'}`}>What are we building?</label>
             <textarea 
               rows={4} 
+              maxLength={CONTACT_LIMITS.message}
               value={formData.message} 
               onChange={(e) => setFormData(prev => ({...prev, message: e.target.value}))}
               onBlur={() => handleBlur("message")}

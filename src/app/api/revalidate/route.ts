@@ -4,19 +4,18 @@ import { parseBody } from 'next-sanity/webhook';
 
 export async function POST(req: NextRequest) {
   try {
-    // We'll read the secret from environment variables
     const secret = process.env.SANITY_WEBHOOK_SECRET;
+    if (!secret) {
+      return NextResponse.json({ message: 'Webhook unavailable' }, { status: 503 });
+    }
 
     const { isValidSignature, body } = await parseBody<{ _type: string }>(
       req,
       secret
     );
 
-    // If there is no secret set, we'll log a warning and still allow it (for local testing without a secret)
-    // However, in production, you should ALWAYS have a secret set for security.
-    if (secret && !isValidSignature) {
-      const message = 'Invalid signature';
-      return NextResponse.json({ message, isValidSignature, body }, { status: 401 });
+    if (!isValidSignature) {
+      return NextResponse.json({ message: 'Invalid signature' }, { status: 401 });
     }
 
     if (!body?._type) {

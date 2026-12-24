@@ -6,18 +6,22 @@ export async function GET(request: Request) {
   const secret = searchParams.get('secret')
   const slug = searchParams.get('slug')
 
-  // Validate preview secret only if one is configured in the environment
   const expectedSecret = process.env.SANITY_PREVIEW_SECRET;
-  if (expectedSecret && secret !== expectedSecret) {
+  if (!expectedSecret || secret !== expectedSecret) {
     return new Response('Invalid token', { status: 401 })
+  }
+
+  const requestUrl = new URL(request.url)
+  const previewPath = slug || '/'
+  if (!previewPath.startsWith('/') || !URL.canParse(previewPath, requestUrl)) {
+    return new Response('Invalid preview path', { status: 400 })
+  }
+  const destination = new URL(previewPath, requestUrl)
+  if (destination.origin !== requestUrl.origin) {
+    return new Response('Invalid preview path', { status: 400 })
   }
 
   const draft = await draftMode();
   draft.enable()
-
-  if (slug) {
-    redirect(slug)
-  }
-
-  redirect('/')
+  redirect(destination.href)
 }

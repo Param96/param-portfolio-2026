@@ -30,7 +30,7 @@ export const PERSON_JSONLD = {
   "@id": `${SITE_URL}/#person`,
   name: AUTHOR_NAME,
   url: SITE_URL,
-  image: `${SITE_URL}/founder.jpg`,
+  image: `${SITE_URL}/founder-portrait.webp`,
   description:
     "AI/ML Engineer, Full Stack Engineer, and Builder creating agentic AI systems, intelligent products, and scalable software from India.",
   jobTitle: ["AI/ML Engineer", "Full Stack Engineer", "Software Engineer"],
