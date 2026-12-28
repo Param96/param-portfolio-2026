@@ -27,9 +27,13 @@ const checked = (key: string) => { if (!FILE_KEY.test(key)) throw new Error("Tha
 
 /** Backblaze speaks the S3 language. The bucket's name goes in the path. */
 function bucketAt({ host, region, bucket, accessKeyId, secretAccessKey }: { host: string; region: string; bucket: string; accessKeyId: string; secretAccessKey: string }): Shelf {
-  const client = new AwsClient({ accessKeyId, secretAccessKey, service: "s3", region, retries: 2 }), at = (key: string) => `https://${host}/${bucket}/${checked(key)}`;
+  const client = new AwsClient({ accessKeyId, secretAccessKey, service: "s3", region }), at = (key: string) => `https://${host}/${bucket}/${checked(key)}`;
   const ask = async (key: string, init: RequestInit, fine: number[] = []) => {
-    const response = await client.fetch(at(key), { ...init, cache: "no-store", signal: AbortSignal.timeout(30_000) });
+    // Only the signing is aws4fetch's. Its own fetch hands over a Request, and Next.js then sends the body without its length, which Backblaze refuses (411).
+    const send = async () => { const { url, headers } = await client.sign(at(key), init); return fetch(url, { ...init, headers, cache: "no-store", signal: AbortSignal.timeout(30_000) }); };
+    let response = await send();
+    // Backblaze says it is busy now and then, and asks to be tried again.
+    for (let wait = 200; response.status >= 500 && wait <= 400; wait *= 2) { await new Promise((done) => setTimeout(done, wait)); response = await send(); }
     if (!response.ok && !fine.includes(response.status)) throw new Error(`Storage answered ${response.status}`);
     return response;
   };

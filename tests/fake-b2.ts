@@ -33,5 +33,9 @@ export function fakeB2({ origins = [] as string[], isPublic = false } = {}) {
     if (!data.length) return new Response("", { status: 416 });
     const part = data.subarray(Number(range[1]), Number(range[2]) + 1); return new Response(new Uint8Array(part), { status: 206, headers: { "content-range": `bytes ${range[1]}-${Number(range[1]) + part.length - 1}/${data.length}`, "content-length": String(part.length) } });
   };
-  return { answer, now, seen, versions, keys: () => [...versions.keys()].filter((key) => now(key)), fetch: (async (input: Request | string, init?: RequestInit) => answer(new Request(input, init))) as typeof fetch };
+  return { answer, now, seen, versions, keys: () => [...versions.keys()].filter((key) => now(key)), fetch: (async (input: Request | string, init?: RequestInit) => {
+    // Next.js sends the body of a ready-made Request without its length, and B2 refuses that.
+    if (input instanceof Request && input.method === "PUT") return new Response("<Code>MissingContentLength</Code>", { status: 411 });
+    return answer(new Request(input, init));
+  }) as typeof fetch };
 }
