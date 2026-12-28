@@ -239,6 +239,9 @@ body {
   * {
     cursor: none !important;
   }
+  /* A window opened over the page covers the drawn cursor as well, so the ordinary one comes back inside it. */
+  dialog:modal, dialog:modal::backdrop, dialog:modal * { cursor: auto !important; }
+  dialog:modal :is(a, button:enabled, label, summary, select) { cursor: pointer !important; }
 }
 
 /* The world's light turning from one part of the day to the next (world/turn.ts). Clicks go through to the live page underneath. */

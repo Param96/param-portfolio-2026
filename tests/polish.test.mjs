@@ -69,3 +69,7 @@ test("the order in which style files load never moves a character or a light", (
   assert.doesNotMatch(css("castle/archives/archives.css"), /^\s*\.a-archivist \{/m);
   assert.match(css("castle/archives/archives.css"), /^\.a-desk \.a-archivist \{[^}]*position: relative/m);
 });
+
+test("the ordinary cursor comes back in every window opened over the page", () => {
+  assert.match(read("src/app/globals.css"), /\* \{\s+cursor: none !important;\s+\}[^}]*dialog:modal, dialog:modal::backdrop, dialog:modal \* \{ cursor: auto !important; \}/);
+});
