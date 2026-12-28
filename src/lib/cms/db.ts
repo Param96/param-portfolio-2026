@@ -1,6 +1,7 @@
 import "server-only";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { addressOf } from "./address";
 import postgres, { type Sql } from "postgres";
 
 /**
@@ -16,7 +17,7 @@ export function db(): Sql {
   if (!url) throw new Error("The database is not connected.");
   if (held.cmsDatabase?.url !== url) {
     // Few connections, closed soon: many copies of a hosted site may be awake at once. Neon's pooler has no prepared statements.
-    held.cmsDatabase = { url, sql: postgres(url, { max: 3, idle_timeout: 20, connect_timeout: 10, prepare: false, onnotice: () => {} }) };
+    held.cmsDatabase = { url, sql: postgres(addressOf(url), { max: 3, idle_timeout: 20, connect_timeout: 10, prepare: false, onnotice: () => {} }) };
   }
   return held.cmsDatabase!.sql;
 }

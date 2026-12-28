@@ -70,7 +70,7 @@ export default function RootLayout({
       <html lang="en" className={`${fraunces.variable} ${inter.variable} ${caveat.variable}`} suppressHydrationWarning>
         <head>
           {/* Set the visitor's time of day before the first paint. The hours are kept in lib/hours.ts, the paintings in lib/arrival.ts. */}
-          <script dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
+          <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
           <GoogleAnalytics />
         </head>
         <body className="min-h-screen relative font-inter" suppressHydrationWarning>

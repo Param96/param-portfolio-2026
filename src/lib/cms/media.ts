@@ -4,7 +4,7 @@ import type { Sql } from "postgres";
 import { swapFile } from "./archive";
 import { db } from "./db";
 import { kindOf, nameOf, slugFrom, type Entry } from "./kinds";
-import { storage } from "./storage";
+import { storage, type Shelf } from "./storage";
 
 /**
  * The media library. A picture is kept twice: a smaller copy with nothing hidden in it, which pages show, and the
@@ -107,6 +107,21 @@ export async function remove(id: string, admin: string, sql: Sql = db()): Promis
 const ORIGINALS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/gif": "gif", "image/heic": "heic", "image/heif": "heic" };
 export const originalKey = (id: string, type: string) => (ORIGINALS[type] ? `originals/${id}-${randomBytes(4).toString("hex")}.${ORIGINALS[type]}` : null);
 export const OWN_ORIGINAL = (id: string, key: string) => key.startsWith(`originals/${id}-`) && /^[0-9a-f]{8}\.(jpg|png|webp|avif|gif|heic)$/.test(key.slice(`originals/${id}-`.length));
+/** The first bytes of each kind of picture. A phone's HEIC and an AVIF both begin with "ftyp". */
+const BEGINS: Record<string, (start: Buffer) => boolean> = {
+  jpg: (start) => start.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])), png: (start) => start.subarray(0, 8).equals(Buffer.from("\x89PNG\r\n\x1a\n", "latin1")), gif: (start) => /^GIF8[79]a/.test(start.toString("latin1", 0, 6)),
+  webp: (start) => start.toString("latin1", 0, 4) === "RIFF" && start.toString("latin1", 8, 12) === "WEBP",
+  avif: (start) => /^ftyp(avif|avis|mif1)/.test(start.toString("latin1", 4, 12)), heic: (start) => /^ftyp(hei|hev|mif1|msf1)/.test(start.toString("latin1", 4, 12)),
+};
+export const MOST_ORIGINAL = 60 * 1024 * 1024;
+/** Whether a file that was sent as an original is there, is a picture of the kind it says, and is not too large. What fails is taken out again. */
+export async function arrived(key: string, store: Shelf = shelf()): Promise<boolean> {
+  const seen = await store.peek(key);
+  if (!seen) return false;
+  if (seen.size > 0 && seen.size <= MOST_ORIGINAL && BEGINS[key.split(".").pop()!]?.(seen.start)) return true;
+  await store.remove(key);
+  return false;
+}
 export const keepOriginal = async (id: string, key: string, sql: Sql = db()) => (await sql`update media set original = ${key} where id = ${id} and original is null returning id`).length > 0;
 export const originalOf = async (id: string, sql: Sql = db()) => (await sql<{ name: string; original: string | null }[]>`select name, original from media where id = ${id}`)[0] ?? null;
 

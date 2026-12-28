@@ -8,7 +8,8 @@
 [data-theme="dusk"] :is(.j-journey, .j-footer) { background-image: url("/world/ground-dusk.webp"); background-color: #5d6647; }
 [data-theme="night"] :is(.j-journey, .j-footer) { background-image: url("/world/ground-night.webp"); background-color: #2f5440; --paper: #ebdfc3; --paper-lit: #f5ecd6; }
 .j-stretch { position: relative; padding: 96px 24px; overflow: clip; scroll-margin-top: 0; }
-.j-stretch > * { position: relative; }
+/* Weak on purpose: the order of the style files differs between dev and the build, and a thing's own place must win in both. */
+:where(.j-stretch > *) { position: relative; }
 .j-wrap { display: grid; align-items: center; gap: 64px; max-width: 1120px; margin: 0 auto; }
 :is(.j-journey, .j-footer) :is(h2, h3, h4) { font-family: var(--serif); font-weight: 600; line-height: 1.2; text-wrap: balance; }
 .j-hand { font: 700 25px/1.2 var(--hand); color: #7c3b2c; }

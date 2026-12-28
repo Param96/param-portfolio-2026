@@ -29,7 +29,7 @@ Markdown, and either can be used at any time.
 ## Photographs
 
 - Add many at once on the **Media library** page, or while writing. They are made smaller and turned into WebP. Hidden details, such as where a photo was taken, are removed.
-- The original is kept in private, up to 60 MB. Only you can download it.
+- The original is kept in private, up to 60 MB. Only you can download it. When you replace or delete a picture its original goes too, about a day later.
 - **What it shows** is read aloud to people who cannot see the picture. Every photograph in a journey needs it.
 - **Replace the file** changes the picture everywhere it is used, and the old address leads to the new one.
 - A picture cannot be deleted while a page, a draft or the archive uses it. The library lists where that is.

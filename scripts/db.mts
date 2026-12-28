@@ -10,12 +10,13 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import postgres, { type Sql } from "postgres";
+import { addressOf } from "../src/lib/cms/address";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url)), FOLDER = path.join(ROOT, "db/migrations");
 
 /** Runs the files that have not run yet, in order, all or nothing. A file that has run must never be edited. */
 export async function migrate(url: string, say: (line: string) => void = console.log) {
-  const sql = postgres(url, { max: 1, prepare: false, onnotice: () => {}, connect_timeout: 15 });
+  const sql = postgres(addressOf(url), { max: 1, prepare: false, onnotice: () => {}, connect_timeout: 15 });
   try {
     await sql.begin(async (transaction) => {
       const tx = transaction as unknown as Sql;

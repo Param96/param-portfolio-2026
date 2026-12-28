@@ -21,7 +21,7 @@ export async function GET({ nextUrl: { searchParams } }: NextRequest) {
 export async function POST(request: NextRequest) {
   const { admin, no } = await mayChange(request, "picture");
   if (no) return no;
-  if (!storage()) return say("There is nowhere to keep pictures yet. Add the four R2 settings.", 503);
+  if (!storage()) return say("There is nowhere to keep pictures yet. Health and activity says what is missing.", 503);
   if (Number(request.headers.get("content-length")) > MOST) return say("The picture is too large.", 413);
   const { searchParams } = request.nextUrl, name = (searchParams.get("name") ?? "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 160) || "Picture", instead = searchParams.get("replace"), type = searchParams.get("type") ?? "";
   const data = Buffer.from(await request.arrayBuffer());

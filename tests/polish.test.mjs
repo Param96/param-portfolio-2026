@@ -61,3 +61,11 @@ test("the icons are complete, and the old one is gone", () => {
   assert.ok(!existsSync(at("src/app/icon.png")));
   assert.equal(readFileSync(at("src/app/favicon.ico")).readUInt16LE(4), 3, "16, 32 and 48 pixels");
 });
+
+test("the order in which style files load never moves a character or a light", () => {
+  const css = (file) => readFileSync(new URL(`../src/world/${file}`, import.meta.url), "utf8");
+  assert.doesNotMatch(css("journey/journey.css"), /^\.j-stretch > \* \{/m, "it would beat .n-light when it loads later");
+  // .j-person places him absolutely, so a rule that stands him in a column has to be stronger than one class.
+  assert.doesNotMatch(css("castle/archives/archives.css"), /^\s*\.a-archivist \{/m);
+  assert.match(css("castle/archives/archives.css"), /^\.a-desk \.a-archivist \{[^}]*position: relative/m);
+});

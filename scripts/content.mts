@@ -7,13 +7,14 @@ import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import postgres, { type Sql } from "postgres";
+import { addressOf } from "../src/lib/cms/address";
 import { loadAll, moved } from "../src/lib/cms/archive";
 import { asDesk, asFile, fileOf, type Desk } from "../src/lib/cms/desk";
 import { keyOf, KINDS } from "../src/lib/cms/kinds";
-import { r2, computer } from "../src/lib/cms/storage";
+import { b2, computer, remote } from "../src/lib/cms/storage";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const open = (url: string) => postgres(url, { max: 1, prepare: false, onnotice: () => {}, connect_timeout: 15 });
+const open = (url: string) => postgres(addressOf(url), { max: 1, prepare: false, onnotice: () => {}, connect_timeout: 15 });
 const inFiles = () => asDesk((file) => (existsSync(path.join(ROOT, file)) ? JSON.parse(readFileSync(path.join(ROOT, file), "utf8")) : null));
 const same = (a: Desk, b: Desk, kinds = KINDS) => { for (const { id, name } of kinds) if (JSON.stringify(a.published[id]) !== JSON.stringify(b.published[id])) throw new Error(`${name} did not come out as it went in. Nothing was moved.`); };
 
@@ -32,7 +33,7 @@ const TABLES = ["entries", "revisions", "entry_links", "media", "media_old", "me
 /** One database into another empty one, with the files its pictures are kept in. */
 export async function moveDatabase(from: Sql, to: Sql, files: { get: (key: string) => Promise<Buffer | null>; put: (key: string, data: Buffer, type: string) => Promise<void> } | null, say: (line: string) => void) {
   const pictures = await from<{ file: string; original: string | null; type: string }[]>`select file, original, type from media`;
-  if (pictures.length && !files) throw new Error(`There are ${pictures.length} pictures to move too. Add the four R2 settings first.`);
+  if (pictures.length && !files) throw new Error(`There are ${pictures.length} pictures to move too. Add the five B2 settings first.`);
   for (const [i, { file, original, type }] of pictures.entries()) for (const key of [file, original]) {
     const data = key && (await files!.get(key));
     if (key && !data) { if (key === file) throw new Error(`The picture ${file} is missing.`); continue; }
@@ -72,8 +73,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       if (!url) throw new Error("DATABASE_URL is not set. Add it to .env.local first.");
       sql = open(url);
       here = url !== LOCAL_URL && localRunning() ? open(LOCAL_URL) : null;
-      if (here && (await moved(here))) { const to = r2(); await moveDatabase(here, sql, to && { get: computer.get, put: to.put }, console.log); console.log("Moved everything from the private database on this computer: words, drafts, earlier versions and pictures."); }
-      else { await moveFiles(sql); console.log("Moved the files in content/ into the database. Every word was compared."); }
+      if (here && (await moved(here))) {
+        const found = b2(), to = remote();
+        if (found && "problem" in found) throw new Error(found.problem);
+        // A picture that is in the bucket already is left as it is.
+        await moveDatabase(here, sql, to && { get: async (key) => (await computer.get(key)) ?? to.get(key), put: async (key, data, type) => { if (!(await to.peek(key))) await to.put(key, data, type); } }, console.log);
+        console.log("Moved everything from the private database on this computer: words, drafts, earlier versions and pictures.");
+      } else { await moveFiles(sql); console.log("Moved the files in content/ into the database. Every word was compared."); }
     }
   } catch (error) { console.error(error instanceof Error ? error.message : error); process.exitCode = 1; } finally { await sql?.end(); await here?.end(); }
 }

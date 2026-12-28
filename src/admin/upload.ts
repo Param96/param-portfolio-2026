@@ -1,7 +1,7 @@
 import type { Held, Use } from "@/lib/cms/media";
 
 export type { Held, Use };
-const WIDEST = 2560, MOST = 3.8 * 1024 * 1024;
+const WIDEST = 2560, MOST = 3.8 * 1024 * 1024, MOST_ORIGINAL = 60 * 1024 * 1024;
 interface Kept { item: Held; already: boolean; message: string; /** Whether the original is in private storage as well. */ original: boolean }
 const blobOf = (canvas: HTMLCanvasElement, type: string, quality: number) => new Promise<Blob | null>((done) => canvas.toBlob(done, type, quality));
 
@@ -32,6 +32,7 @@ export async function upload(chosen: File, replace?: string): Promise<Kept> {
   let original = item.original;
   if (follow) {
     try {
+      if (chosen.size > MOST_ORIGINAL) throw new Error();
       const note = `/api/admin/media/${item.id}/original?key=${encodeURIComponent(follow.key)}`;
       if (!follow.to.startsWith("/")) { const sent = await fetch(follow.to, { method: "PUT", headers: { "Content-Type": chosen.type }, body: chosen }); if (!sent.ok) throw new Error(); }
       original = (await fetch(note, { method: "PUT", body: follow.to.startsWith("/") ? chosen : null })).ok;

@@ -1,0 +1,9 @@
+[
+  {
+    "corsRuleName": "cms-original-uploads",
+    "allowedOrigins": ["https://parampatel.in", "http://localhost:3000"],
+    "allowedOperations": ["s3_put"],
+    "allowedHeaders": ["content-type"],
+    "maxAgeSeconds": 3600
+  }
+]

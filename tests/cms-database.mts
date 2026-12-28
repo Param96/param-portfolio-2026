@@ -6,6 +6,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import postgres from "postgres";
+import { fakeB2, PRETEND } from "./fake-b2";
 
 const folder = mkdtempSync(path.join(tmpdir(), "cms-test-"));
 const port = await new Promise<number>((done) => { const server = createServer().listen(0, "127.0.0.1", () => { const { port: free } = server.address() as { port: number }; server.close(() => done(free)); }); });
@@ -109,12 +110,27 @@ try {
   execFileSync("createdb", ["-h", "127.0.0.1", "-p", String(port), "-U", "portfolio", "second"]);
   const second = LOCAL_URL.replace(/portfolio$/, "second"); await migrate(second, quiet);
   const to = postgres(second, { max: 1, onnotice: () => {} }), carried = new Map<string, Buffer>();
-  await assert.rejects(moveDatabase(sql, to, null, quiet), /R2 settings/); assert.equal((await to`select 1 from entries`).length, 0);
+  await assert.rejects(moveDatabase(sql, to, null, quiet), /B2 settings/); assert.equal((await to`select 1 from entries`).length, 0);
   await moveDatabase(sql, to, { get: async (key: string) => (key.startsWith("media/") ? readFileSync(file(key)) : null), put: async (key: string, data: Buffer) => { carried.set(key, data); } }, quiet);
   assert.deepEqual(await loadAll(to), await loadAll()); assert.deepEqual([...carried.keys()], [fresh.slice(1)]); assert.equal((await to`select 1 from revisions`).length, (await sql`select 1 from revisions`).length);
   await to`insert into revisions (kind, key, act, entry, admin) values ('travels', ${at}, 'save', '{}', 'x')`; await assert.rejects(moveDatabase(sql, to, { get: async () => Buffer.from("x"), put: async () => {} }, quiet), /already holds/);
   mkdirSync(path.join(folder, "content")); assert.ok(await pull(to, folder)); assert.deepEqual(JSON.parse(readFileSync(path.join(folder, "content/travels.json"), "utf8")), (await loadKind("travels")).published.travels); assert.ok(!readFileSync(path.join(folder, "content/travels.json"), "utf8").includes("draft"));
   await to.end();
+
+  // The same pictures copied into B2, twice, and the whole library working from there.
+  const cloud = fakeB2(), net = globalThis.fetch, { copyFiles } = await import("../scripts/storage.mts" as string), { b2, computer } = await import("../src/lib/cms/storage");
+  await computer.put(`originals/${(await media.originalOf(door.id))!.original!.split("/")[1]}`, Buffer.from("raw"), "image/jpeg");
+  globalThis.fetch = cloud.fetch; Object.assign(process.env, PRETEND); const bucket = (b2() as { shelf: never }).shelf;
+  assert.deepEqual(await copyFiles(sql, computer, bucket, quiet), { copied: 2, there: 0, lost: [] }); assert.deepEqual(await copyFiles(sql, computer, bucket, quiet), { copied: 0, there: 2, lost: [] }); assert.ok(existsSync(file(fresh.slice(1))), "the files here stay"); assert.ok(cloud.seen.every((one) => !one.startsWith("DELETE")));
+  const { GET: picture_ } = await import("../src/app/media/[name]/route"), serve = (src: string) => picture_(new Request(`http://x${src}`), { params: Promise.resolve({ name: src.split("/").pop()! }) });
+  const shown_ = await serve(fresh); assert.deepEqual([shown_.status, shown_.headers.get("content-type"), await shown_.text()], [200, "image/webp", "gate"]); assert.equal((await serve(door.src)).headers.get("location"), fresh, "an old address still leads on"); assert.equal((await serve("/media/none-1x1.webp")).status, 404);
+  const { item: lamp } = await media.add(picture("lamp", "Lamp")); assert.ok(cloud.now(lamp.src.slice(1))); assert.ok(!existsSync(file(lamp.src.slice(1))), "kept in the bucket only"); assert.ok(await media.replace(lamp.id, picture("lantern", "Lantern"))); assert.equal(cloud.now(lamp.src.slice(1)), null); assert.equal(await media.remove(lamp.id, me), "done");
+  // The daily backup: refused without its secret, one copy for the day and one for the month, with drafts and the picture list.
+  const { GET: backup } = await import("../src/app/api/cron/backup/route"), knock = (word: string) => backup(new Request("http://x/api/cron/backup", { headers: { authorization: `Bearer ${word}` } }));
+  assert.equal((await knock("")).status, 401); process.env.CRON_SECRET = "a-pretend-secret-1"; assert.equal((await knock("wrong")).status, 401); assert.equal((await knock(process.env.CRON_SECRET)).status, 200); assert.equal((await knock(process.env.CRON_SECRET)).status, 200);
+  const day = new Date().toISOString(), copies = cloud.keys().filter((one) => one.startsWith("backups/")); assert.deepEqual(copies, [`backups/day-${day.slice(8, 10)}.json`, `backups/month-${day.slice(5, 7)}.json`]);
+  const kept = JSON.parse(String(cloud.now(copies[0]))), all = await loadAll(); assert.deepEqual([kept.published, kept.drafts, kept.archived], [all.published, all.drafts, all.archived].map((one) => JSON.parse(JSON.stringify(one)))); assert.deepEqual(kept.pictures.map((one: { file: string }) => one.file), [fresh.slice(1)]);
+  globalThis.fetch = net; for (const name of Object.keys(PRETEND)) delete process.env[name];
 
   assert.ok((await act({ act: "archive", kind: "travels", key: at })).ok); assert.equal(await media.remove(door.id, me), "in use", "the archive still needs it");
   assert.ok((await act({ act: "delete", kind: "travels", key: at })).ok); assert.equal(await media.remove(door.id, me), "done"); assert.ok(!existsSync(file(fresh.slice(1)))); assert.equal(await media.remove(door.id, me), "gone");
@@ -122,7 +138,7 @@ try {
   const { note, recent } = await import("../src/lib/cms/audit"), { allowed, LIMITS } = await import("../src/lib/cms/limits");
   await note(me, "download backup");
   const log = (await recent(50))!;
-  assert.deepEqual(log.slice(0, 4).map((one) => one.act), ["download backup", "delete picture", "delete", "archive"]); assert.ok(log.every(({ admin }) => admin === me));
+  assert.deepEqual(log.slice(0, 4).map((one) => one.act), ["download backup", "delete picture", "delete", "archive"]); assert.deepEqual([...new Set(log.map(({ admin }) => admin))].sort(), [me, "cron"].sort());
   assert.equal((await recent(50, log[0].id))!.length, log.length - 1);
   await assert.rejects(sql`update audit_log set admin = 'someone else'`, /cannot be changed/); await assert.rejects(sql`delete from audit_log`, /cannot be changed/);
   const tries = []; for (let i = 0; i <= LIMITS.export; i++) tries.push(await allowed(me, "export", 1_800_000_000_000));

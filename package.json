@@ -17,6 +17,9 @@
     "seo:test": "python3 -m unittest discover -s scripts -p \"test_seo_validator.py\"",
     "db:migrate": "node --env-file-if-exists=.env.local --import tsx scripts/db.mts migrate",
     "db:local": "node --conditions=react-server --import tsx scripts/db.mts local",
+    "storage:check": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/storage.mts check",
+    "storage:copy": "node --env-file-if-exists=.env.local --conditions=react-server --import tsx scripts/storage.mts copy",
+    "neon": "bash scripts/connect-neon.sh",
     "db:stop": "node --conditions=react-server --import tsx scripts/db.mts stop"
   },
   "dependencies": {

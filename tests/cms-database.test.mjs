@@ -3,6 +3,7 @@ import { execFile, execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { promisify } from "node:util";
+import { addressOf } from "../src/lib/cms/address.ts";
 import { concerns, listAll } from "../src/lib/cms/overview.ts";
 import { asDesk } from "../src/lib/cms/desk.ts";
 
@@ -24,4 +25,9 @@ test("the overview only says what the content itself shows", () => {
 test("nothing secret about the CMS is named where a browser could read it", () => {
   for (const file of ["db", "storage", "archive", "audit", "limits", "store", "gate"]) assert.match(readFileSync(new URL(`src/lib/cms/${file}.ts`, root), "utf8"), /^import "server-only";/, file);
   assert.match(readFileSync(new URL(".gitignore", root), "utf8"), /^\/\.cms\/$/m);
+});
+
+test("a Neon address works as Neon gives it, and the server's identity is checked", () => {
+  assert.equal(addressOf(" postgresql://me:p%40ss@ep-x-pooler.neon.tech/neondb?sslmode=require&channel_binding=require\n"), "postgresql://me:p%40ss@ep-x-pooler.neon.tech/neondb?sslmode=verify-full");
+  assert.equal(addressOf("postgres://portfolio@127.0.0.1:54329/portfolio"), "postgres://portfolio@127.0.0.1:54329/portfolio");
 });
