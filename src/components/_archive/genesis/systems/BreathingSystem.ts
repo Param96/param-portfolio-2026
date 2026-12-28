@@ -1,5 +1,5 @@
 /**
- * BreathingSystem — the "pulse" of the entire scene.
+ * BreathingSystem: the "pulse" of the entire scene.
  *
  * A single sine wave (3.2 s period) that every visual system
  * samples each frame. Because everything breathes together the
@@ -66,7 +66,7 @@ function lerp(min: number, max: number, t: number): number {
 /**
  * Convert a raw 0–1 phase into concrete per-system effect values.
  *
- * Each range is intentionally subtle — the breathing should be
+ * Each range is intentionally subtle: the breathing should be
  * *felt* more than consciously noticed.
  */
 export function getBreathingEffects(phase: number): BreathingEffects {

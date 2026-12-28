@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server';
 import { Redis } from '@upstash/redis';
 import { auth } from '@clerk/nextjs/server';
+import { mayAdminister } from '@/lib/admin';
 
 export const revalidate = 0; // Live data, do not cache
 
 export async function GET() {
   const { userId } = await auth();
-  if (!userId) {
+  if (!mayAdminister(userId)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

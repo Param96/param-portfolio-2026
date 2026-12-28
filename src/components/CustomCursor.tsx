@@ -1,147 +1,74 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import "./cursor.css";
 
-type CursorVariant = "default" | "interactive" | "text" | "system";
+const TARGETS = 'a, button, [role="button"], input, select, textarea, [data-cursor]';
 
+/** What the pointer is over: the nearest ancestor wins. */
+function kindOf(target: Element | null): { kind: string; label?: string } {
+  const near = target?.closest(TARGETS);
+  if (near?.hasAttribute("data-cursor")) {
+    const kind = near.getAttribute("data-cursor");
+    if (kind === "text" || kind === "system") return { kind, label: near.getAttribute("data-cursor-label") || (kind === "text" ? "View" : "") };
+    return { kind: "default" };
+  }
+  return { kind: near || (target && getComputedStyle(target).cursor === "pointer") ? "interactive" : "default" };
+}
+
+/** A light, a dot and a ring that trail the pointer. They are moved directly, not through React, and rest when it does. */
 export default function CustomCursor() {
-  const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
-  const [variant, setVariant] = useState<CursorVariant>("default");
-  const [label, setLabel] = useState("View");
-  const [isVisible, setIsVisible] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const word = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    // Graceful degradation for mobile/touch devices
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    setIsVisible(true);
+    const node = root.current;
+    // Touch screens have no pointer to follow.
+    if (!node || matchMedia("(pointer: coarse)").matches) return;
+    const dot = node.querySelector<HTMLElement>(".cc-dot")!, trail = [...node.querySelectorAll<HTMLElement>(".cc:not(.cc-dot)")];
+    const aim = { x: 0, y: 0 }, tail = { x: 0, y: 0, vx: 0, vy: 0 }, tip = { x: 0, y: 0 };
+    let frame = 0, last = 0, over: EventTarget | null = null, begun = false;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-      
-      const target = e.target as HTMLElement | null;
-      let newVariant: CursorVariant = "default";
-      let newLabel = "View";
-
-      // Nearest ancestor wins using native DOM traversal
-      const closestElement = target?.closest('a, button, [role="button"], input, select, textarea, [data-cursor]');
-      
-      if (closestElement) {
-        if (closestElement.hasAttribute('data-cursor')) {
-          const type = closestElement.getAttribute('data-cursor');
-          if (type === "text" || type === "system") {
-            newVariant = type as CursorVariant;
-            newLabel = closestElement.getAttribute('data-cursor-label') || (type === "text" ? "View" : "");
-          }
-        } else {
-          // It's a standard interactive element
-          newVariant = "interactive";
-        }
-      } else if (target && window.getComputedStyle(target).cursor === "pointer") {
-        // Fallback for custom components using only CSS cursor: pointer
-        newVariant = "interactive";
+    const step = (now: number) => {
+      let left = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      // The same spring as before: stiffness 150, damping 15, mass 0.5. Small steps keep it steady.
+      for (; left > 0; left -= 0.004) {
+        const dt = Math.min(left, 0.004);
+        tail.vx += (300 * (aim.x - tail.x) - 30 * tail.vx) * dt; tail.vy += (300 * (aim.y - tail.y) - 30 * tail.vy) * dt;
+        tail.x += tail.vx * dt; tail.y += tail.vy * dt;
+        const near = 1 - Math.exp(-dt / 0.035);
+        tip.x += (aim.x - tip.x) * near; tip.y += (aim.y - tip.y) * near;
       }
-
-      setVariant(newVariant);
-      if (newLabel) setLabel(newLabel);
+      dot.style.transform = `translate3d(${tip.x}px, ${tip.y}px, 0)`;
+      for (const part of trail) part.style.transform = `translate3d(${tail.x}px, ${tail.y}px, 0)`;
+      const moving = Math.abs(aim.x - tail.x) + Math.abs(aim.y - tail.y) + Math.abs(tail.vx) + Math.abs(tail.vy) > 0.4;
+      frame = moving ? requestAnimationFrame(step) : 0;
     };
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    const move = (event: MouseEvent) => {
+      aim.x = event.clientX; aim.y = event.clientY;
+      if (!begun) { begun = true; tail.x = tip.x = aim.x; tail.y = tip.y = aim.y; }
+      if (event.target !== over) {
+        over = event.target;
+        const { kind, label } = kindOf(over instanceof Element ? over : null);
+        node.dataset.cursorKind = kind;
+        if (label && word.current) word.current.textContent = label;
+      }
+      if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+    };
+    window.addEventListener("mousemove", move, { passive: true });
+    return () => { window.removeEventListener("mousemove", move); cancelAnimationFrame(frame); };
   }, []);
 
-  if (!isVisible) return null;
-
-  // Unchanged spring config for consistent trailing physics
-  const springConfig = { type: "spring", stiffness: 150, damping: 15, mass: 0.5 } as const;
-  const tweenConfig = { type: "tween", ease: "backOut", duration: 0.15 } as const;
-  
-  // Transition settings for smooth cross-fades
-  const fadeTransition = { duration: 0.2, ease: "easeInOut" } as const;
-
-  // Glow logic (Yellowish-orange)
-  const glowColor = variant === "interactive" ? "#FF9500" : "#FFC840";
-  const isTextOrSystem = variant === "text" || variant === "system";
-
   return (
-    <>
-      {/* 1. Soft Glow Layer (Lowest Z, NO blend mode, tracks variant accent) */}
-      <motion.div
-        className="fixed top-0 left-0 w-32 h-32 pointer-events-none z-[10002]"
-        style={{
-          background: `radial-gradient(circle, ${glowColor} 0%, transparent 60%)`,
-        }}
-        animate={{
-          x: mousePos.x - 64, // Center of 128px
-          y: mousePos.y - 64,
-          opacity: variant === "interactive" ? 0.25 : 0.15,
-          scale: variant === "interactive" ? 1.2 : 1,
-        }}
-        transition={springConfig}
-      />
-
-      {/* 2. Default & Interactive: Inner Dot */}
-      <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-[var(--moss)] rounded-full pointer-events-none z-[10004] mix-blend-difference"
-        animate={{
-          x: mousePos.x - 4,
-          y: mousePos.y - 4,
-          scale: variant === "interactive" ? 0.5 : 1,
-          opacity: isTextOrSystem ? 0 : 1,
-        }}
-        transition={{ ...tweenConfig, opacity: fadeTransition }}
-      />
-      
-      {/* 3. Default & Interactive: Outer Ring */}
-      <motion.div
-        className="fixed top-0 left-0 w-8 h-8 border border-[var(--moss)] rounded-full pointer-events-none z-[10003] mix-blend-difference"
-        animate={{
-          x: mousePos.x - 16,
-          y: mousePos.y - 16,
-          scale: variant === "interactive" ? 1.5 : 1,
-          borderColor: variant === "interactive" ? "var(--amber)" : "var(--moss)",
-          opacity: isTextOrSystem ? 0 : 1,
-        }}
-        transition={{ ...springConfig, opacity: fadeTransition }}
-      />
-
-      {/* 4. Text Variant: Capsule */}
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[10003] mix-blend-difference"
-        animate={{
-          x: mousePos.x,
-          y: mousePos.y,
-          opacity: variant === "text" ? 1 : 0,
-          scale: variant === "text" ? 1 : 0.8,
-        }}
-        transition={{ ...springConfig, opacity: fadeTransition }}
-      >
-        <div className="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center px-4 py-1.5 border border-[var(--moss)] rounded-full bg-transparent whitespace-nowrap">
-          <span className="font-inter text-[10px] tracking-[0.2em] uppercase text-[var(--moss)] font-semibold mt-[1px]">
-            {label}
-          </span>
-        </div>
-      </motion.div>
-
-      {/* 5. System Variant: Line-art Crosshair */}
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[10003] mix-blend-difference text-[var(--moss)]"
-        animate={{
-          x: mousePos.x,
-          y: mousePos.y,
-          opacity: variant === "system" ? 1 : 0,
-          scale: variant === "system" ? 1 : 0.5,
-          rotate: variant === "system" ? 90 : 0,
-        }}
-        transition={{ ...springConfig, opacity: fadeTransition }}
-      >
-        <div className="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-6 h-6">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M12 2v6 M12 16v6 M2 12h6 M16 12h6" />
-          </svg>
-        </div>
-      </motion.div>
-    </>
+    <div ref={root} aria-hidden="true">
+      <div className="cc cc-glow"><i /></div>
+      <div className="cc cc-dot"><i /></div>
+      <div className="cc cc-ring"><i /></div>
+      <div className="cc cc-word"><span ref={word}>View</span></div>
+      <div className="cc cc-cross">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v6 M12 16v6 M2 12h6 M16 12h6" /></svg>
+      </div>
+    </div>
   );
 }

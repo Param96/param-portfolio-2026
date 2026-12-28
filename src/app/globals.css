@@ -51,7 +51,7 @@
 }
 
 /* ===================================================================
-   GLOBAL THEME ENGINE — LIVING MEADOW
+   GLOBAL THEME ENGINE: LIVING MEADOW
    =================================================================== */
 
 :root {
@@ -209,6 +209,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Leaves room for the signboard (world/signboard). */
+  scroll-padding-top: 72px;
   background-color: var(--bg-page);
   transition: background-color 1s var(--ease-organic), color 1s var(--ease-organic);
 }
@@ -239,6 +241,11 @@ body {
   }
 }
 
+/* The world's light turning from one part of the day to the next (world/turn.ts). Clicks go through to the live page underneath. */
+[data-turning]::view-transition { pointer-events: none; }
+[data-turning]::view-transition-group(root) { animation-duration: 2.4s; }
+[data-turning]::view-transition-old(root), [data-turning]::view-transition-new(root) { animation-duration: 2.4s; animation-timing-function: ease-in-out; }
+
 /* --- Utility Classes --- */
 @layer utilities {
   .pull-quote {
@@ -267,7 +274,10 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
 
+/* Footer butterflies: ambient, so outside the reduced-motion block above */
+@media (prefers-reduced-motion: no-preference) {
 @keyframes butterfly-drift-1 {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-3px) rotate(2deg); }
@@ -290,3 +300,7 @@ body {
 .animate-butterfly-drift-3 {
   animation: butterfly-drift-3 3.5s ease-in-out infinite;
 }}
+
+/* A new page is there at once; this only softens the change (template.tsx). */
+@keyframes page-in { from { opacity: .3; } }
+@media (prefers-reduced-motion: no-preference) { .page-in { animation: page-in .22s ease-out; } }

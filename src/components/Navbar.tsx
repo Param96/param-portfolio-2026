@@ -7,7 +7,7 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-
 import { ArrowRight, Menu, X } from "lucide-react";
 import { navLinks } from "@/data/navigation";
 import { Show, UserButton, SignInButton } from "@clerk/nextjs";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 import { Logo } from "./Logo";
 
 export default function Navbar() {

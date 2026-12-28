@@ -1,0 +1,16 @@
+[
+  {
+    "id": "faf8ecdf-ba54-48ee-b003-19a02b2ca9ee",
+    "title": "Welcome to the lab",
+    "slug": "faf8ecdf-ba54-48ee-b003-19a02b2ca9ee",
+    "body": "Hi and welcome",
+    "category": "Observations",
+    "tags": [
+      "reading"
+    ],
+    "publishedAt": "2026-07-14T06:03:18.108Z",
+    "featured": false,
+    "color": "parchment",
+    "updatedAt": "2026-07-14T06:11:44Z"
+  }
+]

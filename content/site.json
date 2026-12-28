@@ -1,0 +1,100 @@
+{
+  "intro": "A curious mind exploring the intersection of Artificial Intelligence, research, engineering and ideas worth building.",
+  "bio": "Param Patel is a Computer Science student focused on AI, machine learning and research, who also builds the software around them.",
+  "headline": "Computer Science Student, AI/ML & Research",
+  "about": {
+    "title": "Building Systems That Feel Like The Future",
+    "lead": "I am a Computer Science student focused on AI, machine learning and research. I lead data verification in a CERT-In-backed cybersecurity course research initiative, and I build the software around the ideas I study.",
+    "focus": [
+      "Agentic AI",
+      "Applied ML",
+      "Automation Workflows",
+      "Intelligent Infrastructure",
+      "Experimental Interfaces",
+      "Startup Systems"
+    ],
+    "quote": "I like building systems that survive real-world chaos."
+  },
+  "credentials": [
+    {
+      "title": "IBM Full Stack Software Developer",
+      "provider": "IBM, on Coursera",
+      "date": "June 2025"
+    },
+    {
+      "title": "Machine Learning Specialization",
+      "provider": "Taught by Andrew Ng"
+    },
+    {
+      "title": "Aspire Leaders Program"
+    },
+    {
+      "title": "YIIC 2.0",
+      "provider": "Scaler School of Technology"
+    }
+  ],
+  "links": {
+    "email": "paramppatel100@gmail.com",
+    "github": "https://github.com/Param96",
+    "linkedin": "https://www.linkedin.com/in/paramp06/",
+    "instagram": "https://www.instagram.com/param_230/"
+  },
+  "excites": [
+    {
+      "main": "Agentic AI Systems",
+      "sub": "orchestration layers, autonomous workflows, intelligent routing"
+    },
+    {
+      "main": "Machine Learning Research",
+      "sub": "computer vision, data verification, evaluation"
+    },
+    {
+      "main": "Experimental Interfaces",
+      "sub": "physics-based interactions, cinematic layouts, spatial design"
+    },
+    {
+      "main": "Intelligent Workflows",
+      "sub": "LLM integration, deterministic loops, data pipelines"
+    },
+    {
+      "main": "Building From 0 → 1",
+      "sub": "rapid prototyping, founder-led engineering, product strategy"
+    },
+    {
+      "main": "Weird Ideas Worth Building",
+      "sub": "moonshots, untested theories, ambitious experiments"
+    }
+  ],
+  "openFor": [
+    "AI/ML Research Internships",
+    "Research Collaborations",
+    "Fellowships",
+    "AI Product Building",
+    "MVP Development",
+    "Experimental Engineering",
+    "Intelligent Automation Systems",
+    "Founder Networks"
+  ],
+  "currentFocus": [
+    "AI Verification Systems",
+    "Machine Learning",
+    "Experimental AI Workflows",
+    "Intelligent Automation"
+  ],
+  "quotes": [
+    {
+      "words": "I like ambitious people with weird ideas.",
+      "on": "On Collaboration"
+    },
+    {
+      "words": "I enjoy building systems that feel slightly impossible.",
+      "on": "On Building"
+    }
+  ],
+  "subjects": [
+    "Research Collaboration",
+    "Startup / Founder Chat",
+    "Project Inquiry",
+    "Just Saying Hi"
+  ]
+}

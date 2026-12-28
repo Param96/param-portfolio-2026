@@ -27,14 +27,14 @@ export default function FounderIntro() {
   const yContent = useTransform(scrollYProgress, [0, 1], ["5%", "-5%"]);
 
   return (
-    <section ref={containerRef} className="relative bg-[var(--bg-page)] w-full py-20 md:py-40 overflow-hidden border-t border-border-strong/10">
+    <section id="about" ref={containerRef} className="relative bg-[var(--bg-page)] w-full py-20 md:py-40 overflow-hidden border-t border-border-strong/10">
       
       {/* ── CINEMATIC ATMOSPHERE ── */}
       <div className="absolute inset-0 pointer-events-none z-0 mix-blend-multiply opacity-60">
         <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-accent-primary/20 rounded-full blur-[150px]" />
         <div className="absolute bottom-[10%] right-[10%] w-[600px] h-[600px] bg-accent-sage/15 rounded-full blur-[150px]" />
       </div>
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none z-0" />
 
       <div className="max-w-[90rem] mx-auto px-6 relative z-10">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
@@ -94,16 +94,18 @@ export default function FounderIntro() {
               <div className="w-8 h-[1px] bg-[var(--amber)]" />
               <span className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-[var(--moss)] font-inter flex items-center gap-2 group cursor-crosshair">
                 About The Builder
-                <span 
+                <button
+                  type="button"
+                  aria-label="Open the Oracle Root terminal"
                   onClick={() => toggleTerminal()}
-                  className="text-[14px] opacity-30 hover:opacity-100 transition-opacity duration-1000 select-none flex items-center cursor-pointer hover:scale-110 active:scale-95"
+                  className="text-[14px] opacity-30 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-1000 select-none flex items-center cursor-pointer hover:scale-110 active:scale-95"
                   title="Initialize Neural Link"
                 >
                   🍎 
                   <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-1000 ml-2 text-[8px] md:text-[10px] uppercase tracking-[0.2em] text-[var(--moss-dim)] whitespace-nowrap">
                     ~ neural link
                   </span>
-                </span>
+                </button>
               </span>
             </motion.div>
 

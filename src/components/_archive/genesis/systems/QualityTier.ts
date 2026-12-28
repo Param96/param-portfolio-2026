@@ -1,5 +1,5 @@
 /**
- * QualityTier — GPU capability detection and adaptive feature flags.
+ * QualityTier: GPU capability detection and adaptive feature flags.
  *
  * Probes WebGL renderer strings, core count, and device memory to
  * bucket the user into one of four quality tiers, then returns a
@@ -122,7 +122,7 @@ function scoreFromRenderer(renderer: string): number {
   for (const { pattern, score } of GPU_SCORES) {
     if (pattern.test(renderer)) return score;
   }
-  // Unknown — assume mid-range
+  // Unknown: assume mid-range
   return 1500;
 }
 

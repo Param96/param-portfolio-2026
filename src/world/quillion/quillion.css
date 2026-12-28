@@ -1,0 +1,93 @@
+/* Sir Quillion's invitation and his chat: the same on every page. Ink and paper match world.css. */
+.q-bubble, .q-chat { --ink: #2a1d18; --paper: #fbf0d6; --serif: var(--font-fraunces), Georgia, serif; --sans: var(--font-inter), system-ui, sans-serif; --hand: var(--font-caveat), cursive; }
+.q-bubble { position: absolute; z-index: 9; left: 50%; bottom: 97%; translate: calc(-50% + var(--shift, 0px)) 0; width: max-content; max-width: 264px; padding: 10px 14px; border: 2.4px solid var(--ink); border-radius: 20px 18px 21px 17px / 18px 21px 17px 20px; background: #fdf5e2; color: var(--ink); font: 500 15px/1.35 var(--serif); text-align: center; text-wrap: balance; pointer-events: none; animation: q-speak .32s var(--ease-spring, ease-out); }
+.q-bubble::after { content: ""; position: absolute; left: calc(50% - var(--shift, 0px)); bottom: -8px; width: 12px; height: 12px; margin-left: -6px; border: solid var(--ink); border-width: 0 2.4px 2.4px 0; background: inherit; rotate: 45deg; }
+/* On the homepage's first scene he is placed in scene units; the button's own style says where. */
+.w-touch ~ .q-bubble { left: 0; bottom: calc(var(--ay) * -1.15 * var(--s) * var(--u)); }
+.q-invitation { width: min(310px, calc(100vw - 20px)); max-width: none; padding: 11px 14px 13px; pointer-events: auto; box-shadow: 0 6px 16px #10180a40; }
+.q-invitation p { padding: 0 17px; }
+.q-ask { position: relative; z-index: 1; min-height: 44px; margin-top: 9px; padding: 0 18px; border: 2.6px solid var(--ink); border-radius: 15px 12px 16px 11px; background: #a5351f; color: #fff6e6; font: 600 16px/1.1 var(--serif); box-shadow: 0 3px 0 var(--ink); transition: translate .2s, box-shadow .2s; }
+.q-ask:hover { translate: 0 -2px; box-shadow: 0 5px 0 var(--ink); }
+.q-ask:active { translate: 0 2px; box-shadow: 0 1px 0 var(--ink); }
+.q-dismiss { position: absolute; right: -3px; top: -3px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink); }
+.q-dismiss svg, .w-at .q-dismiss svg { position: static; width: 17px; height: 17px; }
+.q-dismiss:hover { background: #f3dfb2; }
+.q-invitation button:focus-visible { outline: 3px solid #a5351f; outline-offset: 2px; }
+.q-knight:has(.q-bubble) { z-index: 8; }
+
+/* The chat */
+html:has(.q-chat[open]) { overflow: hidden; }
+.q-chat { position: fixed; inset: 0; width: min(860px, calc(100vw - 32px)); height: min(740px, calc(100dvh - 32px)); margin: auto; padding: 0; border: 0; background: none; color: var(--ink); font: 400 16.5px/1.55 var(--sans); overflow: visible; }
+.q-chat[open] { display: grid; grid-template-columns: 230px minmax(0, 1fr); animation: q-open .3s ease-out; }
+.q-chat::backdrop { background: #140c0996; }
+/* The site's own pointer is drawn under a dialog, so the browser's is used here. */
+.q-chat, .q-chat::backdrop, .q-chat.q-chat * { cursor: auto !important; }
+.q-chat.q-chat :is(a, button, a *, button *) { cursor: pointer !important; }
+.q-chat .q-host { --p: 1.16; position: relative; align-self: end; margin: 0 0 6px -8px; }
+.q-scroll { position: relative; display: flex; flex-direction: column; min-height: 0; border: 3px solid var(--ink); border-radius: 22px 18px 24px 17px / 18px 22px 17px 23px; background: radial-gradient(120% 60% at 20% 0, #fffaf0, #fbf0d600 60%), var(--paper); box-shadow: 0 5px 0 var(--ink), 0 22px 44px #0f0a0773; }
+.q-scroll::before { content: ""; position: absolute; left: -14px; bottom: 210px; width: 24px; height: 24px; background: var(--paper); border: solid var(--ink); border-width: 0 0 3px 3px; rotate: 45deg; }
+.q-scroll header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 12px 26px; border-bottom: 2px dashed #2a1d1855; }
+.q-hand { font: 700 21px/1.1 var(--hand); color: #7c3b2c; }
+.q-chat h2 { font: 600 31px/1.15 var(--serif); }
+.q-chat h2:focus { outline: none; }
+.q-close { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border: 3px solid var(--ink); border-radius: 51% 48% 52% 47% / 48% 52% 47% 53%; background: #f3dfb2; color: var(--ink); }
+.q-close:hover { background: #ffe9b8; }
+.q-close svg { width: 24px; height: 24px; stroke-width: 2.6; }
+.q-said { position: relative; display: flex; flex-direction: column; gap: 18px; flex: 1; min-height: 0; padding: 18px 26px 16px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #a87422 #0000; }
+.q-turn { transition: opacity .35s, translate .35s; }
+@starting-style { .q-turn { opacity: 0; translate: 0 8px; } }
+.q-words > p { font-size: 18px; white-space: pre-line; overflow-wrap: anywhere; }
+.q-words[data-trouble] > p { padding-left: 14px; border-left: 4px solid #a87422; }
+.q-asked { width: fit-content; max-width: 88%; margin: 0 0 10px auto; padding: 7px 14px 8px; border: 2.4px solid var(--ink); border-radius: 15px 12px 5px 14px; background: #d6e3bb; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.q-said dl { display: grid; gap: 10px; margin: 12px 0 4px; padding-left: 16px; border-left: 4px solid #c8372f; overflow-wrap: anywhere; }
+.q-said dt { font: 600 18px/1.3 var(--serif); }
+.q-said dd { margin: 0; line-height: 1.5; }
+.q-next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.q-go, .q-send { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border: 2.6px solid var(--ink); border-radius: 15px 12px 16px 11px; background: #f3dfb2; color: var(--ink); font: 600 16px/1.15 var(--serif); box-shadow: 0 3px 0 var(--ink); }
+.q-go:hover { background: #ffe9b8; }
+.q-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.q-words .q-chips { margin-top: 14px; }
+.q-liked { padding-top: 16px; border-top: 2px dashed #2a1d1833; }
+.q-chips button { min-height: 44px; padding: 6px 14px; border: 2.4px solid var(--ink); border-radius: 15px 12px 16px 11px; background: #f3dfb2; color: var(--ink); font: 500 15px/1.25 var(--sans); text-align: left; overflow-wrap: anywhere; }
+.q-chips button:hover { background: #ffe9b8; }
+.q-chips [data-read] { background: #e6d9b8; }
+.q-chat [aria-disabled] { opacity: .55; }
+.q-leafing { font: 700 23px/1.2 var(--hand); color: #7c3b2c; }
+.q-leafing i { display: inline-block; width: 5px; height: 5px; margin-left: 5px; border-radius: 50%; background: currentColor; animation: q-leaf 1.2s ease-in-out infinite; }
+.q-leafing i:nth-child(2) { animation-delay: .2s; } .q-leafing i:nth-child(3) { animation-delay: .4s; }
+.q-scroll form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 12px 26px 18px; border-top: 2px dashed #2a1d1855; }
+.q-scroll label { grid-column: 1 / -1; font-weight: 500; }
+.q-scroll input { min-width: 0; min-height: 48px; padding: 0 14px; border: 2.4px solid var(--ink); border-radius: 14px 12px 15px 11px; background: #fffaf0; color: var(--ink); font: 400 16px/1.2 var(--sans); }
+.q-scroll input::placeholder { color: #6b574d; }
+.q-send { background: #a5351f; color: #fff6e6; }
+#q-note { grid-column: 1 / -1; font-size: 13.5px; line-height: 1.4; color: #56423a; }
+.q-chat :is(a, button, input, .q-said):focus-visible { outline: 3px solid #a5351f; outline-offset: 2px; }
+.q-said:focus-visible { outline-offset: -4px; }
+
+/* On a phone he looks over the top of the page he is reading from. */
+@media (max-width: 760px) {
+  .q-chat { width: calc(100vw - 16px); height: calc(100dvh - 16px); }
+  .q-chat[open] { display: block; padding-top: 58px; }
+  .q-chat .q-host { --p: .62; position: absolute; left: 14px; top: -14px; margin: 0; clip-path: inset(0 -20% 57% -20%); }
+  .q-scroll { height: 100%; }
+  .q-scroll::before { display: none; }
+  .q-scroll header { padding: 10px 10px 9px 18px; }
+  .q-hand { font-size: 19px; } .q-chat h2 { font-size: 26px; }
+  .q-said { padding: 14px 18px; } .q-words > p { font-size: 17px; }
+  .q-scroll form { padding: 9px 18px 13px; }
+}
+/* A phone on its side */
+@media (max-height: 480px) {
+  .q-chat { height: calc(100dvh - 12px); } .q-chat[open] { padding-top: 0; }
+  .q-chat .q-host { --p: .8; }
+  .q-scroll::before { bottom: 120px; }
+  .q-scroll header { padding: 6px 10px 6px 20px; } .q-hand, .q-scroll label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .q-chat h2 { font-size: 22px; }
+  .q-close { width: 44px; height: 44px; }
+  .q-scroll form { padding: 7px 18px 8px; gap: 4px 10px; } #q-note { font-size: 12.5px; }
+}
+@media (max-height: 480px) and (max-width: 760px) { .q-chat .q-host { display: none; } }
+
+@keyframes q-speak { from { opacity: 0; scale: .92; } }
+@keyframes q-open { from { opacity: 0; translate: 0 14px; } }
+@keyframes q-leaf { 0%, 100% { opacity: .25; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .q-bubble, .q-chat[open], .q-leafing i { animation: none; } .q-turn { transition: none; } }

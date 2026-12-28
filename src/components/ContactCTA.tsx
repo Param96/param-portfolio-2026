@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Github, Linkedin, Mail, Instagram } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 
 export default function ContactCTA() {
   return (

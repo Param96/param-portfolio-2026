@@ -1,56 +1,43 @@
 import { Metadata } from "next";
 import { projects } from "@/content/projects";
-import EvolvingSystemsList from "@/components/EvolvingSystemsList";
-import { ProjectsHero } from "@/components/hero/meadow/ClientHeroes";
+import { getArchive } from "@/lib/github/fetch";
+import Archives from "@/world/castle/archives/Archives";
+import Chronicle from "@/world/castle/Chronicle";
+import Courtyard from "@/world/castle/Courtyard";
+import Hall from "@/world/castle/Hall";
+import { worldColourCss } from "@/world/colours";
+import "@/world/journey/journey.css";
+import "@/world/castle/castle.css";
+import "@/world/castle/archives/archives.css";
+import "@/world/castle/leaving.css";
 
-import { DEFAULT_SOCIAL_IMAGE, generateCollectionPageJsonLd } from "@/lib/seo";
+import { generateBreadcrumbJsonLd, generateCollectionPageJsonLd, generateProjectsJsonLd, pageMetadata, descriptionOf } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Projects — AI, Machine Learning & Software",
-  description:
-    "AI, machine learning and software projects by Param Patel, with how each one works and how finished it is.",
-  alternates: {
-    canonical: "/projects",
-  },
-  openGraph: {
-    images: [DEFAULT_SOCIAL_IMAGE],
-    type: "website",
-    locale: "en_US",
-    siteName: "Param Patel",
-    title: "Projects — AI, Machine Learning & Software | Param Patel",
-    description:
-      "AI, machine learning and software projects by Param Patel, with how each one works and how finished it is.",
-    url: "/projects",
-  },
-  twitter: {
-    card: "summary_large_image",
-    creator: "@param_230",
-    title: "Projects — AI, Machine Learning & Software | Param Patel",
-    description:
-      "AI, machine learning and software projects by Param Patel, with how each one works and how finished it is.",
-  },
-};
+const DESCRIPTION = descriptionOf("projects");
+export const metadata: Metadata = pageMetadata({ title: "Projects", description: DESCRIPTION, path: "/projects", image: "projects" });
 
-export default function ProjectsPage() {
+/** GitHub is asked again every six hours. */
+export const revalidate = 21600;
+
+export default async function ProjectsPage() {
+  const archive = await getArchive();
   return (
-    <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] overflow-x-hidden selection:bg-[var(--amber)] selection:text-bg-main font-inter transition-colors duration-1000 ease-in-out">
+    <div className="world j-journey c-castle relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            generateCollectionPageJsonLd({
-              name: "Projects — Param Patel",
-              description: "AI, machine learning and software projects by Param Patel, with how each one works and how finished it is.",
-              url: "/projects",
-            })
-          ),
+          __html: JSON.stringify([
+            generateCollectionPageJsonLd({ name: "Projects by Param Patel", description: DESCRIPTION, url: "/projects" }),
+            generateBreadcrumbJsonLd([{ name: "Home", href: "/" }, { name: "Projects", href: "/projects" }]),
+            generateProjectsJsonLd(projects),
+          ]),
         }}
       />
-      {/* 3D Immersive Hero */}
-      <ProjectsHero />
-
-      {/* Projects */}
-      <EvolvingSystemsList projects={projects} />
+      <style dangerouslySetInnerHTML={{ __html: worldColourCss }} />
+      <Courtyard />
+      <Hall projects={projects} />
+      <Archives archive={archive} />
+      <Chronicle />
     </div>
   );
 }

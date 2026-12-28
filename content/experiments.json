@@ -1,0 +1,227 @@
+[
+  {
+    "id": "perfect",
+    "title": "The perfect score that meant nothing",
+    "sign": "The perfect score",
+    "drawing": "perfect",
+    "origin": "From a project",
+    "question": "What does 100% prove when I wrote the answers myself?",
+    "why": "The classifier in AI Verify Agent sorts course records into labels such as valid or outdated. It had to learn that from something.",
+    "approach": [
+      "Generated 2,000 synthetic records with 14 features each.",
+      "Labelled every one with five simple rules.",
+      "Trained XGBoost on 1,600 and tested it on the other 400."
+    ],
+    "tools": [
+      "Python",
+      "XGBoost",
+      "scikit-learn"
+    ],
+    "observed": [
+      {
+        "text": "It scored 100% on the 400 records it had not seen. Always guessing the commonest label would have scored 54.5%.",
+        "proof": "Measured",
+        "evidence": "AI Verify Agent: logs/agent.log and models/metrics.json, 30 May 2026. The same result came out when the public ml/trainer.py was run again on 28 December 2026."
+      },
+      {
+        "text": "The labels came from the same five rules every time, so the test could only ask whether the model had found those rules.",
+        "proof": "Seen in the code"
+      },
+      {
+        "text": "How well it sorts real course pages.",
+        "proof": "Not tested"
+      }
+    ],
+    "worked": "The training pipeline runs from start to finish, and the same seed gives the same result every time.",
+    "failed": "The score says nothing about real course pages. No real record was in the test.",
+    "learned": "A held-back test is only as honest as its labels. A perfect score is a reason to look at where the answers came from.",
+    "status": "The next step is a test on real records, labelled by people.",
+    "limits": "One run, on synthetic data only. The tool supports a course research initiative backed by CERT-In. CERT-In has not certified or approved the tool.",
+    "code": {
+      "href": "https://github.com/Param96/AI-Verification-Agent/blob/main/ml/trainer.py",
+      "label": "Read the training code"
+    },
+    "bench": {
+      "href": "#reactor",
+      "label": "Re-create it in the reactor"
+    }
+  },
+  {
+    "id": "handover",
+    "title": "When a keyword pretends to be a decision",
+    "sign": "The handover",
+    "drawing": "handover",
+    "origin": "From a project",
+    "question": "Can separate agents share out the work between them?",
+    "why": "In Jarvis I wanted specialists for general questions, coding and research, and not one assistant doing everything.",
+    "approach": [
+      "Gave three agents their own instructions, tools and skills.",
+      "Kept one agent active in each conversation.",
+      "Wrote a first rule for handing a message to the coding agent."
+    ],
+    "tools": [
+      "Python",
+      "FastAPI",
+      "WebSockets"
+    ],
+    "observed": [
+      {
+        "text": "A message goes to the coding agent if it contains “code”, “python” or “script”. No model makes that choice.",
+        "proof": "Seen in the code"
+      },
+      {
+        "text": "Nothing in the chat path calls the research agent, web search or the file tools yet.",
+        "proof": "Seen in the code"
+      },
+      {
+        "text": "Whether several agents do better than one assistant.",
+        "proof": "Not tested"
+      }
+    ],
+    "worked": "The parts are separate: each agent has its own instructions, model and list of tools.",
+    "failed": "The rule matches letters, not meaning. “Postcode” contains “code”, so it goes to the coding agent.",
+    "learned": "Naming three agents does not make them work together. The hard part is deciding who should act.",
+    "status": "The next step is to let a model choose, then compare it with one assistant.",
+    "limits": "This comes from reading the code. No run was measured.",
+    "code": {
+      "href": "https://github.com/Param96/Jarvis/blob/main/jarvis_backend/services/conversation.py",
+      "label": "Read the handover code"
+    },
+    "bench": {
+      "href": "#handover",
+      "label": "Try the rule yourself"
+    }
+  },
+  {
+    "id": "grounded",
+    "title": "Stopping a character making things up",
+    "sign": "The honest knight",
+    "drawing": "grounded",
+    "origin": "From this site",
+    "question": "Can a language model talk about me without inventing anything?",
+    "why": "Sir Quillion answers questions about a real person, so a smooth, wrong answer would matter.",
+    "approach": [
+      "Search a small book of written facts for the question.",
+      "Let the model answer from what was found and nothing else.",
+      "Check the answer before anyone sees it."
+    ],
+    "tools": [
+      "TypeScript",
+      "Next.js",
+      "Gemini",
+      "BM25 search"
+    ],
+    "observed": [
+      {
+        "text": "Any number, web address or percentage that is not in the facts stops the answer.",
+        "proof": "Seen in the code"
+      },
+      {
+        "text": "The search matches words and not meaning, so an oddly worded question can miss.",
+        "proof": "Seen in the code"
+      },
+      {
+        "text": "How often his answers are right.",
+        "proof": "Not tested"
+      }
+    ],
+    "worked": "Private questions are declined before a model is asked. When the model is out of reach, he reads from the book.",
+    "failed": "The check cannot prove an answer true. A wrong claim with no number in it could still get through.",
+    "learned": "Checking an answer after it is written is a separate job from asking the model to be careful.",
+    "status": "Working on this site.",
+    "limits": "No set of test questions has been scored yet.",
+    "bench": {
+      "href": "#pipeline",
+      "label": "Watch him find an answer"
+    }
+  },
+  {
+    "id": "spam",
+    "title": "Does a bigger network catch more spam?",
+    "sign": "The spam filter",
+    "drawing": "spam",
+    "origin": "Coursework",
+    "question": "Is a larger neural network worth the wait?",
+    "why": "It is easy to assume that more neurons mean a better model.",
+    "approach": [
+      "Turned 5,728 emails into word scores with TF-IDF, keeping 1,000 words.",
+      "Held back 1,146 emails for the test.",
+      "Trained four networks, from one layer of 16 neurons to two layers of 128 and 64."
+    ],
+    "tools": [
+      "Python",
+      "scikit-learn",
+      "TF-IDF"
+    ],
+    "observed": [
+      {
+        "text": "Three of the four scored 98.7%, and the one with the most neurons 98.6%. That gap is one email.",
+        "proof": "Measured",
+        "evidence": "Coursework notebook, experiment 10: printed output"
+      },
+      {
+        "text": "Training took between 2.3 and 5.1 seconds. Neither of the two slowest networks scored any higher.",
+        "proof": "Measured",
+        "evidence": "Coursework notebook, experiment 10: printed output"
+      },
+      {
+        "text": "Always answering “not spam” scores 76.1%.",
+        "proof": "Measured",
+        "evidence": "Coursework notebook, experiment 10: printed output"
+      }
+    ],
+    "worked": "The smallest network was enough.",
+    "failed": "The word list was built from all the emails before the test ones were set aside, so a little of the test leaked into training.",
+    "learned": "Start small. Add size only when a small model has clearly run out of room.",
+    "status": "Finished, as coursework.",
+    "limits": "One run of each, so small differences mean little. The machine was not recorded, and the times belong to that machine only.",
+    "bench": {
+      "href": "#observatory",
+      "label": "Compare the four runs"
+    }
+  },
+  {
+    "id": "tree",
+    "title": "When 88% is worse than guessing",
+    "sign": "The overgrown tree",
+    "drawing": "tree",
+    "origin": "Coursework",
+    "question": "Is a decision tree that is right 88% of the time any good?",
+    "why": "Most of the rows shared one label, which makes accuracy easy to misread.",
+    "approach": [
+      "Trained a decision tree with no limit on its growth.",
+      "Trained it again with a depth limit, and again with pruning.",
+      "Compared all three on 300,000 held-back rows."
+    ],
+    "tools": [
+      "Python",
+      "scikit-learn"
+    ],
+    "observed": [
+      {
+        "text": "The full tree scored 88.1%. Always answering “Low” scores 93.8%.",
+        "proof": "Measured",
+        "evidence": "Coursework notebook, experiment 3: printed classification reports"
+      },
+      {
+        "text": "With a limit of five levels it scored 94.6%, just above the guess.",
+        "proof": "Measured",
+        "evidence": "Coursework notebook, experiment 3: printed classification reports"
+      },
+      {
+        "text": "The limited tree found about 1% of the “High” rows, the rarest kind. The full tree found about 5%.",
+        "proof": "Measured",
+        "evidence": "Coursework notebook, experiment 3: printed classification reports"
+      }
+    ],
+    "worked": "Limiting the depth raised the score by more than six points.",
+    "failed": "No version could find the rare rows, and the better score hid it.",
+    "learned": "Work out the score of a guess first, then look at the rarest class before the average.",
+    "status": "Finished, as coursework.",
+    "limits": "One run of each, on one coursework data set.",
+    "bench": {
+      "href": "#observatory",
+      "label": "Compare the three trees"
+    }
+  }
+]

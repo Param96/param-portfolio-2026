@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { PortableText } from "next-sanity";
-import posthog from "posthog-js";
+import Blocks from "@/components/Blocks";
+import posthog from "@/lib/track";
 
 export default function LabNotesList({ notes }: { notes: any[] }) {
   if (!notes || notes.length === 0) {
@@ -53,7 +53,7 @@ export default function LabNotesList({ notes }: { notes: any[] }) {
             </Link>
             <div className="prose prose-p:text-[#354F52] prose-p:leading-relaxed text-sm max-w-none">
               {note.content ? (
-                <PortableText value={note.content} />
+                <Blocks blocks={note.content} parts={{}} />
               ) : (
                 <p>No content provided.</p>
               )}

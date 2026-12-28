@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 
 export function useCinematicInteraction(componentName: string) {
   const hoverStartTime = useRef<number | null>(null);

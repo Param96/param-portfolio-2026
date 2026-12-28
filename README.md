@@ -1,6 +1,6 @@
 # Param Patel - Living System Portfolio
 
-Welcome to the repository for my personal portfolio website! This project is a modern, interactive Next.js application designed to showcase my projects, research, and lab notes. More than a static site, this is engineered as a **"Living System"**—an interactive ecosystem that evolves, reacts to time, and blends cutting-edge web technologies with intricate design metaphors.
+Welcome to the repository for my personal portfolio website! This project is a modern, interactive Next.js application designed to showcase my projects, research, and lab notes. More than a static site, this is engineered as a **"Living System"**: an interactive ecosystem that evolves, reacts to time, and blends cutting-edge web technologies with intricate design metaphors.
 
 ## Live Website
 
@@ -41,7 +41,7 @@ The project leverages a highly modern web development stack to deliver this imme
 
 ### Backend, AI, CMS & Services
 - **[Google GenAI API](https://ai.google.dev/)** - Powering the Oracle Terminal's RAG embeddings and streaming chat.
-- **[Sanity](https://www.sanity.io/)** - Headless CMS for managing projects, notes, and dynamic content.
+- **Portfolio CMS** (`/admin`) - A hand-built admin area for projects, articles, notes and page text.
 - **[Clerk](https://clerk.com/)** - Secure and seamless user authentication.
 - **[PostHog](https://posthog.com/)** - Product analytics and granular interaction tracking.
 - **[Upstash Redis](https://upstash.com/)** - Serverless Redis for live presence and analytics at the Edge.
@@ -54,7 +54,8 @@ The project leverages a highly modern web development stack to deliver this imme
 - `src/components/hero/`: Distinct 3D R3F scenes for every route.
 - `src/hooks/`: Custom React hooks (e.g., `useMousePhysics`, `useThemeColors`).
 - `src/lib/`: Utility functions, the `LivingSystemStore`, Oracle CLI logic, and the BM25/RRF RAG pipeline.
-- `src/sanity/`: Sanity CMS configuration, schemas, and queries.
+- `content/`: The words on the site, as JSON files. See [the editor guide](docs/editor.md) and [how the CMS is set up](docs/cms.md).
+- `src/admin/`, `src/lib/cms/`: The editor at `/admin`, its rules and where it saves.
 - `src/providers/`: Context providers (Theme, Analytics, etc.).
 
 ## Getting Started
@@ -79,7 +80,8 @@ To run this project locally, follow these steps:
    ```
 
 3. Set up environment variables:
-   Create a `.env.local` file in the root directory and add the necessary API keys (Sanity, Clerk, PostHog, Google AI, Upstash). Reference the `.env.example` if available.
+   Create a `.env.local` file in the root directory and add the necessary API keys (Clerk, PostHog, Google AI, Upstash). Reference the `.env.example` if available.
+   `ADMIN_USER_IDS` lists the Clerk user IDs allowed into the admin area, separated by commas. Without it, the admin area is closed to everyone.
 
 4. Start the development server:
    ```bash
@@ -107,6 +109,6 @@ npm run seo:check -- --base-url http://localhost:3100
 npm run seo:check -- --base-url https://parampatel.in --report /tmp/seo-production.json
 ```
 
-The canonical origin is `https://parampatel.in`. The App Router owns `/robots.txt` and `/sitemap.xml`; do not create competing files in `public/`. Public content must be published in Sanity, have a title and slug, and not have a future publication date. The sitemap refreshes every 60 seconds and uses genuine CMS modification dates only. A passing check establishes technical eligibility, not Google indexing.
+The canonical origin is `https://parampatel.in`. The App Router owns `/robots.txt` and `/sitemap.xml`; do not create competing files in `public/`. Public content must be published in the editor, have a title and slug, and not have a future publication date. The sitemap refreshes every 60 seconds and uses genuine modification dates only. A passing check establishes technical eligibility, not Google indexing.
 
 See [the audit report](docs/seo-audit-2026-10-18.md) for findings, known lint debt, and Search Console follow-up.

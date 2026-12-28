@@ -139,7 +139,7 @@ export default function AIChatInterface({ onClose }: AIChatInterfaceProps) {
           <div className="flex items-center justify-between p-4 md:p-6 border-b border-[#2E2C2A]/10 bg-white">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full overflow-hidden bg-[#2E2C2A]/5 border border-[#2E2C2A]/10">
-                <img src="/icon.png" alt="Assistant" className="w-full h-full object-cover" />
+                <img src="/icon.svg" alt="Assistant" className="w-full h-full object-cover" />
               </div>
               <div>
                 <h3 className="font-display font-semibold text-lg text-[#2E2C2A]">AI Assistant</h3>
@@ -173,7 +173,7 @@ export default function AIChatInterface({ onClose }: AIChatInterfaceProps) {
                   {m.role === "user" ? (
                     <User className="w-4 h-4" />
                   ) : (
-                    <img src="/icon.png" alt="Assistant" className="w-full h-full object-cover" />
+                    <img src="/icon.svg" alt="Assistant" className="w-full h-full object-cover" />
                   )}
                 </div>
 
@@ -216,7 +216,7 @@ export default function AIChatInterface({ onClose }: AIChatInterfaceProps) {
             {isLoading && !messages[messages.length - 1].text && (
               <div className="flex gap-4">
                 <div className="shrink-0 w-8 h-8 rounded-full bg-[#2E2C2A]/5 border border-[#2E2C2A]/10 overflow-hidden">
-                  <img src="/icon.png" alt="Assistant" className="w-full h-full object-cover" />
+                  <img src="/icon.svg" alt="Assistant" className="w-full h-full object-cover" />
                 </div>
                 <div className="px-5 py-4 rounded-2xl bg-[#EDE4D6] border border-[#2E2C2A]/5 rounded-tl-sm flex items-center gap-2 shadow-sm">
                   <div className="flex gap-1.5 px-1 py-1">

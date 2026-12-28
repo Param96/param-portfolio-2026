@@ -41,10 +41,10 @@ export default function GenesisDirector() {
   // Determine if we should show the cinematic or skip it
   useEffect(() => {
     if (hasSeenCinematic) {
-      // Returning visitor — skip instantly
+      // Returning visitor: skip instantly
       skipCinematic();
     } else {
-      // First visit — show "Click to begin" overlay
+      // First visit: show "Click to begin" overlay
       setShowInitOverlay(true);
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -131,7 +131,7 @@ export default function GenesisDirector() {
 
   return (
     <>
-      {/* Init overlay — "Click to begin" for first-time visitors */}
+      {/* Init overlay: "Click to begin" for first-time visitors */}
       <AnimatePresence>
         {showInitOverlay && (
           <motion.div
@@ -165,7 +165,7 @@ export default function GenesisDirector() {
         )}
       </AnimatePresence>
 
-      {/* Skip hint — appears during cinematic */}
+      {/* Skip hint: appears during cinematic */}
       <AnimatePresence>
         {showSkipHint && cinematicActive && (
           <motion.button

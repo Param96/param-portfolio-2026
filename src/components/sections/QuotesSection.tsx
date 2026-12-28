@@ -129,7 +129,7 @@ export default function QuotesSection() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] opacity-40 text-[var(--text-main)]"
             >
-              — On Collaboration
+              On Collaboration
             </motion.div>
           </div>
 
@@ -164,7 +164,7 @@ export default function QuotesSection() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] opacity-40 text-[var(--text-main)]"
             >
-              — On Building
+              On Building
             </motion.div>
           </div>
 

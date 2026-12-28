@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * PandaBamboo — small decorative animated illustration for the letter popup.
+ * PandaBamboo: small decorative animated illustration for the letter popup.
  * Panda gently blinks and bobs; bamboo leaves sway. Pure SVG + CSS animation,
  * no JS animation loop needed.
  *

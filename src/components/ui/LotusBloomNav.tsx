@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -33,9 +33,24 @@ export default function LotusBloomNav() {
     };
   }, [isOpen]);
 
+  // Escape closes the flower; opening it moves focus to the first petal.
+  const flowerRef = useRef<SVGSVGElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    flowerRef.current?.querySelector<SVGElement>('[role="link"]')?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      buttonRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
   const toggleNav = () => setIsOpen(!isOpen);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleLinkClick = (e: React.SyntheticEvent, href: string) => {
     e.preventDefault();
     if (pathname === href) {
       setIsOpen(false);
@@ -135,8 +150,9 @@ export default function LotusBloomNav() {
             <div className="relative w-full h-full max-w-[1200px] max-h-[1200px] flex items-center justify-center pointer-events-none">
               
               <svg 
+                ref={flowerRef}
                 viewBox="-500 -500 1000 1000" 
-                className="w-full h-full overflow-visible pointer-events-auto"
+                className="w-full h-full overflow-visible pointer-events-auto max-md:scale-[1.12]"
               >
                 <defs>
                   {/* Outer Petal Gradient: deep terracotta -> mid coral -> pale cream-coral */}
@@ -185,7 +201,15 @@ export default function LotusBloomNav() {
                       onMouseEnter={() => setHoveredLink(spoke.href)}
                       onMouseLeave={() => setHoveredLink(null)}
                       onClick={(e: any) => handleLinkClick(e, spoke.href)}
+                      onFocus={() => setHoveredLink(spoke.href)}
+                      onBlur={() => setHoveredLink(null)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") handleLinkClick(e, spoke.href);
+                      }}
+                      tabIndex={0}
                       role="link"
+                      aria-current={isCurrent ? "page" : undefined}
+                      style={{ outline: "none" }}
                       aria-label={spoke.label}
                     >
                       {/* OUTER PETAL (rendered first so it sits behind inner) */}
@@ -298,7 +322,7 @@ export default function LotusBloomNav() {
                         y={spoke.labelY}
                         textAnchor={spoke.textAnchor}
                         alignmentBaseline="middle"
-                        className="font-fraunces text-2xl tracking-wider transition-colors duration-300"
+                        className="font-fraunces text-[42px] md:text-2xl tracking-wider transition-colors duration-300"
                         fill={isActive ? "#D85A30" : "#FAF6F0"}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -368,6 +392,8 @@ export default function LotusBloomNav() {
 
       {/* The Floating Button (Minimalist Line-Art Lotus) */}
       <motion.button
+        ref={buttonRef}
+        aria-expanded={isOpen}
         onClick={toggleNav}
         whileHover="hover"
         className={cn(

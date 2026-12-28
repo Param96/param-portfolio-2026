@@ -2,7 +2,7 @@
 
 import ScrollReveal from "./ScrollReveal";
 import { ArrowRight, Mail } from "lucide-react";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 
 export default function FinalCTA() {
   return (

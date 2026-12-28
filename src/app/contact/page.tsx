@@ -1,189 +1,24 @@
-"use client";
+import { worldColourCss } from "@/world/colours";
+import Board from "@/world/signal/Board";
+import Outpost from "@/world/signal/Outpost";
+import Ways from "@/world/signal/Ways";
+import Writing from "@/world/signal/Writing";
+import "@/world/journey/journey.css";
+import "@/world/castle/castle.css";
+import "@/world/castle/leaving.css";
+import "@/world/signal/signal.css";
 
-import { useState } from "react";
-
-import { ContactHero } from "@/components/hero/meadow/ClientHeroes";
-import SecureCommLinkForm from "@/components/ui/SecureCommLinkForm";
-import { motion } from "framer-motion";
-import { socialLinks } from "@/data/social";
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import posthog from "posthog-js";
-import QuotesSection from "@/components/sections/QuotesSection";
-import PostSubmitLetter from "@/components/ui/PostSubmitLetter";
-
-const floatingConcepts = [
-  { main: "Agentic AI Systems", sub: "orchestration layers, autonomous workflows, intelligent routing" },
-  { main: "Machine Learning Research", sub: "computer vision, data verification, evaluation" },
-  { main: "Experimental Interfaces", sub: "physics-based interactions, cinematic layouts, spatial design" },
-  { main: "Intelligent Workflows", sub: "LLM integration, deterministic loops, data pipelines" },
-  { main: "Building From 0 → 1", sub: "rapid prototyping, founder-led engineering, product strategy" },
-  { main: "Weird Ideas Worth Building", sub: "moonshots, untested theories, ambitious experiments" }
-];
-
-const openForConcepts = [
-  "AI/ML Research Internships",
-  "Research Collaborations",
-  "Fellowships",
-  "AI Product Building",
-  "MVP Development",
-  "Experimental Engineering",
-  "Intelligent Automation Systems",
-  "Founder Networks"
-];
-
-const currentFocus = [
-  "AI Verification Systems",
-  "Machine Learning",
-  "Experimental AI Workflows",
-  "Intelligent Automation"
-];
-
+/** The Signal. The metadata is in layout.tsx. */
 export default function ContactPage() {
-  const [showLetter, setShowLetter] = useState(false);
-
-  const handleSequenceComplete = () => {
-    if (typeof window !== "undefined") {
-      const hasShown = sessionStorage.getItem("postSubmitLetterShown");
-      if (!hasShown) {
-        setShowLetter(true);
-        sessionStorage.setItem("postSubmitLetterShown", "true");
-      }
-    }
-  };
-
   return (
-    <div className="relative w-full bg-[var(--bg-main)] min-h-screen transition-colors duration-1000 ease-in-out pb-32">
-      {/* ── HERO ── */}
-      <ContactHero />
-
-
-
-      {/* ── WHAT EXCITES ME (Floating Concepts) ── */}
-      <section className="w-full py-32 px-6 md:px-24 overflow-hidden relative border-t border-[var(--border-line)]">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--amber)] mb-24 block">
-            What Excites Me
-          </span>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-32">
-            {floatingConcepts.map((concept, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative cursor-crosshair flex flex-col items-start"
-              >
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-light tracking-tighter text-[var(--text-main)] transition-all duration-700 group-hover:text-[var(--amber-deep)]">
-                  {concept.main}
-                </h2>
-                <div className="mt-6 opacity-0 -translate-y-4 transition-all duration-700 group-hover:opacity-100 group-hover:translate-y-0 h-0 group-hover:h-auto overflow-visible">
-                  <p className="text-sm font-medium tracking-wide text-[var(--moss)] max-w-[250px] leading-relaxed">
-                    {concept.sub}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── OPEN FOR (Collaboration Ecosystem) ── */}
-      <section className="w-full py-32 px-6 md:px-24 relative bg-bg-secondary transition-colors duration-1000 ease-in-out">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center gap-16 md:gap-32">
-          <div className="w-full md:w-1/3 shrink-0">
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--amber)] mb-8 block">
-              Ecosystem
-            </span>
-            <h2 className="text-5xl md:text-7xl font-serif italic text-[var(--text-main)] leading-[0.9]">
-              Open For.
-            </h2>
-          </div>
-          <div className="w-full md:w-2/3 flex flex-wrap gap-4">
-            {openForConcepts.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.8, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group px-6 py-4 border border-[var(--border-line)] rounded-full hover:border-[var(--amber)] hover:bg-accent-primary/5 transition-all duration-500 cursor-crosshair"
-              >
-                <span className="text-sm font-bold uppercase tracking-widest text-[var(--amber-deep)] group-hover:text-[var(--amber)] transition-colors duration-500">
-                  {item}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CURRENT FOCUS (Cinematic Strip) ── */}
-      <section className="w-full py-16 border-y border-[var(--border-line)] overflow-hidden flex items-center">
-        <motion.div 
-          initial={{ x: "0%" }}
-          animate={{ x: "-50%" }}
-          transition={{ ease: "linear", duration: 30, repeat: Infinity }}
-          className="flex whitespace-nowrap gap-16 px-8"
-        >
-          {[...currentFocus, ...currentFocus, ...currentFocus].map((focus, i) => (
-            <div key={i} className="flex items-center gap-16">
-              <span className="text-2xl font-light tracking-widest text-text-primary/60 uppercase">
-                {focus}
-              </span>
-              <div className="w-2 h-2 rounded-full bg-accent-primary/40 transition-colors duration-1000 ease-in-out" />
-            </div>
-          ))}
-        </motion.div>
-      </section>
-
-      {/* ── PERSONAL QUOTES (Editorial) ── */}
-      <QuotesSection />
-
-      {/* ── SOCIAL CONNECTION ENVIRONMENT (Nodes) ── */}
-      <section className="w-full pt-20 pb-20 px-6 md:px-24 border-t border-[var(--border-line)]">
-        <div className="max-w-7xl mx-auto">
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--amber)] mb-16 block">
-            Transmission Nodes
-          </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
-            
-            {/* Standard Social Links */}
-            {socialLinks.map((social, i) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={i}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => posthog.capture('social_link_clicked', { platform: social.name, url: social.url })}
-                  className="group relative h-48 border border-[var(--border-line)] flex flex-col items-center justify-center gap-6 hover:border-[var(--moss)] hover:bg-accent-sage/5 transition-all duration-700 rounded-3xl"
-                >
-                  <div className="w-16 h-16 rounded-full border border-[var(--border-line)] flex items-center justify-center group-hover:scale-110 group-hover:border-[var(--moss)] group-hover:text-[var(--moss)] transition-all duration-700 text-[var(--text-main)]">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-[var(--amber-deep)] group-hover:text-[var(--text-main)] transition-colors">
-                    {social.name}
-                  </span>
-                  <ArrowUpRight className="absolute top-6 right-6 w-4 h-4 text-text-primary/30 opacity-0 -translate-y-2 translate-x-2 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-500" />
-                </a>
-              );
-            })}
-
-
-
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECURE COMM-LINK (Form) ── */}
-      <section className="w-full py-20 px-6 md:px-24 relative z-20 border-t border-[var(--border-line)]">
-        <SecureCommLinkForm onSequenceComplete={handleSequenceComplete} />
-      </section>
-
-      <PostSubmitLetter isOpen={showLetter} onClose={() => setShowLetter(false)} />
+    <div className="world j-journey o-hill relative">
+      <style dangerouslySetInnerHTML={{ __html: worldColourCss }} />
+      <Outpost />
+      <div className="o-below">
+        <Writing />
+        <Ways />
+        <Board />
+      </div>
     </div>
   );
 }

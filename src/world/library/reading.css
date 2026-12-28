@@ -1,0 +1,24 @@
+/* A record that opens to be read: the Research page and the AI Lab share it. */
+.l-status { width: fit-content; padding: 3px 13px 4px; border: 2.4px solid var(--ink); border-radius: 12px 10px 13px 9px; background: #f0c968; font: 600 15.5px/1.35 var(--serif); }
+.l-margin { margin: 24px 0; padding: 10px 16px 11px; border-left: 5px solid #b98030; background: #e8c98755; }
+
+/* A record, opened to be read */
+html:has(.l-reading[open]) { overflow: hidden; }
+.world dialog.l-reading { position: fixed; inset: 0; width: min(800px, calc(100vw - 24px)); max-height: min(90dvh, 980px); margin: auto; padding: 0; border: 4px solid var(--ink); border-radius: 9px 13px 10px 12px; background: #1d5a5c; color: var(--ink); overflow: hidden; }
+.world .l-reading[open] { display: flex; animation: l-unroll .34s ease-out; animation-play-state: running !important; }
+@keyframes l-unroll { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.l-reading::backdrop { background: #0b161cd1; }
+/* The site's own pointer is drawn under a dialog, so the browser's is used here. */
+.l-reading, .l-reading::backdrop, .world .l-reading * { cursor: auto !important; }
+.world .l-reading :is(a, button, a *, button *) { cursor: pointer !important; }
+.l-vellum { flex: 1; min-width: 0; margin: 9px; padding: 26px 40px 36px; border: 3px solid var(--ink); border-radius: 5px; overflow-y: auto; overscroll-behavior: contain; background: radial-gradient(110% 40% at 20% 0, var(--paper-lit), #fff0 60%), var(--paper); }
+.l-close { position: sticky; top: 0; z-index: 2; float: right; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: 0 -14px 6px 14px; padding: 0 14px; border: 2.6px solid var(--ink); border-radius: 11px 9px 12px 8px; background: #f3dfb2; font: 600 16px/1 var(--serif); } .l-close svg { width: 17px; height: 17px; }
+.l-vellum > h3 { margin: 12px 0 4px; font-size: clamp(27px, 5vw, 40px); }
+.l-vellum h4 { margin: 24px 0 4px; font-size: 21px; color: #1d5a5c; }
+.l-vellum ol { padding-left: 24px; list-style: decimal; } .l-vellum ul { padding-left: 20px; list-style: disc; } .l-vellum li { padding: 3px 0; }
+.l-vellum dl { display: grid; gap: 10px; margin-top: 6px; } .l-vellum dl div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 4px 18px; padding-top: 10px; border-top: 2px dashed #2a1d1844; } .l-vellum dt { font: 600 17px/1.5 var(--serif); }
+@media (max-width: 560px) {
+  .l-vellum { padding: 20px 20px 28px; margin: 6px; } .l-close { margin-right: -6px; } .l-vellum dl div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .world .l-reading[open] { animation: none; } }
+.l-vellum > .l-status { max-width: calc(100% - 112px); }

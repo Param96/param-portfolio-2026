@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 
 export function useReadershipIntelligence(articleId: string, articleType: "blog" | "research" | "lab-note") {
   const startTime = useRef(Date.now());

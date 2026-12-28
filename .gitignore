@@ -47,3 +47,10 @@ next-env.d.ts
 
 # personal evidence: never commit or serve
 /private-evidence/
+
+# unfinished writing and earlier versions from the admin area: this repository is public
+/content/drafts.json
+/content/.history/
+
+# the CMS on this computer: a private database and files
+/.cms/

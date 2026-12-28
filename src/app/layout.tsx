@@ -1,18 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import PublicLayoutWrapper from "@/components/PublicLayoutWrapper";
 import LivingSystemProvider from "@/components/global/LivingSystemProvider";
-import OracleRootTerminal from "@/components/ui/OracleRootTerminal";
-import ConnectedOracleRootTrigger from "@/components/ui/OracleRootTrigger";
-import LivingSystemStatus from "@/components/ui/LivingSystemStatus";
+import OracleRootTrigger from "@/components/ui/OracleRootTrigger";
+import { ARRIVAL_SCRIPT } from "@/lib/arrival";
 import SynestheticAudio from "@/components/global/SynestheticAudio";
-import { BIO, HEADLINE, researchInterests } from "@/content/profile";
-import { SITE_URL, PERSON_JSONLD, PROFILE_PAGE_JSONLD } from "@/lib/seo";
+import { BIO, researchInterests } from "@/content/profile";
+import { DEFAULT_SOCIAL_IMAGE, PERSON_JSONLD, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
 const fraunces = localFont({
   src: "./fonts/fraunces-latin.woff2",
-  weight: "100 900",
+  weight: "400 700",
   variable: "--font-fraunces",
   display: "swap",
 });
@@ -26,36 +25,26 @@ const inter = localFont({
 
 const caveat = localFont({
   src: "./fonts/caveat-latin.woff2",
-  weight: "400 700",
+  weight: "700",
   variable: "--font-caveat",
+  preload: false, // Handwriting, mostly further down the page.
   display: "swap",
 });
 
+/** The signboard's wood. */
+export const viewport: Viewport = { themeColor: "#5b3823" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: `Param Patel \u2014 ${HEADLINE}`,
-    template: "%s | Param Patel",
-  },
+  applicationName: SITE_NAME,
+  title: { default: SITE_TITLE, template: "%s | Param Patel" },
   description: BIO,
   keywords: ["Param Patel", "Computer Science student", ...researchInterests, "Python", "India"],
   authors: [{ name: "Param Patel", url: SITE_URL }],
   creator: "Param Patel",
   publisher: "Param Patel",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: SITE_URL,
-    title: `Param Patel \u2014 ${HEADLINE}`,
-    description: BIO,
-    siteName: "Param Patel",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Param Patel \u2014 ${HEADLINE}`,
-    description: BIO,
-    creator: "@param_230",
-  },
+  openGraph: { type: "website", locale: "en_US", siteName: SITE_NAME, title: SITE_TITLE, description: BIO, images: [DEFAULT_SOCIAL_IMAGE] },
+  twitter: { card: "summary_large_image", creator: "@param_230", title: SITE_TITLE, description: BIO, images: [DEFAULT_SOCIAL_IMAGE] },
   robots: {
     index: true,
     follow: true,
@@ -69,24 +58,19 @@ export const metadata: Metadata = {
   },
 };
 
-import { ClerkProvider } from "@clerk/nextjs";
-import { VisualEditing } from "next-sanity/visual-editing";
-import { SanityLive } from "@/sanity/lib/live";
-import { draftMode } from "next/headers";
 import { PostHogProvider } from "@/providers/PostHogProvider";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const draft = await draftMode();
-  const isEnabled = draft.isEnabled;
   return (
-    <ClerkProvider>
       <html lang="en" className={`${fraunces.variable} ${inter.variable} ${caveat.variable}`} suppressHydrationWarning>
         <head>
+          {/* Set the visitor's time of day before the first paint. The hours are kept in lib/hours.ts, the paintings in lib/arrival.ts. */}
+          <script dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
           <GoogleAnalytics />
         </head>
         <body className="min-h-screen relative font-inter" suppressHydrationWarning>
@@ -94,26 +78,14 @@ export default async function RootLayout({
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{
-                __html: JSON.stringify([
-                  PERSON_JSONLD,
-                  PROFILE_PAGE_JSONLD,
-                ])
+                __html: JSON.stringify(PERSON_JSONLD)
               }}
             />
             <LivingSystemProvider />
-            <OracleRootTerminal />
-            <ConnectedOracleRootTrigger />
-            <LivingSystemStatus />
             <PublicLayoutWrapper>{children}</PublicLayoutWrapper>
-            {isEnabled && (
-              <>
-                <VisualEditing />
-                <SanityLive />
-              </>
-            )}
+            <OracleRootTrigger />
           </PostHogProvider>
         </body>
       </html>
-    </ClerkProvider>
   );
 }

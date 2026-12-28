@@ -1,6 +1,7 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import type { NextFetchEvent, NextRequest } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { Redis } from '@upstash/redis';
+import { mayAdminister } from "@/lib/admin";
 import { clientIp, hashVisitor } from "@/lib/visitor-id";
 
 const isAdminRoute = createRouteMatcher(["/admin(.*)", "/cms(.*)", "/dashboard(.*)"]);
@@ -47,7 +48,9 @@ async function trackVisit(req: NextRequest) {
 
 const clerkProxy = clerkMiddleware(async (auth, req, event) => {
   if (isAdminRoute(req)) {
-    await auth.protect();
+    const { userId } = await auth.protect();
+    // Signed in is not enough: they must also be an administrator.
+    if (!mayAdminister(userId)) return NextResponse.rewrite(new URL("/refused", req.url), { status: 403 });
   }
   event.waitUntil(trackVisit(req));
 });

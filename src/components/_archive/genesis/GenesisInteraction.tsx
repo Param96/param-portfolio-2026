@@ -5,7 +5,7 @@ import { useLivingSystemStore } from "@/lib/store";
 import { useMousePhysics } from "@/hooks/useMousePhysics";
 
 /**
- * GenesisInteraction — Captures mouse and scroll input during the cinematic.
+ * GenesisInteraction: Captures mouse and scroll input during the cinematic.
  * 
  * During cinematic (phases 1-7):
  *   - Mouse position feeds into the camera parallax system

@@ -1,0 +1,54 @@
+/* The hanging signboard: the main navigation. Its wood takes the light of the hour. */
+.sb-hang { --ink: #2a1d18; --wood: #8a5a34; --grain: #6f4526; --edge: #b98350; --carved: #fff3dc; --lit: #ffd98a; --glow: 0; position: fixed; z-index: 100; inset: 0 0 auto; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+[data-theme="dawn"] .sb-hang { --wood: #8f5836; --grain: #744228; --edge: #cf9468; }
+[data-theme="dusk"] .sb-hang { --wood: #74412f; --grain: #5a2f26; --edge: #b06b4c; --glow: .8; }
+[data-theme="night"] .sb-hang { --wood: #43353f; --grain: #33283a; --edge: #6d5a6b; --glow: 1; }
+.sb-board, .sb-leaf { border: 3px solid var(--ink); background: repeating-linear-gradient(1.2deg, #0000 0 13px, var(--grain) 13px 15px, #0000 15px 24px, color-mix(in srgb, var(--grain) 60%, #0000) 24px 25px), var(--wood); box-shadow: inset 0 2px 0 var(--edge), inset 0 -3px 0 var(--grain), 0 6px 14px #10080459; color: var(--carved); font-family: var(--font-fraunces), Georgia, serif; }
+.sb-board { position: relative; display: flex; align-items: center; gap: 8px; min-height: 56px; margin-top: 14px; padding: 0 12px 0 16px; border-radius: 13px 17px 12px 16px; pointer-events: auto; transition: margin .3s, min-height .3s; }
+/* The ropes it hangs by */
+.sb-board::before, .sb-board::after { content: ""; position: absolute; bottom: 100%; width: 7px; height: 20px; border: 2px solid var(--ink); border-block: 0; background: repeating-linear-gradient(-32deg, #d8bd8b 0 4px, #a98654 4px 6px); }
+.sb-board::before { left: 38px; } .sb-board::after { right: 38px; }
+.sb-hang[data-thin] .sb-board { min-height: 48px; margin-top: 6px; }
+.sb-hang :is(a, button) { color: inherit; }
+.sb-name { display: flex; align-items: center; gap: 9px; min-height: 44px; padding-right: 10px; font-size: 20px; font-weight: 600; white-space: nowrap; }
+.sb-lotus { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--lit); stroke-width: 1.7; stroke-linejoin: round; } .sb-lotus circle { fill: var(--lit); stroke: none; }
+.sb-places ul { display: flex; }
+.sb-places a { position: relative; display: grid; align-items: center; min-height: 48px; padding: 0 14px; font-size: 17px; font-weight: 600; white-space: nowrap; text-shadow: 0 1px 0 var(--ink); }
+.sb-hang li span { padding: 3px 0; border-bottom: 2.5px solid #0000; transition: border-color .2s; }
+.sb-hang li a:hover { color: var(--lit); }
+.sb-hang li a:hover span { border-color: currentColor; }
+.sb-hang li [aria-current] { color: var(--lit); } .sb-hang li [aria-current] span { border-color: var(--lit); }
+.sb-hang :is(a, button):focus-visible { outline: 3px solid var(--lit); outline-offset: -2px; border-radius: 9px; box-shadow: 0 0 0 3px var(--ink); }
+.sb-lantern { position: absolute; left: 50%; top: calc(100% - 5px); width: 17px; height: 28px; margin-left: -8px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 calc(var(--glow) * 9px) #ffc65c); transition: opacity .3s; pointer-events: none; }
+.sb-glass { fill: color-mix(in srgb, #ffd676 calc(var(--glow) * 100%), #e9dcc0); } .sb-flame { fill: #f08a3c; stroke: none; opacity: var(--glow); }
+.sb-hang[data-thin] .sb-places .sb-lantern { opacity: 0; }
+.sb-open { display: none; }
+.sb-fold, .sb-fold::backdrop, .sb-fold.sb-fold * { cursor: auto !important; }
+.sb-fold.sb-fold :is(a, button), .sb-fold.sb-fold :is(a, button) * { cursor: pointer !important; }
+.sb-fold { width: min(420px, 100vw - 32px); max-width: none; max-height: calc(100dvh - 24px); margin: 12px 16px auto auto; padding: 0; overflow: auto; background: none; pointer-events: auto; }
+.sb-fold[open] { animation: sb-unfold .28s ease-out; }
+.sb-fold::backdrop { background: #120c1499; }
+html:has(.sb-fold[open]) { overflow: hidden; }
+.sb-leaf { position: relative; padding: 14px 18px 18px; border-radius: 15px 18px 13px 17px; }
+.sb-leaf ul { display: grid; }
+.sb-leaf li + li { border-top: 2px solid var(--grain); }
+.sb-leaf li a { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 60px 0 8px; font-size: 22px; font-weight: 600; text-shadow: 0 1px 0 var(--ink); }
+.sb-leaf li:not(:first-child) a { padding-right: 8px; }
+.sb-leaf .sb-lantern { position: static; margin: 0; }
+.sb-shut { position: absolute; z-index: 1; right: 12px; top: 18px; display: grid; place-items: center; width: 48px; height: 48px; }
+@keyframes sb-unfold { from { opacity: 0; translate: 0 -14px; } }
+@media (min-width: 900px) and (max-width: 1040px) { .sb-places a { padding: 0 9px; font-size: 16px; } .sb-name { font-size: 18px; } }
+/* At home the name is painted across the sky already. */
+@media (min-width: 900px) { [data-home] .sb-name { padding-right: 0; } [data-home] .sb-name span { display: none; } }
+@media (max-width: 899px) {
+  .sb-hang { justify-content: space-between; padding: 0 12px; }
+  .sb-board { flex: 1; justify-content: space-between; min-height: 52px; margin-top: 10px; padding: 0 4px 0 12px; }
+  .sb-hang[data-thin] .sb-board { min-height: 48px; }
+  .sb-places { display: none; }
+  .sb-open { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: 18px; font-weight: 600; }
+  .sb-name .sb-lotus { display: none; }
+  [data-home] { justify-content: flex-end; } [data-home] .sb-board { flex: none; padding-left: 4px; } [data-home] .sb-name { display: none; }
+  .sb-hang[data-home] .sb-board::before { left: 18px; } .sb-hang[data-home] .sb-board::after { right: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .sb-board, .sb-hang li span, .sb-lantern { transition: none; } .sb-fold[open] { animation: none; } }
+@media print { .sb-hang { display: none; } }

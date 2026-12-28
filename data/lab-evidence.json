@@ -1,0 +1,25 @@
+{
+  "about": "Figures copied from Param's own logs and notebooks, December 2026. The AI Lab may only state numbers that are here or follow from them (tests/workshop.test.mjs).",
+  "classifier": {
+    "source": "AI Verify Agent: logs/agent.log and models/metrics.json, 30 May 2026. The same result came out when the public ml/trainer.py was run again on 28 December 2026.",
+    "rows": 2000, "tested": 400, "accuracy": 1.0,
+    "confusion": [[41, 0, 0, 0, 0], [0, 91, 0, 0, 0], [0, 0, 218, 0, 0], [0, 0, 0, 5, 0], [0, 0, 0, 0, 45]]
+  },
+  "spam": {
+    "source": "Coursework notebook, experiment 10: printed output",
+    "rows": 5728, "tested": 1146, "commonest": 872,
+    "runs": [
+      { "layers": [16], "accuracy": 0.9869, "ms": 2313.61 }, { "layers": [64], "accuracy": 0.9869, "ms": 5142.87 },
+      { "layers": [32, 16], "accuracy": 0.9869, "ms": 2339.37 }, { "layers": [128, 64], "accuracy": 0.986, "ms": 4658.63 }
+    ]
+  },
+  "trees": {
+    "source": "Coursework notebook, experiment 3: printed classification reports",
+    "tested": 300000, "support": { "High": 8150, "Moderate": 10369, "Low": 281481 },
+    "runs": [
+      { "id": "full", "accuracy": 0.8813, "recall": { "High": 0.05, "Moderate": 0.25, "Low": 0.93 } },
+      { "id": "short", "accuracy": 0.9464, "recall": { "High": 0.01, "Moderate": 0.24, "Low": 1.0 } },
+      { "id": "pruned", "accuracy": 0.9462, "recall": { "High": 0.0, "Moderate": 0.24, "Low": 1.0 } }
+    ]
+  }
+}

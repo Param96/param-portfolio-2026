@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 import { Database, ShieldCheck, Workflow } from "lucide-react";
 import { initiative, researchInterests } from "@/content/profile";
 import { projects } from "@/content/projects";

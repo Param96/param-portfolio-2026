@@ -1,0 +1,21 @@
+{
+  "projects": {
+    "description": "AI, machine learning and software projects by Param Patel, with how each one works and how finished it is."
+  },
+  "research": {
+    "description": "Param Patel's research interests in AI, machine learning and computer vision, and a CERT-In-backed cybersecurity course research initiative."
+  },
+  "ai-lab": {
+    "description": "Param Patel's AI Lab: five experiments with their evidence, recorded model tests, a classifier to retrain in your browser, and a look inside two AI workflows."
+  },
+  "blog": {
+    "description": "Articles by Param Patel on artificial intelligence, machine learning, full stack engineering, agentic AI systems, and startup building."
+  },
+  "contact": {
+    "description": "Get in touch with Param Patel for AI engineering collaborations, startup MVP development, agentic AI projects, and experimental systems."
+  },
+  "partings": {
+    "blog": "Every story leaves something behind.",
+    "contact": "Until our paths cross again."
+  }
+}

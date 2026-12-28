@@ -1,7 +1,7 @@
 "use client";
 
 import { Share2, Bookmark, Check } from "lucide-react";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 import { useState, useEffect } from "react";
 
 interface BlogArticleActionsProps {
@@ -36,10 +36,15 @@ export default function BlogArticleActions({ articleId, articleTitle }: BlogArti
           url: window.location.href,
         });
       } catch (err) {
-        console.error("Error sharing", err);
+        // Closing the share sheet without choosing anything is not a fault.
+        if ((err as Error).name !== "AbortError") console.error("Error sharing", err);
       }
     } else {
-      navigator.clipboard.writeText(window.location.href);
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+      } catch {
+        return;
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -66,24 +71,14 @@ export default function BlogArticleActions({ articleId, articleTitle }: BlogArti
   };
 
   return (
-    <div className="flex gap-4">
-      <button
-        onClick={handleShare}
-        title="Share article"
-        className="w-10 h-10 rounded-full border border-[#2F3E46]/20 flex items-center justify-center text-[#2F3E46]/50 hover:bg-[#2F3E46]/5 hover:text-[#2F3E46] transition-colors"
-      >
-        {copied ? <Check className="w-4 h-4 text-green-600" /> : <Share2 className="w-4 h-4" />}
+    <div className="h-acts">
+      <button type="button" onClick={handleShare}>
+        {copied ? <Check aria-hidden="true" /> : <Share2 aria-hidden="true" />}
+        <span role="status">{copied ? "Link copied" : "Share"}</span>
       </button>
-      <button
-        onClick={handleBookmark}
-        title={isBookmarked ? "Remove bookmark" : "Save for later"}
-        className={`w-10 h-10 rounded-full border border-[#2F3E46]/20 flex items-center justify-center transition-colors ${
-          isBookmarked 
-            ? "bg-[#2F3E46]/10 text-[#2F3E46]" 
-            : "text-[#2F3E46]/50 hover:bg-[#2F3E46]/5 hover:text-[#2F3E46]"
-        }`}
-      >
-        <Bookmark className="w-4 h-4" fill={isBookmarked ? "currentColor" : "none"} />
+      <button type="button" onClick={handleBookmark} aria-pressed={isBookmarked}>
+        <Bookmark aria-hidden="true" fill={isBookmarked ? "currentColor" : "none"} />
+        {isBookmarked ? "Saved" : "Save for later"}
       </button>
     </div>
   );

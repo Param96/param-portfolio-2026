@@ -1,8 +1,13 @@
 import { BIO, education, HEADLINE } from "@/content/profile";
 import { projects } from "@/content/projects";
-import { HelpCircle, Trash2, Power, Palette, Github, MessageSquare, Navigation, User, FileDown, FolderOpen, Layers, Shield, Wind, Sparkles, Activity, BookOpen } from "lucide-react";
+import { themeAt, BEGINS } from "@/lib/hours";
+import { useLivingSystemStore } from "@/lib/store";
+import { TRACKS } from "@/world/sound/recordings";
+import { useSound } from "@/world/sound/store";
+import { INVESTIGATIONS, MACHINES } from "@/content/workshop";
+import { HelpCircle, Trash2, Power, Palette, Github, MessageSquare, FlaskConical, Navigation, User, FileDown, FolderOpen, Layers, Shield, Wind, Sparkles, Activity, BookOpen } from "lucide-react";
 
-export type CommandId = "help" | "clear" | "exit" | "theme" | "github" | "ask" | "reboot" | "goto" | "whoami" | "resume" | "projects" | "stack" | "sudo-hire-me" | "whisper" | "fortune" | "status" | "story";
+export type CommandId = "help" | "clear" | "exit" | "theme" | "github" | "ask" | "reboot" | "goto" | "whoami" | "resume" | "projects" | "experiments" | "stack" | "sudo-hire-me" | "whisper" | "fortune" | "status" | "story";
 
 export interface CommandDefinition {
   id: CommandId;
@@ -21,7 +26,8 @@ export interface ExecutionContext {
   setTimeOfDayTheme: (theme: any) => void;
   triggerReboot: () => void;
   navigate: (path: string) => void;
-  history: OutputLine[];
+  /** Hands a question to Sir Quillion, who holds the site's one AI conversation. */
+  askQuillion: (question: string) => void;
 }
 
 export interface OutputLine {
@@ -42,8 +48,9 @@ const SITE_ROUTES: Record<string, string> = {
   research: "/research",
   blog: "/blog",
   "ai-lab": "/ai-lab",
+  nexus: "/ai-lab",
   contact: "/contact",
-  about: "/about",
+  about: "/#about",
 };
 
 // ─────────────────────────────────────────────────────────
@@ -62,13 +69,13 @@ const WHISPER_LINES = [
 // FORTUNE LINES
 // ─────────────────────────────────────────────────────────
 const FORTUNE_LINES = [
-  "\"Any sufficiently advanced codebase is indistinguishable from legacy.\" — Ancient Dev Proverb",
-  "\"The best error message is the one that never shows up.\" — Thomas Fuchs",
-  "\"First, solve the problem. Then, write the code.\" — John Johnson",
-  "\"It works on my machine.\" — Every developer, eventually",
+  "\"Any sufficiently advanced codebase is indistinguishable from legacy.\" (Ancient Dev Proverb)",
+  "\"The best error message is the one that never shows up.\" (Thomas Fuchs)",
+  "\"First, solve the problem. Then, write the code.\" (John Johnson)",
+  "\"It works on my machine.\" (Every developer, eventually)",
   "\"AI will replace programmers\" said the programmer, pushing code to production.",
-  "\"The only way to go fast is to go well.\" — Robert C. Martin",
-  "\"Weeks of coding can save you hours of planning.\" — Anonymous",
+  "\"The only way to go fast is to go well.\" (Robert C. Martin)",
+  "\"Weeks of coding can save you hours of planning.\" (Anonymous)",
   "\"There are only two hard things in CS: cache invalidation, naming things, and off-by-one errors.\"",
 ];
 
@@ -83,35 +90,36 @@ export const ORACLE_COMMANDS: CommandDefinition[] = [
     id: "help",
     name: "Help",
     aliases: ["help", "man", "cmds"],
-    description: "List available oracle root protocols",
+    description: "Show every command",
     icon: HelpCircle,
     execute: (_, { setHistory }) => {
       setHistory(prev => [
         ...prev,
         { 
           id: generateId(), 
-          text: `Available protocols:
+          text: `What the roots understand:
 
-— Navigation ——————————————————————————
+── Navigation ──────────────────────────────
   goto [page], nav, warp    Navigate directly to a page
   resume, cv                Download the resume
 
-— Identity ———————————————————————————
+── Identity ────────────────────────────────
   whoami                    Who's behind the root
   projects, ls projects     List active builds
+  experiments, lab          What I tried in the AI Lab, or: experiments [name]
   stack, uses               Current tools & stack
 
-— System ————————————————————————————
+── System ──────────────────────────────────
   help, man, cmds           Show this list
   clear, cls                Prune dead output vines
-  exit, quit, close         Close the oracle root terminal
-  theme [dawn|day|dusk|night]   Force a specific visual theme
-  github, telemetry         Tap telemetry roots (live repo stats)
-  ask [msg], query [msg]    Query the neural echo (AI assistant)
+  exit, quit, close         Close the terminal
+  theme [dawn|day|dusk|night]   Move the world to another hour
+  github, telemetry         This site's public GitHub figures
+  ask [msg], query [msg]    Put a question to Sir Quillion
   reboot                    Fracture and reload
-  status, uptime            Root system status
+  status, uptime            Where you are, and at what hour
 
-— Flavor —————————————————————————————
+── Flavor ──────────────────────────────────
   whisper, sing             A short line from the meadow
   fortune                   A random dev quip
   story, lore, about-site   The story behind this site
@@ -136,7 +144,7 @@ export const ORACLE_COMMANDS: CommandDefinition[] = [
     id: "exit",
     name: "Exit",
     aliases: ["exit", "quit", "close"],
-    description: "Close oracle root",
+    description: "Close the terminal",
     icon: Power,
     execute: (_, { toggleTerminal }) => {
       toggleTerminal();
@@ -146,7 +154,7 @@ export const ORACLE_COMMANDS: CommandDefinition[] = [
     id: "theme",
     name: "Theme",
     aliases: ["theme"],
-    description: "Change visual theme",
+    description: "Move the world to another hour",
     icon: Palette,
     execute: (args, { setHistory, setTimeOfDayTheme }) => {
       const target = args.trim().toLowerCase();
@@ -164,7 +172,7 @@ export const ORACLE_COMMANDS: CommandDefinition[] = [
     id: "github",
     name: "Telemetry",
     aliases: ["github", "telemetry"],
-    description: "Fetch live repository stats",
+    description: "This site's public GitHub figures",
     icon: Github,
     execute: async (_, { setHistory }) => {
       setHistory(prev => [...prev, { id: generateId(), text: "Tapping telemetry roots...", type: "ambient", animate: "fade" }]);
@@ -194,73 +202,13 @@ export const ORACLE_COMMANDS: CommandDefinition[] = [
   },
   {
     id: "ask",
-    name: "Query Neural",
+    name: "Ask",
     aliases: ["ask", "query"],
-    description: "Ask the AI Clone",
+    description: "Put a question to Sir Quillion",
     icon: MessageSquare,
-    execute: async (args, { setHistory, history }) => {
-      if (!args.trim()) {
-        setHistory(prev => [...prev, { id: generateId(), text: "Usage: ask [your question]", type: "error", animate: "typewriter" }]);
-        return;
-      }
-      
-      const loadingId = generateId();
-      setHistory(prev => [...prev, { id: loadingId, text: "listening to the roots...", type: "ambient", animate: "fade" }]);
-      
-      try {
-        const previousMessages = history
-          .filter(line => line.type === 'user' || line.type === 'ai')
-          .map(line => ({
-            role: line.type === 'ai' ? 'model' : 'user',
-            text: line.text
-          }));
-
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ 
-            message: args,
-            history: previousMessages
-          }),
-        });
-        
-        if (!res.ok) {
-          const json = await res.json().catch(() => ({}));
-          throw new Error(json.error || "Neural link severed");
-        }
-        
-        if (!res.body) throw new Error("No response body");
-
-        const reader = res.body.getReader();
-        const decoder = new TextDecoder();
-        let fullText = '';
-        
-        // Remove loading state and add initial empty ai response
-        const responseId = generateId();
-        setHistory(prev => {
-          const filtered = prev.filter(line => line.id !== loadingId);
-          return [...filtered, { id: responseId, text: '', type: "ai", animate: "none" }]; 
-        });
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          fullText += decoder.decode(value, { stream: true });
-          
-          setHistory(prev => 
-            prev.map(line => 
-              line.id === responseId 
-                ? { ...line, text: fullText } 
-                : line
-            )
-          );
-        }
-      } catch (err: any) {
-        setHistory(prev => {
-          const filtered = prev.filter(line => line.id !== loadingId);
-          return [...filtered, { id: generateId(), text: `[ERROR]: ${err.message || "Connection lost"}`, type: "error", animate: "typewriter" }];
-        });
-      }
+    execute: (args, { toggleTerminal, askQuillion }) => {
+      toggleTerminal();
+      askQuillion(args.trim());
     }
   },
   {
@@ -378,12 +326,51 @@ ${education.degree}, ${education.institution}. Expected ${education.expected}.`,
         id: generateId(),
         text: `Active builds in the clearing:
 
-${projects.map((project) => `  ◆ ${project.title} — ${project.status}`).join("\n")}
+${projects.map((project) => `  ◆ ${project.title}: ${project.status}`).join("\n")}
 
 Type \`goto projects\` to explore the full clearing.`,
         type: "system",
         animate: "typewriter"
       }]);
+    }
+  },
+  {
+    id: "experiments",
+    name: "Experiments",
+    aliases: ["experiments", "lab"],
+    description: "What I tried in the AI Lab",
+    icon: FlaskConical,
+    hiddenFromSidebar: true,
+    execute: (args, { setHistory }) => {
+      const wanted = args.trim().toLowerCase();
+      const machine = wanted && MACHINES.find(({ id, title }) => id.includes(wanted) || title.toLowerCase().includes(wanted));
+      const found = wanted && INVESTIGATIONS.find(({ id, title, sign }) => id.includes(wanted) || `${title} ${sign}`.toLowerCase().includes(wanted));
+      const text = found
+        ? `${found.title}: ${found.origin.toLowerCase()}
+
+  ${found.question}
+${found.observed.map(({ text, proof }) => `  ◆ ${proof}: ${text}`).join("\n")}
+  Limits: ${found.limits}
+
+Type \`goto nexus\` to read the whole record.`
+        : machine
+          ? `${machine.title}: ${machine.kind.toLowerCase()}
+
+  ${machine.about}
+  How real is it? ${machine.honest}
+
+Type \`goto nexus\` to try it.`
+          : wanted
+            ? `No experiment called "${args.trim()}". Type \`experiments\` to list them.`
+            : `Experiments in the Nexus:
+
+${INVESTIGATIONS.map(({ title, origin }) => `  ◆ ${title}: ${origin.toLowerCase()}`).join("\n")}
+
+Machines:
+${MACHINES.map(({ title, kind }) => `  ◆ ${title}: ${kind.toLowerCase()}`).join("\n")}
+
+Type \`experiments spam\` to read about one, or \`goto nexus\` to see them all.`;
+      setHistory(prev => [...prev, { id: generateId(), text, type: wanted && !found && !machine ? "error" : "system", animate: "typewriter" }]);
     }
   },
   {
@@ -403,7 +390,7 @@ Type \`goto projects\` to explore the full clearing.`,
   Frontend      React · Next.js · Three.js · Framer Motion
   Backend       Node.js · FastAPI · PostgreSQL · Redis
   Infra         Vercel · Docker · GitHub Actions
-  Tools         Git · Figma · Sanity CMS · PostHog`,
+  Tools         Git · Figma · PostHog`,
         type: "system",
         animate: "typewriter"
       }]);
@@ -468,27 +455,23 @@ Type \`goto projects\` to explore the full clearing.`,
     id: "status",
     name: "Status",
     aliases: ["status", "uptime"],
-    description: "Root system status",
+    description: "Where you are, and at what hour",
     icon: Activity,
     hiddenFromSidebar: true,
     execute: (_, { setHistory }) => {
-      const health = Math.floor(Math.random() * 5) + 95; // 95-99
-      const protocols = Math.floor(Math.random() * 6) + 10; // 10-15
-      const deployDays = Math.floor(Math.random() * 7) + 1; // 1-7
-      const coffeeOptions = ["critically low", "low", "moderate", "brewing", "refilling"];
-      const coffee = coffeeOptions[Math.floor(Math.random() * coffeeOptions.length)];
-      const uptimeHours = Math.floor(Math.random() * 720) + 100;
-
+      const clock = (timeZone?: string) => new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone });
+      const { playing, muted, track } = useSound.getState();
+      const { timeOfDayTheme } = useLivingSystemStore.getState();
       setHistory(prev => [...prev, {
         id: generateId(),
-        text: `Root system status:
+        text: `The roots report:
 
-  Root health:       ${health}%
-  Uptime:            ${uptimeHours}h continuous
-  Last deploy:       ${deployDays} day${deployDays > 1 ? 's' : ''} ago
-  Active protocols:  ${protocols}
-  Meadow sync:       stable
-  Coffee reserves:   ${coffee}`,
+  You are at      ${window.location.pathname}
+  Your time       ${clock()}
+  Param's time    ${clock("Asia/Kolkata")} (India)
+  In the world    ${timeOfDayTheme}${timeOfDayTheme === themeAt(new Date().getHours()) ? "" : ", chosen by hand"}
+  Music           ${playing ? `${TRACKS[track].title}${muted ? " (muted)" : ""}` : "off"}
+  Projects        ${projects.length} on display`,
         type: "telemetry",
         animate: "typewriter"
       }]);
@@ -506,67 +489,30 @@ Type \`goto projects\` to explore the full clearing.`,
         id: generateId(),
         text: `Every root has a story.
 
-This site is a living meadow — not a static portfolio. The entire world shifts with a circadian cycle: dawn, day, dusk, night. Sky colors change, lighting warms and cools, emissive glows on windows and lanterns brighten as darkness falls, and smoke from distant chimneys thickens against the evening air. Every 3D scene is built in Three.js with React Three Fiber, rendered in real time.
+This portfolio is one small kingdom, and it keeps your hours. Dawn begins at ${BEGINS[0][1]}:00, day at ${BEGINS[1][1]}:00, dusk at ${BEGINS[2][1]}:00 and night at ${BEGINS[3][1]}:00, by your own clock.
 
-— The World ————————————————————————————
+── The World ───────────────────────────────
 
-Home is where the path begins. Open mountains, swaying grass, drifting pollen, and a small hut on the horizon with a pitched roof, a glowing window, and a chimney trailing smoke. It's the quietest page — intentionally restrained.
+  The Clearing             Home. A meadow, a great tree and a path through Param's story.
+  The Inventor's Kingdom   Projects. Each main project has a room in the castle.
+  The Ancient Library      Research, kept by a librarian and a slow tortoise.
+  The Nexus                AI Lab. A glowing pool, and a workshop in the cave below.
+  The Storyteller's Haven  Blog. Articles and short thoughts, round a campfire.
+  The Signal               Contact. A messenger's outpost on a hill.
 
-The Clearing (Projects) is a ring of Standing Stones around an anvil and glowing crystals — monuments to what's been built. Each stone is procedurally weathered geometry. A hut watches from the tree line.
+── Who Lives Here ──────────────────────────
 
-The Ancient Library (Research) is a cluster of broken Ruin Pillars with floating octahedral runes that glow only at dusk and night, a hovering scroll, and a small laboratory structure nested among the ruins — its window flashes green periodically like something is being tested inside.
+Everyone has a home and a timetable. People wake at dawn, work by day and go home at dusk. Some keep the night watch. After dark come the spirits, each with a place of its own to haunt.
 
-The Campfire (Blog) burns at the center of the scene. A cabin nearby, warm light. The fire is the storytelling space.
+Sir Quillion keeps the chronicles. Type \`ask\` and a question, and he will look it up.
 
-The AI Lab is the only scene with a human figure — a fully rendered programmer sitting at a desk, typing on a laptop, lit by a street lamp. Koi fish drift in a pond. Frogs sit on lily pads. Dust motes float in the light. This is the working space — literal, specific, alive.
+── Sound ───────────────────────────────────
 
-The Signal (Contact) has a wooden signpost with a hanging lantern. Moths cluster around it at night. A vintage phone booth stands nearby — red frame, glass panels, a phone unit inside. And a small hut in the distance, watching.
+Each place has its own music, for each part of the day, and its own music box to play it.
 
-Every scene shares a distant hut — same model, same smoke, same warm glow. A quiet thread connecting every world.
+── Hidden Details ──────────────────────────
 
-— The Living System ——————————————————————
-
-The site runs on what we call the Living System — a global state engine that tracks the time of day and propagates it everywhere. It's not just a color theme toggle. The sky gradient, ambient light color, emissive intensities on windows and lanterns, particle opacity, smoke density, rune glow, even the koi pond reflections — all of it reacts. You can override it manually: type \`theme night\` right now.
-
-— The Navigation ——————————————————————————
-
-The navbar isn't a standard horizontal menu. It's the Lotus Bloom Nav — a radial, petal-shaped menu that opens from a floating sigil in the corner. Each petal is a page. It was designed to feel like part of the world rather than bolted-on UI. On mobile, it adapts into a clean drawer. The Oracle Root sigil (the button that opened this terminal) pulses with an ambient idle animation and sparks on click.
-
-— The Footer ————————————————————————————
-
-Every page has a unique footer vignette. Not a repeated copyright strip — each one is a hand-crafted scene with its own animal, its own dialogue, its own mood.
-
-Home's footer has an owl perched on a branch: "The roots run deeper than the page." Projects has a fox near scattered tools: "Every system starts with a single commit." Research has a crow on a stack of books: "Not all knowledge is written down." Blog has a rabbit beside a lantern: "Stories grow best in the dark." AI Lab has frogs on a circuit board: "Even machines dream, sometimes." Contact has a deer at the edge of a clearing: "The path here was never accidental."
-
-Each animal is an SVG illustration, hand-positioned, with its own personality.
-
-— Lab Notes ——————————————————————————————
-
-The Lab Notes section lives inside the AI Lab page — not a separate page. It's styled as a wooden corkboard with a visible wood-grain texture, pinned sticky notes, and a push-pin aesthetic. When there are no notes yet, it shows a gentle empty state: "The board is currently empty... check back soon." The sticky notes themselves use the site's handwriting font (Caveat) and slightly rotated angles for that real bulletin-board feel.
-
-— Lab Modules ————————————————————————————
-
-Above Lab Notes sits the Lab Modules grid — the interactive tools. Two are live: the Oracle Root Terminal (you're in it) and the AI Assistant (a full conversational chatbot). The rest show as "Coming Soon" cards with a soft locked-state glow, hinting at what's next without feeling broken.
-
-— The Oracle Root Terminal ——————————————————
-
-This terminal. You're using it. It's a full CLI built into the site — not a gimmick, a real command interface. It has typewriter text rendering, a wilt animation on clear, an organic SVG border that draws itself when summoned, a sidebar with icon shortcuts, Tab autocomplete, and a streaming AI integration. The entire aesthetic shifts with the time of day — dawn is warm amber, day is crisp green-on-cream, dusk is rose, night is cool moss-on-black. It opens with \`~\` or from the floating sigil.
-
-— The AI Assistant ——————————————————————————
-
-The chatbot (accessible via \`ask\` in this terminal, or from the Lab Modules grid) is a conversational AI clone trained on the site's knowledge base. It streams responses in real time, maintains conversation history within the session, and renders Markdown (code blocks, lists, bold, links). It speaks in the site's voice — informed, direct, slightly poetic.
-
-— The Contact Ritual ———————————————————————
-
-The Contact page has a two-part animation sequence. First: the Gravity Apple. There's a hand-drawn tree with an apple hanging from a branch. You fill out the form (name, email, reason — "What brings you here?" with pill-shaped selectors — and your message) then drag a slider to send. When submitted, the apple drops — full physics, bounce, splat. A character appears and delivers a random quip: "Ow. Worth it though — message received!" or "Direct hit. I'll get back to you soon."
-
-Then: the Letter. A modal rises — styled as a real letter on cream paper, serif font, with a close button and a small animated panda-with-bamboo illustration in the corner. The panda gently bobs and blinks, bamboo leaves sway. Pure CSS animation, no JS loop. It thanks the visitor for reaching out and explains the ethos behind the site.
-
-— Hidden Details ———————————————————————————
-
-Some things only show themselves if you look closely. A hut window that's barely visible by day but glows warm at night. Smoke that thickens at dusk. Runes that only light up in darkness. Moths that only appear near lanterns after sunset. A phone booth that waits silently for someone to find it. Koi that drift whether or not anyone's watching.
-
-Not everything announces itself. That's the point.
+Some things only show themselves if you look closely, or come back at another hour. Not everything announces itself. That's the point.
 
 You're standing in one of those quiet corners right now.
 

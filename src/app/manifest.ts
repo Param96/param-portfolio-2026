@@ -1,26 +1,21 @@
 import type { MetadataRoute } from "next";
-import { BIO, HEADLINE } from "@/content/profile";
+import { BIO } from "@/content/profile";
+import { SITE_NAME, SITE_TITLE } from "@/lib/seo";
 
-/**
- * Web App Manifest — provides PWA metadata, "Add to Home Screen" support,
- * and additional signals for search engines.
- */
+/** What a phone or computer uses when the site is added to its home screen. The icons are drawn by scripts/world/brand.mjs. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `Param Patel — ${HEADLINE}`,
-    short_name: "Param Patel",
+    name: SITE_TITLE,
+    short_name: SITE_NAME,
     description: BIO,
     start_url: "/",
     display: "standalone",
-    background_color: "#F6F1E3",
-    theme_color: "#2F3E46",
-    orientation: "portrait-primary",
+    background_color: "#fbf0d6",
+    theme_color: "#5b3823",
     icons: [
-      {
-        src: "/icon.png",
-        sizes: "any",
-        type: "image/png",
-      },
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

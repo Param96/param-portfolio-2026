@@ -1,0 +1,204 @@
+/* The Research page: the Ancient Library. Ink, paper and wood come from world.css and journey.css. */
+.l-library.j-journey { --nave: url("/world/nave-day.webp"); --nave-tall: url("/world/navetall-day.webp"); --plaster: url("/world/plaster-day.webp"); --ledge: url("/world/ledge-day.webp"); --star: #f0cf78; background: #1f4753 var(--plaster) 50% 0 / 780px; }
+[data-theme="dawn"] .l-library.j-journey { --nave: url("/world/nave-dawn.webp"); --nave-tall: url("/world/navetall-dawn.webp"); --plaster: url("/world/plaster-dawn.webp"); --ledge: url("/world/ledge-dawn.webp"); background-image: var(--plaster); }
+[data-theme="dusk"] .l-library.j-journey { --nave: url("/world/nave-dusk.webp"); --nave-tall: url("/world/navetall-dusk.webp"); --plaster: url("/world/plaster-dusk.webp"); --ledge: url("/world/ledge-dusk.webp"); background-image: var(--plaster); }
+[data-theme="night"] .l-library.j-journey { --nave: url("/world/nave-night.webp"); --nave-tall: url("/world/navetall-night.webp"); --plaster: url("/world/plaster-night.webp"); --ledge: url("/world/ledge-night.webp"); background-image: var(--plaster); }
+
+/* The nave */
+.l-scene { position: absolute; top: 0; left: 50%; width: calc(2400 * var(--u)); height: 100%; margin-left: calc(-1200 * var(--u)); background: var(--nave) 0 0 / 100% 100%; }
+.l-nave .w-title { top: 14cqh; left: 50%; width: min(56cqh, 480px); }
+.l-nave .w-title h1 { white-space: normal; text-wrap: balance; font-size: clamp(34px, 7.2cqh, 68px); line-height: .98; }
+.l-nave .w-hail { font-size: clamp(11.5px, 1.9cqh, 18px); letter-spacing: .06em; }
+.l-nave .w-intro { max-width: 38ch; margin-top: 1.3cqh; font-size: clamp(14px, 1.9cqh, 18px); }
+.l-nave .w-explore { margin-top: 1.6cqh; background: #1d5a5c; }
+.l-nave .w-dial { left: 16px; translate: none; z-index: 5; }
+.l-hover { animation: l-hover 6s ease-in-out infinite; }
+.l-under { transform-box: fill-box; transform-origin: center; animation: l-breathe 6s ease-in-out infinite; }
+.l-aura { opacity: .62; } :is([data-theme="dusk"], [data-theme="night"]) .l-aura { opacity: 1; }
+.l-spin { transform-origin: 0 0; animation: w-turn 26s linear infinite; } .l-slow { animation-duration: 44s; } .l-back { animation-direction: reverse; animation-duration: 34s; }
+.l-leaf { animation: l-leaf 11s ease-in-out infinite; }
+.l-dust { position: absolute; inset: 0; pointer-events: none; }
+.l-dust i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 6px 2px #ffe39a88; animation: w-firefly 8s ease-in-out infinite; }
+@keyframes l-hover { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-9px); } }
+@keyframes l-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(.88); opacity: .22; } }
+@keyframes l-leaf { 0%, 100% { transform: translate(0, 0) rotate(-9deg); } 35% { transform: translate(14px, -16px) rotate(7deg); } 70% { transform: translate(-10px, -5px) rotate(-3deg); } }
+@container world (max-aspect-ratio: 1/1) {
+  .l-scene { width: calc(800 * var(--u)); margin-left: calc(-400 * var(--u)); background-image: var(--nave-tall); }
+  .l-nave .w-title { top: 15.5cqh; width: min(70cqw, 29.5cqh); }
+  .l-nave .w-title h1 { font-size: clamp(28px, min(10cqw, 4.9cqh), 58px); }
+  .l-nave .w-hail { font-size: clamp(11.5px, 1.7cqh, 18px); letter-spacing: .01em; }
+  .l-nave .w-explore { padding: 0 16px; gap: 7px; font-size: clamp(15px, 2.1cqh, 18px); }
+  .l-nave .w-dial { left: 10px; top: auto; bottom: 12px; }
+  .l-nave .w-dial > div:first-child button { width: clamp(38px, 11vw, 44px); }
+}
+@container world (max-width: 345px) {
+  .l-nave .w-dial { gap: 4px; } .l-nave .w-dial > div:first-child { padding: 0 2px; } .l-nave .w-dial > div:first-child button { width: 37px; padding: 5px; } .l-nave .w-word { padding: 0 6px; font-size: 13px; }
+}
+/* The site's nameplate and home link stay with the nave. The shelves behind them are dark at every hour. */
+:has(> main .l-library) > a[href="/"] { position: absolute; --color-text-main: #fff3df; --color-text-dim: #f1e2cc; --bg-page: #1c2a30; }
+:has(> main .l-library) > a[href="/"] span { text-shadow: 0 1px 3px #0d1520, 0 0 10px #0d1520cc; }
+
+/* The rooms below */
+.l-halls { position: relative; }
+.l-library :is(a, button):focus-visible { outline: 3px solid #fff6e6; outline-offset: 3px; box-shadow: 0 0 0 7px var(--ink); }
+.l-library .l-room { max-width: 1160px; margin: 0 auto; padding: 104px 28px 112px; }
+.l-ledge { height: 158px; background: var(--ledge) 50% 0 / 1200px 158px repeat-x; box-shadow: 0 16px 24px -8px #0b161ccc, 0 -2px 14px #0b161c88; }
+.l-head { max-width: 720px; margin: 0 auto 52px; text-align: center; color: #fbf0d6; isolation: isolate; }
+/* Quiet plaster behind words, so that no star falls in a sentence. */
+.l-library .l-head::before, .l-sky::after { content: ""; position: absolute; z-index: -1; inset: -34px -70px; background: #1b404c; filter: blur(26px); border-radius: 50%; }
+.l-sky { isolation: isolate; } .l-sky::after { inset: -10px -20px; border-radius: 40px; }
+[data-theme="dusk"] .l-library :is(.l-head::before, .l-sky::after) { background: #2a3450; } [data-theme="night"] .l-library :is(.l-head::before, .l-sky::after) { background: #112a43; }
+.l-head > p { display: inline-flex; align-items: center; gap: 14px; font: 600 17px/1.3 var(--serif); letter-spacing: .06em; color: var(--star); }
+.l-head > p::before, .l-head > p::after { content: "✦"; font-size: 13px; }
+.l-head h2 { margin: 8px 0 14px; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; }
+.l-head div { font-size: 18.5px; text-wrap: balance; }
+.l-hand { font: 700 24px/1.15 var(--hand); color: #7c3b2c; }
+
+/* The card catalogue */
+.l-index { position: relative; z-index: 3; padding: 20px 20px 22px; border-block: 4px solid var(--ink); background: repeating-linear-gradient(1deg, #0000 0 21px, #2a1d1822 21px 23px), linear-gradient(#7d5338, #5d3d2c); scroll-margin-top: 0; }
+.l-index ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; max-width: 1240px; margin: 0 auto; }
+.l-index a { position: relative; display: grid; align-content: center; gap: 1px; height: 100%; min-height: 96px; padding: 12px 14px 32px; border: 3px solid var(--ink); border-radius: 7px 9px 6px 8px; background: linear-gradient(#0000 0 0), linear-gradient(#a4714a, #8a5b3a); box-shadow: inset 0 0 0 4px #c08f5c66, 0 4px 0 var(--ink); text-align: center; transition: translate .2s var(--ease-spring), box-shadow .2s; }
+.l-index a::before { content: ""; position: absolute; inset: 11px 12px 27px; border: 2.4px solid var(--ink); border-radius: 4px; background: var(--paper); outline: 3px solid #cf9a3a; }
+.l-index a::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 34px; height: 11px; margin-left: -17px; border: 2.4px solid var(--ink); border-radius: 3px 3px 14px 14px; background: linear-gradient(#f0c968, #b98030); }
+.l-index a > * { position: relative; }
+.l-index a:hover { translate: 0 4px; box-shadow: inset 0 0 0 4px #c08f5c66, 0 0 0 var(--ink); }
+.l-index strong { font: 600 17px/1.2 var(--serif); text-wrap: balance; } .l-index span { font-size: 14px; line-height: 1.3; color: var(--soft); }
+
+/* Interests, cut in stone */
+.l-stones { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 34px 28px; }
+.l-stones > li { grid-column: span 2; display: flex; flex-direction: column; align-items: center; padding: 34px 24px 28px; border: 3.4px solid var(--ink); border-radius: 130px 130px 10px 8px / 92px 92px 10px 8px; background: radial-gradient(120% 60% at 30% 0, #f1ecdc, #0000), radial-gradient(60% 40% at 80% 90%, #9aa59a55, #0000), #cfc9b4; box-shadow: inset 0 0 0 7px #e6e0cd, inset 0 0 0 9.5px #2a1d1855, inset 0 -26px 34px -18px #6b6a5c88, 0 7px 0 #8d8a78, 0 10px 0 var(--ink); text-align: center; }
+.l-stones > li:nth-child(n + 4) { grid-column: span 3; border-radius: 170px 170px 10px 8px / 82px 82px 10px 8px; }
+.l-stones svg { width: 58px; height: 58px; fill: none; stroke: #1f6f70; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 0 7px #3ec9c0aa); }
+:is([data-theme="dusk"], [data-theme="night"]) .l-stones svg { filter: drop-shadow(0 0 4px #7ff5ea) drop-shadow(0 0 13px #3ec9c0); }
+.l-stones h3 { margin: 10px 0 14px; font-size: 24px; text-shadow: 0 1.5px 0 #ffffffb3; }
+.l-stones > li > div { width: 100%; padding-top: 12px; border-top: 2px solid #2a1d1840; font-size: 16px; line-height: 1.5; }
+.l-stones > li > div > p { font: 600 15.5px/1.4 var(--serif); color: #4b3a30; }
+.l-stones li li { margin-top: 5px; text-wrap: balance; }
+.l-library .l-room :is(li, p, aside) a:not(.j-button) { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.l-stones a { display: inline-block; padding: 2px 0; }
+
+/* The manuscript: two pages of vellum, open on a stand */
+.l-manuscript { display: grid; grid-template-columns: 1fr 1fr; border: 4px solid var(--ink); border-radius: 12px 14px 10px 13px; background: #6d2f2a; padding: 11px; box-shadow: 0 8px 0 var(--ink), 0 26px 30px #0b161c88; }
+.l-manuscript > div { position: relative; padding: 38px 44px 40px; background: radial-gradient(120% 60% at 20% 0, var(--paper-lit), #fff0 60%), var(--paper); }
+.l-manuscript > div::before { content: ""; position: absolute; inset: 14px; border: 2px solid #b98030; outline: 1.5px solid #1d5a5c66; outline-offset: -6px; border-radius: 4px; pointer-events: none; }
+.l-manuscript > div > * { position: relative; }
+.l-manuscript > div:first-child { border-radius: 7px 0 0 7px; box-shadow: inset -26px 0 26px -20px #6b4a2a99; }
+.l-manuscript > div:last-child { border-radius: 0 7px 7px 0; box-shadow: inset 26px 0 26px -20px #6b4a2a99; }
+.l-manuscript h3, .l-notebook h3 { margin: 22px 0 3px; font-size: 22px; color: #1d5a5c; }
+.l-first { margin-top: 18px; font: 500 20px/1.55 var(--serif); }
+.l-first::first-letter { float: left; margin: 7px 12px 2px 0; padding: 9px 12px 11px; border: 2.6px solid var(--ink); border-radius: 5px; background: #1d5a5c; color: #f7d98c; font: 700 50px/.8 var(--serif); }
+.l-seal { float: right; display: grid; place-content: center; width: 122px; height: 122px; margin: -6px -8px 6px 16px; border: 3px solid var(--ink); border-radius: 48% 52% 50% 47% / 52% 47% 53% 48%; background: radial-gradient(circle at 34% 28%, #cf5a45, #0000 46%), #9b2c20; color: #fff1dc; text-align: center; font: 500 15px/1.2 var(--serif); box-shadow: inset 0 0 0 6px #00000026, 0 3px 0 var(--ink); rotate: -7deg; }
+.l-seal strong { font-size: 21px; font-weight: 700; }
+/* The internship: the one thing on this page that is lit from behind. */
+.l-index a[href="#appointment"]::before { background: #f7d583; outline-color: #a5351f; }
+.l-charter { position: relative; max-width: 940px; margin: 0 auto; padding: 60px 76px 56px; border: solid var(--ink); border-width: 0 4px; background: linear-gradient(90deg, #c89a5866, #0000 6% 94%, #c89a5866), radial-gradient(90% 60% at 50% 0, #fff6dd, #fff0 70%), var(--paper); text-align: center; box-shadow: 0 0 34px 6px #ffd98acc, 0 0 84px 26px #ffb54a80; }
+.l-charter::before, .l-charter::after { content: ""; position: absolute; left: -26px; right: -26px; height: 34px; border: 4px solid var(--ink); border-radius: 17px; background: linear-gradient(90deg, #cf9a3a 24px, #0000 24px calc(100% - 24px), #cf9a3a calc(100% - 24px)), linear-gradient(#b8432f, #7c2418); }
+.l-charter::before { top: -18px; } .l-charter::after { bottom: -18px; box-shadow: 0 16px 20px #0b161c88; }
+.l-charter h2 { margin: 6px 0 4px; font-size: clamp(33px, 5vw, 58px); line-height: 1.06; }
+.l-house { font: 600 clamp(25px, 3.2vw, 34px)/1.2 var(--serif); color: #a5351f; }
+.l-charter .l-status { margin: 14px auto 0; }
+.l-lead { max-width: 700px; margin: 24px auto 0; font: 500 clamp(18.5px, 2vw, 21px)/1.5 var(--serif); }
+.l-charter h3 { display: flex; align-items: center; gap: 16px; margin: 32px 0 16px; font-size: 23px; color: #1d5a5c; }
+.l-charter h3::before, .l-charter h3::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: #b98030; }
+.l-charter ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 34px; text-align: left; }
+.l-charter li { position: relative; padding-left: 30px; }
+.l-charter li::before { content: "✦"; position: absolute; left: 0; color: #b0701c; font-size: 19px; line-height: 1.4; }
+.l-now { position: absolute; z-index: 2; top: 34px; right: 34px; display: grid; place-content: center; width: 100px; height: 100px; border: 3px solid var(--ink); border-radius: 48% 52% 50% 47% / 52% 47% 53% 48%; background: radial-gradient(circle at 34% 28%, #ffe9a8, #0000 52%), #e0a63a; font: 700 27px/1 var(--serif); box-shadow: inset 0 0 0 6px #7c4a1230, 0 4px 0 var(--ink); rotate: 8deg; }
+
+.l-letter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 10px 40px; align-items: center; margin-top: 46px; padding: 28px 36px; border: 3px solid var(--ink); border-radius: 9px 12px 8px 11px; background: linear-gradient(168deg, #0000 62%, #c89a5838), var(--paper); box-shadow: 0 5px 0 var(--ink); }
+.l-letter h3 { font-size: 24px; }
+
+/* The chamber: notebook, scroll and pinned notes */
+.l-bench { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 38px; align-items: start; }
+.l-notebook { padding: 32px 36px 36px 66px; border: 3.4px solid var(--ink); border-radius: 8px 14px 13px 8px; background: radial-gradient(circle at 26px 50%, #0b161c 0 6px, #0000 7px) 0 0 / 52px 44px repeat-y, linear-gradient(90deg, #0000 50px, #c0413e77 50px 52px, #0000 52px), repeating-linear-gradient(#0000 0 31px, #2f737026 31px 32.5px), var(--paper); box-shadow: 9px 9px 0 -3px #d9cba6, 9px 9px 0 0 var(--ink); }
+.l-lead { margin-top: 16px; font: 500 20px/1.45 var(--serif); }
+.l-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .l-tools li { padding: 3px 12px 4px; border: 2.2px solid var(--ink); border-radius: 9px 7px 10px 6px; background: #cfe3dc; font-weight: 500; font-size: 16px; }
+.l-doors { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; } .l-doors > a { padding: 10px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.l-scroll { position: relative; margin: 0 6px; padding: 38px 34px 40px; border-inline: 3px solid var(--ink); background: linear-gradient(90deg, #c89a5840, #0000 9% 91%, #c89a5840), var(--paper); }
+.l-scroll::before, .l-scroll::after { content: ""; position: absolute; left: -17px; right: -17px; height: 22px; border: 3px solid var(--ink); border-radius: 11px; background: linear-gradient(#0000 40%, #0003), linear-gradient(90deg, #d9a24a 0 15px, #8a5f40 15px calc(100% - 15px), #d9a24a calc(100% - 15px)); }
+.l-scroll::before { top: -11px; } .l-scroll::after { bottom: -11px; }
+.l-scroll h3, .l-pinned h3 { font-size: 23px; }
+.l-scroll ol { counter-reset: step; margin-top: 12px; } .l-scroll li { counter-increment: step; position: relative; display: flex; align-items: center; min-height: 54px; padding-left: 58px; font: 500 18px/1.35 var(--serif); }
+.l-scroll li::before { content: counter(step); position: absolute; left: 0; top: 50%; width: 38px; height: 38px; margin-top: -19px; border: 2.6px solid var(--ink); border-radius: 50% 46% 52% 48%; background: #1d5a5c; color: #f7d98c; font: 700 18px/33px var(--serif); text-align: center; }
+.l-scroll li + li::after { content: ""; position: absolute; left: 18px; top: -10px; height: 18px; border-left: 3px dashed var(--ink); }
+.l-pinned { position: relative; margin: 46px 14px 0; padding: 26px 26px 24px; border: 2.6px solid var(--ink); border-radius: 3px 5px 4px 6px; background: linear-gradient(172deg, #ffeeb0, #f3d784); rotate: -1.2deg; box-shadow: 0 5px 0 -1px #0b161c88; }
+.l-pinned::before { content: ""; position: absolute; top: -10px; left: 50%; width: 19px; height: 19px; border: 2.6px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f08a72, #a5351f 60%); }
+.l-pinned p { margin-top: 4px; font: 700 24px/1.25 var(--hand); }
+.l-figure { margin-top: 60px; padding: 34px 36px 32px; border: 3.4px solid var(--ink); border-radius: 13px 10px 14px 9px; background: radial-gradient(80% 90% at 50% 40%, #1c4a63, #0000), #10283b; color: #eef3ea; box-shadow: inset 0 0 0 5px #0d1f2e, inset 0 0 0 7px #dcae4c99, 0 6px 0 var(--ink); }
+.l-figure figcaption { max-width: 700px; } .l-figure h3 { font-size: 26px; }
+.l-chart { position: relative; height: 268px; margin-top: 14px; }
+.l-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.l-chart path { fill: none; stroke: #f0cf78; stroke-width: 1.4; opacity: .28; vector-effect: non-scaling-stroke; } .l-chart .l-thread { stroke-width: 2.4; opacity: .9; stroke-dasharray: 3 9; stroke-linecap: round; }
+.l-chart li { position: absolute; left: var(--at); top: var(--rise); translate: -50% -27px; }
+.l-chart button { display: grid; justify-items: center; gap: 6px; min-width: 118px; font: 600 17px/1.2 var(--serif); }
+.l-chart i { display: grid; place-items: center; width: 54px; height: 54px; border: 3px solid #f0cf78; border-radius: 50%; background: #17394f; font: 700 20px/1 var(--serif); box-shadow: 0 0 0 5px #10283b; transition: background .25s, color .25s, box-shadow .25s; }
+.l-chart button:hover i { background: #24607a; } .l-chart button[aria-pressed="true"] i { background: #f0cf78; color: #10283b; box-shadow: 0 0 0 5px #10283b, 0 0 24px 9px #f0cf7888; }
+.l-explained { min-height: 84px; margin-top: 12px; padding: 14px 20px; border-left: 5px solid #f0cf78; background: #0b1c2a99; font-size: 18px; }
+
+/* The observatory */
+.l-sky { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.l-sky::before { content: ""; position: absolute; top: 17px; left: 8%; right: 8%; border-top: 3px dotted var(--star); opacity: .75; }
+.l-sky li { position: relative; } .l-sky > li { display: flex; flex-direction: column; padding: 56px 8px 0; color: #fbf0d6; text-align: center; }
+.l-sky > li::before { content: ""; position: absolute; top: 0; left: 50%; width: 38px; height: 38px; margin-left: -19px; background: var(--star); clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%); filter: drop-shadow(0 0 7px #f0cf78); }
+.l-sky > li[data-empty]::before { background: #7f9aa0; }
+.l-sky h3 { font-size: 21px; } .l-sky > li > p { font-size: 16px; line-height: 1.45; text-wrap: balance; }
+.l-sky > li > p.l-hand { margin-top: 14px; color: #f7d98c; font-size: 23px; line-height: 1.15; }
+.l-sky ul { display: grid; gap: 9px; margin: 14px 0; } .l-sky ul li { padding: 9px 11px 10px; border: 2.4px solid var(--ink); border-radius: 9px 7px 10px 8px; background: var(--paper); color: var(--ink); font: 600 15.5px/1.35 var(--serif); text-wrap: balance; }
+.l-library .l-sky a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--star); }
+
+/* The fireside room: the way out, and the site footer */
+.l-leaving.j-footer { --hearth: url("/world/hearth-day.webp"); --hearth-tall: url("/world/hearthtall-day.webp"); --plaster: url("/world/plaster-day.webp"); --ledge: url("/world/ledge-day.webp"); --boards: url("/world/storey-day.webp"); padding: 0 24px 34px; background: #3a271d; }
+[data-theme="dawn"] .l-leaving.j-footer { --hearth: url("/world/hearth-dawn.webp"); --hearth-tall: url("/world/hearthtall-dawn.webp"); --plaster: url("/world/plaster-dawn.webp"); --ledge: url("/world/ledge-dawn.webp"); --boards: url("/world/storey-dawn.webp"); }
+[data-theme="dusk"] .l-leaving.j-footer { --hearth: url("/world/hearth-dusk.webp"); --hearth-tall: url("/world/hearthtall-dusk.webp"); --plaster: url("/world/plaster-dusk.webp"); --ledge: url("/world/ledge-dusk.webp"); --boards: url("/world/storey-dusk.webp"); }
+[data-theme="night"] .l-leaving.j-footer { --hearth: url("/world/hearth-night.webp"); --hearth-tall: url("/world/hearthtall-night.webp"); --plaster: url("/world/plaster-night.webp"); --ledge: url("/world/ledge-night.webp"); --boards: url("/world/storey-night.webp"); }
+[data-theme="dusk"] .l-leaving.j-footer { background: #33222a; } [data-theme="night"] .l-leaving.j-footer { background: #18202f; }
+.l-fireside { height: clamp(620px, 56vw, 900px); margin: 0 -24px; overflow: visible; background: none; }
+.l-fireside::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 128px; background: var(--ledge) 50% 100% / 972px 128px; box-shadow: 0 14px 24px #0b161c99; }
+.l-parlour { position: absolute; top: 0; left: 50%; width: max(100%, calc(2400 * var(--u))); height: 100%; translate: -50% 0; background: var(--hearth) 50% 0 / calc(2400 * var(--u)) 100% repeat-x; }
+.l-leaving .k-tortoise { --wide: 124; } .k-tortoise .k-head { transform-origin: 0 100%; } .k-tortoise[data-doing="sleeping"] .k-head { transform: translate(-13px, 7px); }
+.l-leaving .c-stand .k-wild { left: calc(var(--wide) * -.5 * var(--s) * var(--u)); top: auto; right: auto; bottom: 0; width: calc(var(--wide) * var(--s) * var(--u)); min-width: 0; height: auto; }
+.l-card { position: absolute; z-index: 3; right: calc(50% + 250 * 100cqh / 900); bottom: calc(262 * 100cqh / 900); width: 336px; padding: 22px 26px 24px; border: 3px solid var(--ink); border-radius: 9px 12px 8px 11px; background: repeating-linear-gradient(#0000 0 33px, #2f73702e 33px 34.5px) 0 104px / 100% 1000px no-repeat, linear-gradient(90deg, #0000 40px, #c0413e66 40px 42px, #0000 42px), var(--paper); box-shadow: 0 5px 0 var(--ink), 0 18px 26px #0b161c88; }
+.l-card::before { content: ""; position: absolute; top: 12px; left: 50%; width: 15px; height: 15px; margin-left: -7px; border: 2.6px solid var(--ink); border-radius: 50%; background: #1f4753; }
+.l-card > * { padding-left: 24px; } .l-card h2 { margin: 2px 0 8px; font-size: 29px; line-height: 1.12; } .l-card .j-hand { margin-top: 12px; font-size: 22px; }
+.l-card a { gap: 10px; margin: 18px 0 0 24px; padding: 0 20px; } .l-card svg { width: 18px; height: 18px; }
+.l-fireside .j-signpost { position: absolute; z-index: 3; right: max(124px, calc(50% - 720 * 100cqh / 900)); bottom: 6px; width: 230px; }
+.l-leaving .j-farewell { margin-top: 26px; }
+.l-leaving .j-hello:focus-visible, .l-leaving a:focus-visible { outline: 3px solid #ffd76e; outline-offset: 3px; }
+@container world (max-aspect-ratio: 1/1) { .l-parlour { width: max(100%, calc(800 * var(--u))); background: var(--hearth-tall) 50% 0 / calc(800 * var(--u)) 100% repeat-x; } }
+/* Without room beside the fire, the card comes first and the signpost stands below the picture. */
+@media (max-width: 1239px) {
+  .l-leaving { display: flex; flex-direction: column; }
+  .l-fireside .j-signpost { position: relative; right: auto; bottom: auto; top: 940px; margin: 0 auto; }
+  .l-leaving .j-farewell { margin-top: 350px; }
+  .l-fireside .l-card { right: auto; left: 50%; translate: -50% 0; bottom: auto; top: 152px; width: min(336px, 100% - 36px); }
+  .l-fireside { height: 940px; background: var(--plaster) 50% 0 / 780px; }
+  .l-fireside .w-stage { --u: calc(620px / 900); top: 320px; } .l-parlour { mask-image: linear-gradient(#0000, #000 24%); }
+}
+/* Clear of the floating buttons, which would otherwise sit on the last links. */
+@media (max-width: 480px) { .l-leaving .j-farewell { max-width: calc(100% - 62px); margin-left: 0; padding-inline: 12px; } .l-card a { padding: 0 14px; font-size: 16px; white-space: nowrap; } }
+@media (max-width: 345px) { .l-card { padding-inline: 18px 14px; } .l-card a { gap: 7px; padding: 0 11px; font-size: 15px; } }
+@media (min-width: 900px) and (max-width: 1239px) { .l-leaving .j-farewell { max-width: calc(100% - 180px); } }
+
+@media (max-width: 1020px) {
+  .l-stones > li, .l-stones > li:nth-child(n + 4) { grid-column: span 3; } .l-stones > li:last-child { grid-column: 1 / -1; }
+  .l-sky { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 600px; margin: 0 auto; }
+  .l-sky::before { top: 20px; bottom: 60px; left: 17.5px; right: auto; border: 0; border-left: 3px dotted var(--star); }
+  .l-sky > li { padding: 4px 0 34px 62px; text-align: left; } .l-sky > li::before { left: 0; margin: 0; } .l-library .l-sky a { justify-content: flex-start; margin-top: 0; }
+}
+@media (max-width: 860px) {
+  .l-library .l-room { padding: 72px 18px 80px; }
+  .l-ledge { height: 112px; background-size: 851px 112px; }
+  .l-index { padding: 14px 12px 18px; } .l-index ul { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .l-manuscript, .l-bench, .l-letter { grid-template-columns: minmax(0, 1fr); }
+  .l-manuscript { padding: 8px; } .l-manuscript > div { padding: 32px 30px 28px; } .l-manuscript > div:first-child { border-radius: 7px 7px 0 0; box-shadow: none; } .l-manuscript > div:last-child { border-radius: 0 0 7px 7px; box-shadow: none; border-top: 2px dashed #6b4a2a88; }
+  .l-letter { padding: 24px 22px; } .l-notebook { padding: 28px 22px 32px 58px; }
+  .l-figure { padding: 26px 20px 24px; } .l-chart { height: auto; margin-top: 18px; } .l-chart svg { display: none; }
+  .l-chart ol { display: grid; gap: 4px; border-left: 2.4px dotted #f0cf78; margin-left: 24px; } .l-chart li { position: static; translate: none; }
+  .l-chart button { grid-template-columns: 48px auto; justify-content: start; align-items: center; gap: 12px; margin-left: -25px; text-align: left; } .l-chart i { width: 48px; height: 48px; }
+}
+@media (max-width: 560px) {
+  .l-stones { grid-template-columns: minmax(0, 1fr); gap: 28px; } .l-stones > li, .l-stones > li:nth-child(n + 4) { grid-column: auto; border-radius: 150px 150px 10px 8px / 84px 84px 10px 8px; }
+  .l-charter { padding: 40px 24px 42px; } .l-charter::before, .l-charter::after { left: -11px; right: -11px; } .l-charter ul { grid-template-columns: minmax(0, 1fr); } .l-now { position: static; width: 78px; height: 78px; margin: 0 auto 10px; font-size: 21px; }
+  .l-seal { width: 102px; height: 102px; font-size: 13px; } .l-seal strong { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .l-chart i { transition: none; } }

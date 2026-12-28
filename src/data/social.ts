@@ -1,28 +1,32 @@
 import { Github, Linkedin, Mail, Instagram } from "lucide-react";
+import SITE from "../../content/site.json";
+
+/** The name at the end of a profile address. */
+const handle = (url: string) => `@${url.replace(/\/+$/, "").split("/").at(-1)}`;
 
 export const socialLinks = [
   {
     name: "GitHub",
-    url: "https://github.com/Param96",
+    url: SITE.links.github,
     icon: Github,
-    handle: "@Param96",
+    handle: handle(SITE.links.github),
   },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/paramp06/",
+    url: SITE.links.linkedin,
     icon: Linkedin,
     handle: "Param Patel",
   },
   {
     name: "Instagram",
-    url: "https://www.instagram.com/param_230/",
+    url: SITE.links.instagram,
     icon: Instagram,
-    handle: "@param_230",
+    handle: handle(SITE.links.instagram),
   },
   {
     name: "Email",
-    url: "mailto:paramppatel100@gmail.com",
+    url: `mailto:${SITE.links.email}`,
     icon: Mail,
-    handle: "paramppatel100@gmail.com",
+    handle: SITE.links.email,
   },
 ] as const;

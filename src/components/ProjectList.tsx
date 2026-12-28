@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 import Image from "next/image";
 
 export default function ProjectList({ projects }: { projects: any[] }) {

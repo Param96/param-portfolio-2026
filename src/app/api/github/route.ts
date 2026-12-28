@@ -32,20 +32,8 @@ export async function GET() {
 
     if (!repoRes.ok || !commitsRes.ok) {
       console.warn(`GitHub API failed. Repo status: ${repoRes.status}, Commits status: ${commitsRes.status}`);
-      // If we hit rate limits, return a fallback payload so the build doesn't fail
-      if (repoRes.status === 403 || commitsRes.status === 403 || repoRes.status === 404) {
-        return NextResponse.json({ 
-          success: true, 
-          data: {
-            repo: `${REPO_OWNER}/${REPO_NAME}`,
-            stars: 0,
-            forks: 0,
-            last_updated: new Date().toISOString(),
-            latest_commits: []
-          } 
-        });
-      }
-      throw new Error('Failed to fetch from GitHub API');
+      // Saying so is better than reporting no stars and an update just now.
+      return NextResponse.json({ error: 'GitHub cannot be reached just now' }, { status: 503 });
     }
 
     const repoData = await repoRes.json();

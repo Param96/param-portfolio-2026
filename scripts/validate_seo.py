@@ -163,7 +163,7 @@ class Audit:
         )
         print(
             f"{'PASS' if condition else 'FAIL'} {label}"
-            + (f" — {detail}" if detail else ""),
+            + (f": {detail}" if detail else ""),
             flush=True,
         )
         return condition

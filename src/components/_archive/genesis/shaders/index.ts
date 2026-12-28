@@ -1,5 +1,5 @@
 /**
- * Project Genesis — GLSL Shader Module
+ * Project Genesis: GLSL Shader Module
  *
  * All shaders live as inline template-literal strings because Next.js
  * cannot natively import .glsl files. Every export is a named string
@@ -141,7 +141,7 @@ void main() {
 `;
 
 /* ------------------------------------------------------------------ */
-/*  2. Morph Vertex Shader (Scene 2 — Object Materialization)         */
+/*  2. Morph Vertex Shader (Scene 2: Object Materialization)         */
 /* ------------------------------------------------------------------ */
 
 export const morphVertexShader: string = /* glsl */ `
@@ -253,7 +253,7 @@ void main() {
 `;
 
 /* ------------------------------------------------------------------ */
-/*  4. Water Surface — Vertex Shader                                  */
+/*  4. Water Surface: Vertex Shader                                  */
 /* ------------------------------------------------------------------ */
 
 export const waterVertexShader: string = /* glsl */ `
@@ -321,7 +321,7 @@ void main() {
 `;
 
 /* ------------------------------------------------------------------ */
-/*  4b. Water Surface — Fragment Shader                               */
+/*  4b. Water Surface: Fragment Shader                               */
 /* ------------------------------------------------------------------ */
 
 export const waterFragmentShader: string = /* glsl */ `
@@ -380,7 +380,7 @@ void main() {
 `;
 
 /* ------------------------------------------------------------------ */
-/*  5. Pulse Wave Shockwave — Fragment Shader (Scene 4)               */
+/*  5. Pulse Wave Shockwave: Fragment Shader (Scene 4)               */
 /* ------------------------------------------------------------------ */
 
 export const pulseWaveFragmentShader: string = /* glsl */ `
@@ -433,7 +433,7 @@ void main() {
 `;
 
 /* ------------------------------------------------------------------ */
-/*  6. Energy Vein — Vertex Shader (Intelligence Core glow tubes)     */
+/*  6. Energy Vein: Vertex Shader (Intelligence Core glow tubes)     */
 /* ------------------------------------------------------------------ */
 
 export const energyVeinVertexShader: string = /* glsl */ `
@@ -458,7 +458,7 @@ void main() {
 `;
 
 /* ------------------------------------------------------------------ */
-/*  6b. Energy Vein — Fragment Shader                                 */
+/*  6b. Energy Vein: Fragment Shader                                 */
 /* ------------------------------------------------------------------ */
 
 export const energyVeinFragmentShader: string = /* glsl */ `
@@ -504,7 +504,7 @@ void main() {
 `;
 
 /* ------------------------------------------------------------------ */
-/*  7. Color Grade Post-Process — Fragment Shader                     */
+/*  7. Color Grade Post-Process: Fragment Shader                     */
 /* ------------------------------------------------------------------ */
 
 export const colorGradeFragmentShader: string = /* glsl */ `
@@ -677,7 +677,7 @@ void main() {
   float windX = sin(windPhase) * uWindStrength * heightFactor * heightFactor;
   float windZ = cos(windPhase * 0.7 + 1.1) * uWindStrength * 0.4 * heightFactor;
   
-  // Cursor influence — magnetic bend toward cursor
+  // Cursor influence: magnetic bend toward cursor
   vec2 toCursor = uCursorPos - aGrassBase;
   float cursorDist = length(toCursor);
   float influence = smoothstep(uCursorRadius, 0.0, cursorDist) * heightFactor;

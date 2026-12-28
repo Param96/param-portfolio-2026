@@ -15,7 +15,7 @@ const REASONS = [
 ];
 
 const DIALOGUE_LINES = [
-  "Ow. Worth it though — message received!",
+  "Ow. Worth it though. Message received!",
   "Right on the head. Message sent, no complaints.",
   "That's one way to say hello back.",
   "Direct hit. I'll get back to you soon."

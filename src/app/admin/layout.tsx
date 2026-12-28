@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import AccountArea from '@/providers/AccountArea';
 
 export const metadata: Metadata = {
+  title: 'Portfolio CMS',
   alternates: { canonical: null },
   robots: {
     index: false,
@@ -10,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <AccountArea>{children}</AccountArea>;
 }

@@ -1,5 +1,5 @@
 /**
- * SpringPhysics — universal damped-spring animator.
+ * SpringPhysics: universal damped-spring animator.
  *
  * Every animated value in Project Genesis flows through these functions
  * so that nothing ever moves linearly or with CSS easing.

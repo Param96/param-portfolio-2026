@@ -1,0 +1,115 @@
+/* The living day: who is asleep, what is lit, and who comes out after dark. State comes from data-doing (behaviour/live.ts). */
+
+/* Lights come on one after another at dusk, and fade as the sun takes over. */
+.w-lit { opacity: 0; visibility: hidden; transition: opacity 3.2s ease var(--after, 0s), visibility 0s calc(var(--after, 0s) + 3.2s); }
+.w-unlit { transition: opacity 3.2s ease var(--after, 0s); }
+:is([data-theme="dusk"], [data-theme="night"]) .w-lit { opacity: 1; visibility: visible; transition-delay: var(--after, 0s), 0s; }
+:is([data-theme="dusk"], [data-theme="night"]) .w-unlit { opacity: 0; }
+.n-light { position: absolute; z-index: 1; display: block; translate: -50% -100%; pointer-events: none; }
+.n-light svg { position: relative; display: block; width: 100%; overflow: visible; }
+.n-light svg.w-flip { transform: scaleX(-1); }
+.n-pool { position: absolute; border-radius: 50%; translate: -50% -50%; opacity: 0; transition: opacity 3.6s ease var(--after, 0s); animation: n-breathe 4.7s ease-in-out var(--begin, 0s) infinite; }
+[data-theme="dusk"] .n-pool { opacity: .62; }
+[data-theme="night"] .n-pool { opacity: 1; }
+.n-near .n-pool { max-width: 132px; max-height: 132px; }
+.n-light-torch .n-pool { animation-duration: 1.9s; }
+[data-theme="night"] .j-track-worn { stroke: #cdb488; opacity: .5; }
+.j-track-worn { transition: stroke 2.4s, opacity 2.4s; }
+
+/* Sleepers */
+.n-shut, .n-blanket, .n-zzz, .n-snack, .n-friend { opacity: 0; transition: opacity 1.4s ease; }
+[data-doing="sleeping"] .n-shut { opacity: 1; transition-duration: .3s; }
+[data-doing="sleeping"] .n-open { opacity: 0; }
+[data-doing="eating"] .n-snack { opacity: 1; transition-duration: .3s; }
+.n-snack { transition-duration: .3s; }
+[data-doing="interacting"] .n-friend { opacity: 1; }
+:is([data-doing="sleeping"], [data-doing="preparing_to_sleep"]):not([data-awake]) .n-blanket { opacity: 1; transition-delay: .8s; }
+[data-doing="sleeping"]:not([data-awake]) .n-zzz { opacity: 1; }
+.n-zzz path { animation: w-zzz 4.4s ease-in-out infinite; }
+.n-zzz path + path { animation-delay: -3s; }
+.k-wild[data-doing="sleeping"] .k-eye { animation: none; transform: scaleY(.12); }
+.k-wild .k-eye { transition: transform .6s; }
+
+/* Animals */
+.k-wild { transition: translate .45s var(--ease-spring), scale .3s; }
+.k-wild :is(.k-head, .k-tail, .k-leg, .k-lie) { transition: transform 1.3s ease-in-out; animation: none; }
+.k-leg { transform-box: fill-box; transform-origin: 50% 0; }
+.k-deer[data-doing="feeding"] .k-head { animation: k-graze 7s ease-in-out infinite; }
+.k-deer[data-moving] .k-leg { animation: n-step .66s ease-in-out infinite alternate; }
+.k-deer[data-moving] .k-leg-far { animation-direction: alternate-reverse; }
+.k-deer:is([data-doing="sleeping"], [data-doing="preparing_to_sleep"], [data-doing="resting"]):not([data-moving]) .k-lie { transform: translateY(29px); }
+.k-deer:is([data-doing="sleeping"], [data-doing="preparing_to_sleep"], [data-doing="resting"]):not([data-moving]) .k-leg { transform: translateY(30px) scaleY(.24); }
+.k-deer[data-doing="sleeping"] .k-head { transform: rotate(38deg) translate(4px, 8px); }
+.k-fox:is([data-doing="idle"], [data-doing="feeding"]) .k-head { animation: k-tilt 9s ease-in-out infinite; }
+.k-fox:not([data-doing="sleeping"]) .k-tail { animation: k-wag 5.2s ease-in-out infinite; }
+.k-fox[data-doing="sleeping"] .k-head { transform: translate(-6px, 25px) rotate(8deg); }
+.k-fox[data-doing="sleeping"] .k-tail { transform: translate(6px, 6px) rotate(-6deg); }
+.k-squirrel:not([data-doing="sleeping"]) .k-tail { animation: k-wag 2.8s ease-in-out infinite; }
+.k-squirrel[data-doing="sleeping"] .k-tail { transform: rotate(24deg) translate(5px, 2px); }
+.k-duck[data-doing="feeding"] .k-head { animation: k-dabble 6s ease-in-out infinite; }
+.k-duck[data-doing="sleeping"] .k-head { transform: translate(-13px, 8px) scaleX(-1); }
+.k-duck:not([data-moving]) { animation: none; }
+.k-hedgehog[data-doing="sleeping"] { scale: 1 .9; }
+.k-wild { transform-origin: 50% 96%; }
+.k-wild[data-doing="sleeping"] { animation: n-breath 4.6s ease-in-out infinite; }
+.j-cat .k-breath { animation-duration: 5s; }
+.j-cat:is([data-doing="idle"], [data-doing="waking"]) .k-open { display: inline; }
+.j-cat:is([data-doing="idle"], [data-doing="waking"]) .k-shut { display: none; }
+.j-cat:is([data-doing="idle"], [data-doing="waking"]) .k-head { transform: translate(3px, -7px) rotate(-5deg); }
+.n-burrow { position: absolute; overflow: visible; pointer-events: none; }
+
+.j-warren { width: 76px; right: -62px; bottom: 2px; }
+.j-podium .j-warren { right: auto; left: 34px; bottom: -44px; }
+.j-rest .j-warren { left: -6%; right: auto; bottom: -14px; }
+.k-warren { width: 5.4%; left: 22.6%; bottom: 6.6%; }
+.k-bunks .n-zzz { transition-delay: 3s; }
+[data-theme="night"] .k-bunks .n-zzz { opacity: 1; }
+
+/* Where the lights stand */
+.n-treeglow { position: absolute; left: -12%; right: -12%; top: 42%; height: 74%; border-radius: 50%; background: radial-gradient(closest-side, #ffbf5a4d, #ffb54a1f 55%, #ffb54a00); opacity: 0; transition: opacity 4s; pointer-events: none; }
+[data-theme="dusk"] .n-treeglow { opacity: .5; }
+[data-theme="night"] .n-treeglow { opacity: 1; }
+.n-wide, .n-xwide { display: none; }
+@media (max-width: 767px) {
+  .n-wisp { left: calc(50% - 17px); }
+  /* Cards end right above the path here, so the lanterns stand a little further on. */
+  .j-milestone > .n-light { margin-top: 56px; }
+  .j-crossing-stream > .n-light { margin-top: 38px; }
+}
+@media (min-width: 1240px) { .n-wide { display: block; } }
+@media (min-width: 1400px) { .n-xwide { display: block; } }
+
+/* Spirits */
+.n-haunt { position: absolute; z-index: 3; pointer-events: none; }
+.n-float { position: absolute; inset: 0; --solid: 0; --face: 1; will-change: transform; }
+.n-float[data-gone] > :is(svg, i) { visibility: hidden; }
+.n-float > svg { position: relative; width: 100%; height: 100%; overflow: visible; opacity: var(--solid); transform: scaleX(var(--face)); transition: transform .7s ease; }
+.n-aura { position: absolute; inset: -95%; opacity: calc(var(--solid) * .95); }
+.n-float .j-speech { margin-left: calc(var(--lean, 0) * -17px); }
+.n-float .j-speech::after { margin-left: calc(var(--lean, 0) * 17px - 6px); }
+.n-meet { position: absolute; left: 50%; top: 50%; width: max(100%, 46px); height: max(100%, 46px); translate: -50% -50%; border-radius: 45%; pointer-events: auto; cursor: pointer; }
+.n-hem { transform-box: fill-box; transform-origin: 50% 0; animation: n-ripple 3.2s ease-in-out infinite; }
+.n-blink { transform-box: fill-box; transform-origin: center; animation: w-blink 5.3s infinite; }
+.n-wings { transform-box: fill-box; transform-origin: 50% 30%; }
+[data-doing="circling"] .n-wings { animation: n-flap .7s ease-in-out infinite alternate; }
+.n-letters path { animation: n-rune 5s ease-in-out infinite; }
+.n-letters path:nth-child(2) { animation-delay: -1.6s; } .n-letters path:nth-child(3) { animation-delay: -3.3s; }
+.n-warden { left: 45.4%; top: 36%; width: 6.2%; min-width: 52px; aspect-ratio: 100 / 120; }
+.n-archivist { left: 30%; top: 24%; width: 27%; aspect-ratio: 100 / 110; }
+.n-hoot { left: 33%; top: 19.6%; width: 34%; aspect-ratio: 80 / 66; }
+.n-wisp { left: calc(50% + 64px); top: 22%; width: 34px; aspect-ratio: 1; }
+.n-lodger { left: 41.5%; top: 40.5%; width: 17%; aspect-ratio: 64 / 60; }
+.n-runes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.n-runes path { fill: none; stroke: #8fe6f2; stroke-width: 2.6; stroke-linecap: round; animation: n-rune 6s ease-in-out infinite; }
+
+/* Moths take over from the butterflies. */
+.n-moth { position: absolute; width: 15px; opacity: 0; transition: opacity 3s 2s; animation: n-moth 5.5s linear infinite; }
+[data-theme="night"] .n-moth { opacity: .9; }
+
+@keyframes n-breathe { 0%, 100% { scale: 1; } 40% { scale: 1.05; } 70% { scale: .97; } }
+@keyframes n-breath { 50% { scale: 1 1.035; } }
+@keyframes n-step { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes n-ripple { 0%, 100% { transform: skewX(-3deg) scaleY(1); } 50% { transform: skewX(4deg) scaleY(1.05); } }
+@keyframes n-flap { from { transform: scaleX(1); } to { transform: scaleX(1.35) scaleY(.8); } }
+@keyframes n-rune { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes n-moth { 0%, 100% { transform: translate(18px, 0) rotate(0); } 25% { transform: translate(-4px, 13px) rotate(80deg); } 50% { transform: translate(-20px, -3px) rotate(190deg); } 75% { transform: translate(3px, -15px) rotate(280deg); } }

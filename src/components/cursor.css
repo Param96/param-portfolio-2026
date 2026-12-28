@@ -1,0 +1,13 @@
+/* The light that follows the pointer. Its position is set by CustomCursor.tsx; its shape changes here. */
+.cc { position: fixed; top: 0; left: 0; pointer-events: none; transform: translate3d(-200px, -200px, 0); will-change: transform; }
+.cc > * { transition: opacity .2s ease-in-out, scale .25s cubic-bezier(.34, 1.4, .64, 1), rotate .3s, border-color .2s; }
+.cc-glow { z-index: 10002; } .cc-ring, .cc-word, .cc-cross { z-index: 10003; mix-blend-mode: difference; } .cc-dot { z-index: 10004; mix-blend-mode: difference; }
+.cc-glow > i { position: absolute; width: 128px; height: 128px; margin: -64px; background: radial-gradient(circle, #ffc840 0%, transparent 60%); opacity: .15; }
+.cc-dot > i { position: absolute; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--moss); }
+.cc-ring > i { position: absolute; width: 32px; height: 32px; margin: -16px; border: 1px solid var(--moss); border-radius: 50%; }
+.cc-word > span { position: absolute; translate: -50% -50%; padding: 6px 16px; border: 1px solid var(--moss); border-radius: 99px; color: var(--moss); font: 600 10px/1.5 var(--font-inter), sans-serif; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; opacity: 0; scale: .8; }
+.cc-cross > svg { position: absolute; translate: -50% -50%; color: var(--moss); opacity: 0; scale: .5; }
+[data-cursor-kind="interactive"] { & .cc-glow > i { background: radial-gradient(circle, #ff9500 0%, transparent 60%); opacity: .25; scale: 1.2; } & .cc-dot > i { scale: .5; } & .cc-ring > i { scale: 1.5; border-color: var(--amber); } }
+:is([data-cursor-kind="text"], [data-cursor-kind="system"]) :is(.cc-dot, .cc-ring) > i { opacity: 0; }
+[data-cursor-kind="text"] .cc-word > span { opacity: 1; scale: 1; }
+[data-cursor-kind="system"] .cc-cross > svg { opacity: 1; scale: 1; rotate: 90deg; }

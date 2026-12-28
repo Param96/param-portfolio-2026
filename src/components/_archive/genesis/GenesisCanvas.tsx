@@ -15,7 +15,7 @@ import EvolutionScene from "./scenes/EvolutionScene";
 import WebsiteScene from "./scenes/WebsiteScene";
 
 /**
- * GenesisCanvas — The fixed, full-viewport Three.js canvas.
+ * GenesisCanvas: The fixed, full-viewport Three.js canvas.
  * 
  * Architecture:
  * - position:fixed, z-index:0, always behind DOM content

@@ -6,15 +6,14 @@ import { useLivingSystemStore } from "@/lib/store";
 
 interface SystemStatus {
   system: {
-    status: string;
-    lastSync: string;
+    status: string | null;
+    lastSync: string | null;
   };
   intelligence: {
     activeNodes: number;
     trainingNodes: number;
     archivedNodes: number;
-    recentCommits: number;
-    activeBranches: number;
+    recentCommits: number | null;
   };
   timestamp: string;
 }
@@ -86,8 +85,8 @@ export default function LivingSystemStatus() {
               <span className="animate-shimmer">{system.intelligence.trainingNodes} Training</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-text-main transition-colors duration-1000 ease-in-out">{system.system.status}</span>
-              <span className="text-[var(--moss)] transition-colors duration-1000 ease-in-out">{system.intelligence.recentCommits} Commits</span>
+              <span className="text-text-main transition-colors duration-1000 ease-in-out">{system.system.status ?? "Not known"}</span>
+              <span className="text-[var(--moss)] transition-colors duration-1000 ease-in-out">{system.intelligence.recentCommits ?? "?"} Commits</span>
             </div>
           </div>
         )}

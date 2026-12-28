@@ -1,5 +1,5 @@
 /**
- * MaterialLibrary — factory functions for every Project Genesis material.
+ * MaterialLibrary: factory functions for every Project Genesis material.
  *
  * All materials are procedural (no external textures). Each function
  * returns a **new instance** so that per-component uniforms and shader
@@ -123,7 +123,7 @@ const TRAVERTINE_FRAGMENT_PATCH = /* glsl */ `
 /* ================================================================== */
 
 /**
- * Travertine — warm, porous stone with procedural micro-cracks.
+ * Travertine: warm, porous stone with procedural micro-cracks.
  *
  * Uses `onBeforeCompile` to inject simplex noise into the fragment
  * shader for surface variation that makes each instance feel unique.
@@ -167,8 +167,8 @@ export function createTravertineMaterial(): THREE.MeshStandardMaterial {
 }
 
 /**
- * Limestone — cooler, slightly smoother cousin of travertine.
- * No onBeforeCompile noise — keeps it visually distinct.
+ * Limestone: cooler, slightly smoother cousin of travertine.
+ * No onBeforeCompile noise: keeps it visually distinct.
  */
 export function createLimestoneMaterial(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
@@ -183,7 +183,7 @@ export function createLimestoneMaterial(): THREE.MeshStandardMaterial {
 /*  Metal materials                                                    */
 /* ================================================================== */
 
-/** Brushed bronze — warm, lightly polished. */
+/** Brushed bronze: warm, lightly polished. */
 export function createBrushedBronzeMaterial(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     color: new THREE.Color('#6e4e28'),
@@ -193,7 +193,7 @@ export function createBrushedBronzeMaterial(): THREE.MeshStandardMaterial {
   });
 }
 
-/** Dark (patinated) bronze — deep, near-mirror. */
+/** Dark (patinated) bronze: deep, near-mirror. */
 export function createDarkBronzeMaterial(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     color: new THREE.Color('#3d2b14'),
@@ -203,7 +203,7 @@ export function createDarkBronzeMaterial(): THREE.MeshStandardMaterial {
   });
 }
 
-/** Titanium — cool neutral metal. */
+/** Titanium: cool neutral metal. */
 export function createTitaniumMaterial(): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     color: new THREE.Color('#8a8a90'),
@@ -217,7 +217,7 @@ export function createTitaniumMaterial(): THREE.MeshStandardMaterial {
 /*  Glass / crystal materials                                          */
 /* ================================================================== */
 
-/** Frosted glass — translucent with slight blue tint. */
+/** Frosted glass: translucent with slight blue tint. */
 export function createFrostedGlassMaterial(): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({
     color: new THREE.Color('#e8f0f4'),
@@ -232,7 +232,7 @@ export function createFrostedGlassMaterial(): THREE.MeshPhysicalMaterial {
   });
 }
 
-/** Crystal — near-perfect clarity, high IOR sparkle. */
+/** Crystal: near-perfect clarity, high IOR sparkle. */
 export function createCrystalMaterial(): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({
     color: new THREE.Color('#ffffff'),
@@ -250,7 +250,7 @@ export function createCrystalMaterial(): THREE.MeshPhysicalMaterial {
 /* ================================================================== */
 
 /**
- * Energy vein — teal glow, toneMapped false so post-processing
+ * Energy vein: teal glow, toneMapped false so post-processing
  * bloom can pick it up.
  */
 export function createEnergyVeinMaterial(): THREE.MeshBasicMaterial {
@@ -266,7 +266,7 @@ export function createEnergyVeinMaterial(): THREE.MeshBasicMaterial {
 /*  Water                                                              */
 /* ================================================================== */
 
-/** Shallow water — translucent teal, glass-like surface. */
+/** Shallow water: translucent teal, glass-like surface. */
 export function createWaterMaterial(): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({
     color: new THREE.Color('#a8d5d0'),

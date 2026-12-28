@@ -1,6 +1,13 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
-import { retrieveRelevantContext } from '@/lib/retrieve';
+import { asContext, entriesNamed, retrieveEntries, retrieveRelevantContext } from '@/lib/retrieve';
+import { retrieveRepositories } from '@/lib/github/chronicle';
+import { getArchive } from '@/lib/github/fetch';
+import { openFor, SLUG, wantsStories, type Opened } from '@/content/stories';
+import { readStories } from '@/content/published';
+import { isPage, SETTINGS, wantsRepositories, type Page } from '@/world/quillion/pages';
+import type { Steps } from '@/world/kingdom/ask';
+import { isPrivate, keeperInstruction, placeFor, placeOf, spoken } from '@/world/kingdom/voice';
 
 const SYSTEM_PROMPT_BASE = `
 # PARAM PATEL AI ASSISTANT
@@ -166,6 +173,8 @@ Instead explain that verified information is unavailable.
 RESPONSE STYLE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+Never use em dashes. Use commas, colons or full stops.
+
 Responses should be:
 • Professional
 • Well structured
@@ -222,6 +231,7 @@ Never fabricate experience.
 Never fabricate certifications.
 Never fabricate contact details.
 Never fabricate technical skills.
+Never speak for Param about the future: do not promise a reply time, say when he is free, quote a price, or agree to a meeting, a role or a project. Point to the contact form instead.
 Always distinguish verified portfolio information from general AI knowledge.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -292,6 +302,77 @@ type ChatTurn = {
   text: string;
 };
 
+/** Sir Quillion waits this long for the model before he reads from the book himself. */
+const KEEPER_PATIENCE_MS = 12_000;
+
+const SMALL = new Set(['the', 'and', 'for', 'was', 'his', 'her', 'has', 'how', 'who', 'why', 'did', 'does', 'what', 'when', 'where', 'which', 'with', 'about', 'this', 'that', 'are', 'can', 'you', 'your', 'from', 'have', 'been', 'param']);
+/** What he had in front of him, for a visitor who asked to see. All of it is on this site or in public GitHub records already. */
+function laidOut(asked: string, entries: { id: string; category: string; text: string }[], matched: Set<string>, records: Set<string>): Steps['found'] {
+  const words = [...new Set(asked.toLowerCase().match(/[a-z0-9-]{3,}/g) ?? [])].filter((word) => !SMALL.has(word));
+  return entries.map(({ id, category, text }) => {
+    const held = new Set(text.toLowerCase().split(/[^a-z0-9-]+/));
+    return { about: category, opening: text.length > 130 ? `${text.slice(0, 127).trimEnd()}…` : text, how: records.has(id) ? 'GitHub records' : matched.has(id) ? 'Matched' : 'Always open here', words: words.filter((word) => held.has(word)) };
+  });
+}
+
+/**
+ * Sir Quillion: the same retrieval and model as the terminal, in his own voice, with the page he is on in mind. The answer
+ * is checked against what was retrieved before it is sent, so it is not streamed.
+ */
+async function answerAsKeeper(message: string, history: ChatTurn[], ai: GoogleGenAI | null, page: Page, showSteps: boolean, story: string | null) {
+  // His earlier answers come from the browser, so they are not trusted as facts: only the visitor's
+  // last question is used, to make sense of "and what did he do there?".
+  const before = history.filter((turn) => turn.role === 'user').at(-1)?.text ?? '';
+  let writing: Opened = { entries: [], quote: null };
+  let entries: { id: string; category: string; text: string; slug?: string }[], laid: Steps['found'] = [];
+  try {
+    const found = await retrieveEntries(message, ai, 6);
+    const earlier = before ? await retrieveEntries(before, ai, 3) : [];
+    const records = wantsRepositories(page, `${message} ${before}`) ? retrieveRepositories(`${message} ${before}`, await getArchive()) : [];
+    // Published articles are read from the CMS, so a new one is known without a rebuild.
+    if (wantsStories(page === 'journal', `${message} ${before}`)) writing = openFor(await readStories(), message, story);
+    // Best matches first, then what he keeps open on this page, so "what is this?" has an answer too.
+    const all = [...writing.entries, ...found, ...earlier, ...(await entriesNamed(SETTINGS[page].open)), ...records];
+    entries = [...new Map(all.map((entry) => [entry.id, entry])).values()];
+    if (showSteps) laid = laidOut(`${message} ${before}`, entries, new Set([...writing.entries, ...found, ...earlier].map(({ id }) => id)), new Set(records.map(({ id }) => id)));
+  } catch (error) {
+    console.warn('Keeper: retrieval failed:', error);
+    return NextResponse.json({ status: 'unavailable', reason: 'retrieval' }, { status: 503 });
+  }
+  const steps = (model: Steps['model'], check: Steps['check'] = 'not needed') => (showSteps ? { steps: { found: laid, model, check } satisfies Steps } : {});
+  if (entries.length === 0) return NextResponse.json({ status: 'unwritten', ...steps('not in the book') });
+  // Without the model, a passage that plainly answers can still be read out, exactly as it was published.
+  const { quote } = writing;
+  const reading = quote?.quote ? { quote: { title: quote.title, text: quote.quote }, to: quote.slug === story ? undefined : placeOf(quote) } : {};
+  const placed = (to: ReturnType<typeof placeFor>) => (story && to?.href === `/blog/${story}` ? undefined : to);
+  if (!ai) return NextResponse.json({ status: 'unavailable', reason: 'model', ...reading, ...steps('away') }, { status: 503 });
+
+  const context = asContext(entries);
+  try {
+    const result = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: [{ role: 'user', parts: [{ text: before ? `(Earlier the traveller asked: ${before})\n\n${message}` : message }] }],
+      config: {
+        systemInstruction: keeperInstruction(context, page),
+        temperature: 0.4,
+        maxOutputTokens: 400,
+        thinkingConfig: { thinkingBudget: 0 },
+        abortSignal: AbortSignal.timeout(KEEPER_PATIENCE_MS),
+      },
+    });
+    const said = spoken(result.text ?? '', context);
+    if (said === 'unwritten') return NextResponse.json({ status: 'unwritten', ...steps('not in the book') });
+    // Something in it was not in the records, so nobody hears it.
+    if (said === 'unverified') return NextResponse.json({ status: 'unavailable', reason: 'unverified', ...reading, ...steps('wrote', 'stopped') }, { status: 503 });
+    return NextResponse.json({ status: 'answered', answer: said.answer, to: placed(placeFor(said.answer, entries)), ...steps('wrote', 'passed') });
+  } catch (error) {
+    // The error text can repeat request details, so only its status is logged.
+    const status = (error as { status?: number }).status;
+    console.warn('Keeper: the model did not answer.', status ?? (error as Error).name);
+    return NextResponse.json({ status: 'unavailable', reason: status === 429 ? 'busy' : 'model', ...reading, ...steps('away') }, { status: 503 });
+  }
+}
+
 export async function POST(request: Request) {
   try {
     // ---- Rate limiting ----
@@ -309,7 +390,7 @@ export async function POST(request: Request) {
 
     // ---- Input parsing & validation ----
     const body = await request.json();
-    const { message, history } = body as { message?: string; history?: ChatTurn[] };
+    const { message, history, guide, page, steps, story } = body as { story?: unknown; message?: string; history?: ChatTurn[]; guide?: string; page?: string; steps?: boolean };
 
     if (!message || typeof message !== 'string') {
       return NextResponse.json({ error: 'Message is required and must be a string.' }, { status: 400 });
@@ -321,6 +402,16 @@ export async function POST(request: Request) {
 
     if (history && (!Array.isArray(history) || history.length > 30)) {
       return NextResponse.json({ error: 'Invalid conversation history.' }, { status: 400 });
+    }
+
+    const asKeeper = guide === 'keeper';
+    if (asKeeper) {
+      if (message.length > 300 || (history ?? []).some((turn) => typeof turn?.text !== 'string' || turn.text.length > 300)) {
+        return NextResponse.json({ error: 'Message is too long.' }, { status: 400 });
+      }
+      if (isPrivate(message)) return NextResponse.json({ status: 'unwritten' });
+      const ai = process.env.GEMINI_API_KEY ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY }) : null;
+      return await answerAsKeeper(message, history ?? [], ai, isPage(page) ? page : 'elsewhere', steps === true, typeof story === 'string' && SLUG.test(story) ? story : null);
     }
 
     if (!process.env.GEMINI_API_KEY) {
@@ -370,7 +461,7 @@ export async function POST(request: Request) {
       async start(streamController) {
         try {
           for await (const chunk of streamResult) {
-            const text = chunk.text;
+            const text = chunk.text?.replace(/\s*\u2014\s*/g, ", ");
             if (text) {
               streamController.enqueue(encoder.encode(text));
             }

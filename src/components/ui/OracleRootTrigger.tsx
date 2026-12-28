@@ -1,122 +1,40 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { useLivingSystemStore, TimeOfDayTheme } from "@/lib/store";
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { useLivingSystemStore } from "@/lib/store";
+import "@/world/terminal/terminal.css";
 
-// ─────────────────────────────────────────────────────────
-// TIME OF DAY THEME MAPPING for Trigger
-// ─────────────────────────────────────────────────────────
-const THEMES = {
-  dawn: { idle: "#8b5a2b", hover: "#654321", glow: "rgba(139, 90, 43, 0.3)", bg: "rgba(255, 255, 255, 0.6)", hoverBg: "rgba(255, 255, 255, 0.9)" },
-  day: { idle: "#1c2e26", hover: "#000000", glow: "rgba(28, 46, 38, 0.3)", bg: "rgba(255, 255, 255, 0.7)", hoverBg: "rgba(255, 255, 255, 1)" },
-  dusk: { idle: "#7a3f41", hover: "#502628", glow: "rgba(122, 63, 65, 0.3)", bg: "rgba(255, 255, 255, 0.4)", hoverBg: "rgba(255, 255, 255, 0.8)" },
-  night: { idle: "#b0d2ba", hover: "#ffffff", glow: "rgba(176, 210, 186, 0.3)", bg: "rgba(0, 0, 0, 0.5)", hoverBg: "rgba(0, 0, 0, 0.8)" },
-};
+/** Its commands and their answers are only fetched when somebody opens it. */
+const Terminal = dynamic(() => import("./OracleRootTerminal"), { ssr: false });
 
-interface OracleRootTriggerProps {
-  timeOfDayTheme: TimeOfDayTheme;
-  onOpen: () => void;
-  isOpen: boolean;
-}
+/** The rune stone in the corner that opens the Root Terminal. The ` and ~ keys do the same (LivingSystemProvider.tsx). */
+export default function OracleRootTrigger() {
+  const { terminalOpen, setTerminalOpen } = useLivingSystemStore();
+  const path = usePathname();
+  const button = useRef<HTMLButtonElement>(null);
+  const opened = useRef(false);
 
-export function OracleRootTrigger({ timeOfDayTheme, onOpen, isOpen }: OracleRootTriggerProps) {
-  const reducedMotion = useReducedMotion();
-  const [isHovered, setIsHovered] = useState(false);
-  const [isSparking, setIsSparking] = useState(false);
-  const colors = THEMES[timeOfDayTheme] || THEMES.night;
+  // Back to the stone when the terminal closes, unless something else has taken over by then.
+  useEffect(() => {
+    if (terminalOpen) { opened.current = true; return; }
+    if (opened.current && (!document.activeElement || document.activeElement === document.body)) button.current?.focus({ preventScroll: true });
+    opened.current = false;
+  }, [terminalOpen]);
 
-  const handleClick = () => {
-    if (reducedMotion) {
-      onOpen();
-      return;
-    }
-    
-    setIsSparking(true);
-    setTimeout(() => {
-      setIsSparking(false);
-      onOpen();
-    }, 200); // 200ms spark
-  };
-
+  if (path?.startsWith("/admin")) return null;
   return (
-    <AnimatePresence>
-      {!isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8 }}
-          transition={{ duration: 0.5 }}
-          className="fixed bottom-6 md:bottom-12 right-6 md:right-12 z-[110]"
-        >
-          {/* Tooltip (Desktop Only) */}
-          <AnimatePresence>
-            {isHovered && !isSparking && (
-              <motion.div
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 5 }}
-                className="absolute right-14 top-1/2 -translate-y-1/2 whitespace-nowrap text-[10px] font-mono tracking-widest uppercase px-3 py-1.5 rounded-md pointer-events-none hidden md:block"
-                style={{ backgroundColor: "rgba(0,0,0,0.8)", color: "#F4EDE4", border: `1px solid ${colors.glow}` }}
-              >
-                Oracle Root — press ~ or tap to open
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <motion.button
-            onClick={handleClick}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onFocus={() => setIsHovered(true)}
-            onBlur={() => setIsHovered(false)}
-            aria-label="Open Oracle Root terminal"
-            className="w-14 h-14 flex items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent relative group backdrop-blur-xl shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-black/10 dark:border-white/10 transition-colors duration-300"
-            style={{ 
-              backgroundColor: isHovered ? (colors as any).hoverBg : (colors as any).bg,
-              color: isHovered || isSparking ? colors.hover : colors.idle,
-              boxShadow: isHovered ? `0 0 15px ${colors.glow}` : "none",
-            }}
-            whileHover={reducedMotion ? {} : { scale: 1.05 }}
-            whileTap={reducedMotion ? {} : { scale: 0.95 }}
-          >
-            {/* Ambient Idle Pulse */}
-            {!reducedMotion && !isHovered && !isSparking && (
-              <motion.div 
-                className="absolute inset-0 rounded-full bg-current opacity-0 pointer-events-none"
-                animate={{ opacity: [0, 0.15, 0], scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity, repeatDelay: 8, ease: "easeInOut" }}
-              />
-            )}
-
-            {/* Spark Flash overlay */}
-            <AnimatePresence>
-              {isSparking && !reducedMotion && (
-                <motion.div 
-                  className="absolute inset-0 rounded-full bg-white z-10"
-                  initial={{ opacity: 0.8, scale: 0.8 }}
-                  animate={{ opacity: 0, scale: 1.5 }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                />
-              )}
-            </AnimatePresence>
-
-            {/* Sigil SVG */}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 relative z-20">
-              <path d="M12 4v4" />
-              <path d="M12 8c-3 2-5 5-6 10" />
-              <path d="M12 8c3 2 5 5 6 10" />
-              <path d="M12 8c0 3-1 6-2 10" />
-            </svg>
-          </motion.button>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <>
+    {terminalOpen && <Terminal />}
+    <button ref={button} type="button" className="rt-stone" aria-label="Open the Root Terminal" aria-haspopup="dialog" onClick={() => setTerminalOpen(true)}>
+      <svg viewBox="0 0 64 66" aria-hidden="true">
+        <path className="rt-rock" d="M9 60C4 44 7 20 17 9C26 1 42 2 50 11C60 24 60 46 55 60C42 65 22 65 9 60Z" />
+        <path className="rt-chip" d="M17 14C24 7 38 7 45 13M12 50L19 47M51 40L46 44" />
+        <path className="rt-sigil" d="M32 14V25M32 25C23 31 18 39 16 50M32 25C41 31 46 39 48 50M32 25C32 35 29 43 26 52M32 25C33 36 36 43 38 52" />
+      </svg>
+      <span className="rt-hint" aria-hidden="true">Root Terminal <kbd>~</kbd></span>
+    </button>
+    </>
   );
-}
-
-// Connected container to easily drop into layout.tsx without breaking server components
-export default function ConnectedOracleRootTrigger() {
-  const { timeOfDayTheme, toggleTerminal, terminalOpen } = useLivingSystemStore();
-  return <OracleRootTrigger timeOfDayTheme={timeOfDayTheme} onOpen={toggleTerminal} isOpen={terminalOpen} />;
 }

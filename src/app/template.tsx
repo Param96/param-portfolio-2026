@@ -1,16 +1,16 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+
+// The first page must be readable before any script runs, so only later
+// navigations fade in (globals.css). The fade is short: the page is already there.
+let arrived = false;
 
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.98, filter: "blur(4px)" }}
-      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} // cinematic depth ease
-      className="w-full"
-    >
-      {children}
-    </motion.div>
-  );
+  const [later] = useState(arrived);
+  useEffect(() => {
+    arrived = true;
+  }, []);
+
+  return <div className={later ? "w-full page-in" : "w-full"}>{children}</div>;
 }

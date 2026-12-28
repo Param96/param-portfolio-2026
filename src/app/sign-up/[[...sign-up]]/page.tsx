@@ -1,20 +1,6 @@
-import { SignUp } from "@clerk/nextjs";
-import { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Sign Up",
-  alternates: { canonical: null },
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: { index: false, follow: false },
-  },
-};
-
+/** Nobody can register here. Old links lead to the sign-in page. */
 export default function SignUpPage() {
-  return (
-    <div className="flex min-h-screen items-center justify-center">
-      <SignUp />
-    </div>
-  );
+  redirect("/sign-in");
 }

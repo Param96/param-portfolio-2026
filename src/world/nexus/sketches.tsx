@@ -1,0 +1,25 @@
+import type { ReactNode } from "react";
+
+const ink = { fill: "none", stroke: "#2a4a52", strokeWidth: 2.4, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const dots = (spots: readonly (readonly [number, number])[], fill: string, r = 5) => spots.map(([x, y]) => <circle key={`${x} ${y}`} cx={x} cy={y} r={r} fill={fill} stroke="#2a4a52" strokeWidth="2" />);
+
+/** What is scribbled beside each note. Drawings only: they show no measurements. */
+export const SKETCHES: Record<string, ReactNode> = {
+  learning: <><path {...ink} d="M24 18L70 12M24 18L70 40M24 18L70 68M24 58L70 12M24 58L70 40M24 58L70 68M70 12L116 40M70 40L116 40M70 68L116 40" strokeWidth="1.6" />{dots([[24, 18], [24, 58]], "#8ed8cc", 7)}{dots([[70, 12], [70, 40], [70, 68]], "#ffd08a", 7)}{dots([[116, 40]], "#c3b1f5", 8)}<path {...ink} stroke="#b4492f" d="M108 62C92 80 62 82 44 74M50 68L43 74L51 80" /></>,
+  embedding: <><path {...ink} d="M20 70V8M20 70H126M20 70L56 44" />{dots([[84, 22], [96, 30], [80, 34]], "#ffd08a")}{dots([[100, 56], [112, 50]], "#8ed8cc")}{dots([[44, 24]], "#c3b1f5")}<path {...ink} stroke="#b4492f" strokeDasharray="3 5" d="M72 28C70 12 106 10 108 30C108 44 74 48 72 28Z" /></>,
+  overfitting: <>{dots([[22, 52], [42, 30], [62, 44], [84, 22], [106, 40], [122, 20]], "#ffd08a", 4.4)}<path {...ink} strokeDasharray="4 5" d="M16 54C50 34 80 36 128 20" /><path {...ink} stroke="#b4492f" d="M16 72C20 60 22 52 24 46C32 10 42 24 46 36C52 62 58 58 64 40C74 4 84 12 88 28C96 66 106 52 110 34C114 18 120 14 128 12" /></>,
+  attention: <><g fill="#fff" stroke="#2a4a52" strokeWidth="2"><rect x="10" y="48" width="24" height="16" rx="4" /><rect x="42" y="48" width="24" height="16" rx="4" fill="#ffd08a" /><rect x="74" y="48" width="24" height="16" rx="4" /><rect x="106" y="48" width="24" height="16" rx="4" fill="#c3b1f5" /></g><path {...ink} stroke="#b4492f" strokeWidth="4.4" d="M118 46C108 8 64 8 54 45" /><path {...ink} strokeWidth="1.6" d="M116 46C108 28 94 30 87 45M120 46C104-8 34-4 22 45" /></>,
+  agents: <><path {...ink} d="M50 16A32 27 0 0 1 104 28M108 44A32 27 0 0 1 76 68M58 66A32 27 0 0 1 38 34M98 20L105 29L111 20M85 62L75 69L85 74M32 42L38 33L46 40" />{dots([[42, 22]], "#8ed8cc", 9)}{dots([[108, 38]], "#ffd08a", 9)}{dots([[66, 68]], "#c3b1f5", 9)}</>,
+  tokenisation: <><g fill="#fff" stroke="#2a4a52" strokeWidth="2.2"><rect x="10" y="26" width="32" height="28" rx="5" fill="#c9f0e8" /><rect x="48" y="26" width="42" height="28" rx="5" fill="#ffe2b0" /><rect x="96" y="26" width="34" height="28" rx="5" fill="#ddd2fb" /></g><g fill="#2a4a52" fontSize="17" textAnchor="middle" style={{ fontFamily: "var(--font-caveat), cursive", fontWeight: 700 }}><text x="26" y="45">un</text><text x="69" y="45">fold</text><text x="113" y="45">ing</text></g><path {...ink} stroke="#b4492f" strokeDasharray="4 4" d="M45 14V66M93 14V66" /></>,
+  retrieval: <><path {...ink} fill="#ffe2b0" d="M12 20H34V62H12ZM34 14H52V62H34ZM52 24H68V62H52Z" /><path {...ink} d="M76 40H92M87 34L93 40L87 46" /><path {...ink} fill="#fff" d="M100 14H130V66H100ZM106 26H124M106 36H124M106 46H118" /><circle {...ink} stroke="#b4492f" cx="42" cy="38" r="15" /><path {...ink} stroke="#b4492f" d="M53 49L63 60" /></>,
+  evaluation: <><path {...ink} d="M28 12H112V68H28ZM70 12V68M28 40H112" />{dots([[49, 26], [91, 54]], "#8ed8cc", 8)}<path {...ink} stroke="#b4492f" d="M84 19L98 33M98 19L84 33M42 47L56 61M56 47L42 61" /></>,
+  hallucination: <><path {...ink} fill="#fff" d="M18 12H122C128 12 130 16 130 22V46C130 52 126 56 120 56H64L46 70L48 56H18C12 56 10 52 10 46V22C10 16 14 12 18 12Z" /><path {...ink} d="M24 26H108M24 36H84" /><path {...ink} stroke="#b4492f" d="M96 33C96 26 108 26 108 33C108 39 101 39 101 44M101 50V50.1" strokeWidth="3" /></>,
+  sentiment: <><g strokeWidth="2.2" stroke="#2a4a52"><circle cx="30" cy="38" r="18" fill="#c9f0e8" /><circle cx="70" cy="38" r="18" fill="#fff" /><circle cx="110" cy="38" r="18" fill="#ffd3c4" /></g><path {...ink} d="M24 33V34M36 33V34M22 42C26 49 34 49 38 42M64 33V34M76 33V34M63 45H77M104 33V34M116 33V34M102 48C106 41 114 41 118 48" /></>,
+};
+/** For notes with no drawing of their own. */
+const DOODLES: Record<string, ReactNode> = {
+  "Model comparisons": SKETCHES.evaluation, "Implementation notes": SKETCHES.agents, Discoveries: SKETCHES.learning, "Failed approaches": SKETCHES.overfitting,
+  "Lessons learned": SKETCHES.hallucination, "Open problems": SKETCHES.retrieval, "Future experiments": SKETCHES.embedding,
+  Observations: <><path {...ink} fill="#fff" d="M44 6H60V26L82 64C85 70 82 74 76 74H28C22 74 19 70 22 64L44 26Z" /><path fill="#8ed8cc" stroke="#2a4a52" strokeWidth="2" d="M34 46H70L79 63C81 68 79 70 75 70H29C25 70 23 68 25 63Z" /><path {...ink} d="M40 6H64" />{dots([[44, 58], [58, 62]], "#fff", 3.4)}<circle {...ink} stroke="#b4492f" cx="104" cy="32" r="16" fill="#fff8" /><path {...ink} stroke="#b4492f" strokeWidth="4" d="M115 44L128 60" /></>,
+};
+export const Sketch = ({ of, category = "" }: { of: string; category?: string }) => <svg className="x-sketch" viewBox="0 0 140 80" aria-hidden="true">{SKETCHES[of] ?? DOODLES[category] ?? DOODLES.Observations}</svg>;

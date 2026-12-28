@@ -1,0 +1,54 @@
+/* The Root Terminal: a stone tablet with glowing roots, and the rune stone that opens it. */
+.rt-stone, .rt-terminal { --ink: #17191c; --rock: #5b625f; --rock-lit: #7b837d; --slab: #252b2b; --deep: #171c1d; --words: #e9efe2; --soft: #b9c6b6; --root: #a8dc8c; --serif: var(--font-fraunces), Georgia, serif; }
+[data-theme="dawn"] :is(.rt-stone, .rt-terminal) { --root: #ffc48a; --rock: #6a605a; --rock-lit: #93857a; }
+[data-theme="dusk"] :is(.rt-stone, .rt-terminal) { --root: #ffa98f; --rock: #594b52; --rock-lit: #7d6970; }
+[data-theme="night"] :is(.rt-stone, .rt-terminal) { --root: #8fe3d2; --rock: #3c4553; --rock-lit: #5b6678; }
+.rt-stone { position: fixed; z-index: 90; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); width: 58px; height: 60px; filter: drop-shadow(0 4px 5px #1016144d); transition: translate .25s var(--ease-spring); }
+.rt-stone:hover { translate: 0 -3px; }
+.rt-stone svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rt-rock { fill: var(--rock); stroke: var(--ink); stroke-width: 3.4; } .rt-chip { stroke: var(--rock-lit); stroke-width: 3; }
+.rt-sigil { stroke: var(--root); stroke-width: 3.4; filter: drop-shadow(0 0 3px var(--root)); }
+.rt-stone:focus-visible { outline: 3px solid #fff6e6; outline-offset: 3px; border-radius: 18px; box-shadow: 0 0 0 7px #17191c; }
+.rt-hint { position: absolute; right: calc(100% + 10px); top: 50%; translate: 0 -50%; padding: 8px 13px; border-radius: 9px; background: var(--deep); color: var(--words); font: 600 15px/1.2 var(--serif); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.rt-hint kbd { margin-left: 5px; color: var(--root); }
+.rt-stone:is(:hover, :focus-visible) .rt-hint { opacity: 1; }
+@media (hover: none) { .rt-hint { display: none; } }
+@media (max-width: 899px) { .rt-stone { right: 14px; bottom: 14px; width: 52px; height: 54px; } }
+
+.rt-terminal, .rt-terminal::backdrop, .rt-terminal.rt-terminal * { cursor: auto !important; }
+.rt-terminal.rt-terminal :is(button, button *) { cursor: pointer !important; } .rt-terminal.rt-terminal .rt-log { cursor: text !important; }
+.rt-terminal { width: min(880px, 100vw - 32px); max-width: none; height: min(660px, 100dvh - 32px); max-height: none; margin: auto; padding: 0; overflow: hidden; background: none; color: var(--words); }
+.rt-terminal::backdrop { background: #0c1112a6; }
+html:has(.rt-terminal[open]) { overflow: hidden; }
+.rt-terminal[open] { animation: rt-rise .32s ease-out; }
+.rt-terminal[data-fading] { opacity: 0; scale: .97; transition: opacity 1s, scale 1s; }
+.rt-slab { position: relative; display: flex; flex-direction: column; height: 100%; border: 4px solid var(--ink); border-radius: 26px 20px 28px 18px / 20px 28px 18px 26px; background: radial-gradient(120% 70% at 50% 0, color-mix(in srgb, var(--rock) 55%, var(--slab)), var(--slab) 70%); box-shadow: inset 0 0 0 4px var(--rock), inset 0 3px 0 5px var(--rock-lit); overflow: hidden; }
+.rt-roots { position: absolute; inset: 4px 0 auto; width: 100%; height: 90px; fill: none; stroke: var(--root); stroke-width: 3; stroke-linecap: round; opacity: .3; filter: drop-shadow(0 0 5px var(--root)); pointer-events: none; }
+.rt-roots path { stroke-dasharray: 1; animation: rt-grow 1.4s ease-out; }
+.rt-slab header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 22px 10px 28px; }
+.rt-slab h2 { font: 600 26px/1.15 var(--serif); outline: none; } .rt-slab header p { margin-top: 3px; color: var(--soft); font: 500 15px/1.3 var(--serif); }
+.rt-shut { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border: 3px solid var(--ink); border-radius: 50%; background: var(--rock); }
+.rt-runes { position: relative; display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 24px 12px 26px; }
+.rt-runes button { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 13px; border: 2.4px solid var(--ink); border-radius: 11px 9px 12px 8px; background: color-mix(in srgb, var(--rock) 70%, var(--deep)); font: 600 15px/1 var(--serif); }
+.rt-runes svg { width: 17px; height: 17px; color: var(--root); } .rt-slab button:hover { color: var(--root); }
+.rt-log { position: relative; flex: 1; min-height: 0; margin: 0 18px; padding: 14px 18px; border: 3px solid var(--ink); border-radius: 12px; background: var(--deep); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--rock) #0000; font: 15px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.rt-log p { margin-bottom: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rt-log[data-wilting] { transition: opacity .4s, translate .4s; opacity: 0; translate: 0 10px; }
+.rt-log [data-type="user"] { color: var(--root); } .rt-log [data-type="user"]::before { content: "❯ "; }
+.rt-log [data-type="error"] { color: #ffb3a3; } .rt-log [data-type="ambient"] { color: var(--soft); font-style: italic; }
+.rt-line { display: flex; align-items: center; gap: 10px; margin: 10px 18px 18px; padding: 0 16px; border: 3px solid var(--ink); border-radius: 12px; background: var(--deep); font: 16px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.rt-line:focus-within { outline: 3px solid var(--root); outline-offset: 1px; }
+.rt-line label { color: var(--root); } .rt-line div { position: relative; flex: 1; }
+.rt-line input { position: relative; width: 100%; min-height: 48px; border: 0; background: none; color: var(--words); font: inherit; outline: none; }
+.rt-ghost { position: absolute; inset: 0; display: flex; align-items: center; color: var(--soft); opacity: .7; white-space: pre; } .rt-ghost i { visibility: hidden; font-style: normal; }
+.rt-slab :is(button, .rt-log):focus-visible { outline: 3px solid var(--root); outline-offset: 2px; }
+@keyframes rt-rise { from { opacity: 0; translate: 0 16px; } }
+@keyframes rt-grow { from { stroke-dashoffset: 1; } }
+@media (max-width: 600px) {
+  .rt-terminal { width: calc(100vw - 16px); height: calc(100dvh - 16px); }
+  .rt-slab header { padding: 16px 14px 8px 20px; } .rt-slab h2 { font-size: 23px; }
+  .rt-runes { flex-wrap: nowrap; overflow-x: auto; padding: 4px 16px 12px; scrollbar-width: none; } .rt-runes button { white-space: nowrap; }
+  .rt-log { margin: 0 10px; padding: 12px; font-size: 14px; } .rt-line { margin: 8px 10px 12px; }
+}
+@media (max-height: 480px) { .rt-slab header p, .rt-runes { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rt-terminal[open], .rt-roots path { animation: none; } .rt-stone, .rt-hint, .rt-log[data-wilting], .rt-terminal[data-fading] { transition: none; } }

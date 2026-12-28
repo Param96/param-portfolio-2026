@@ -1,0 +1,71 @@
+/* The end of the Projects page: the study where the résumé is handed over, and the way out. */
+:is(.c-castle, .c-leaving) { --study: url("/world/study-day.webp"); --leave: url("/world/leave-day.webp"); --leave-tall: url("/world/leavetall-day.webp"); }
+[data-theme="dawn"] :is(.c-castle, .c-leaving) { --study: url("/world/study-dawn.webp"); --leave: url("/world/leave-dawn.webp"); --leave-tall: url("/world/leavetall-dawn.webp"); }
+[data-theme="dusk"] :is(.c-castle, .c-leaving) { --study: url("/world/study-dusk.webp"); --leave: url("/world/leave-dusk.webp"); --leave-tall: url("/world/leavetall-dusk.webp"); }
+[data-theme="night"] :is(.c-castle, .c-leaving) { --study: url("/world/study-night.webp"); --leave: url("/world/leave-night.webp"); --leave-tall: url("/world/leavetall-night.webp"); }
+
+/* Each storey stands on the beam of the one below. */
+.c-castle .c-study { padding: 96px 32px 0; background: var(--study) 50% 100% / auto 100% #5a4638; }
+.c-study::before, .c-exit::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 60px; background: var(--boards) 50% 0 / auto 100%; box-shadow: 0 10px 22px #120b0899; }
+.c-handover { display: grid; grid-template-columns: minmax(0, 1fr) 560px; align-items: end; gap: 20px; max-width: 1160px; min-height: 640px; margin: 0 auto; }
+.c-deed { position: relative; align-self: center; max-width: 500px; padding: 34px 40px 28px; border: solid var(--ink); border-width: 0 3px; background: linear-gradient(90deg, #c89a5855, #0000 8% 92%, #c89a5855), radial-gradient(120% 90% at 20% 0, var(--paper-lit), #fff0 60%), var(--paper); }
+.c-deed::before, .c-deed::after { content: ""; position: absolute; left: -17px; right: -17px; height: 26px; border: 3px solid var(--ink); border-radius: 13px; background: linear-gradient(90deg, #a5351f 16px, #0000 16px calc(100% - 16px), #a5351f calc(100% - 16px)), linear-gradient(#fff8e6, #d9bd86); }
+.c-deed::before { top: -14px; } .c-deed::after { bottom: -14px; box-shadow: 0 14px 18px #120b0855; }
+.c-deed h2 { margin: 4px 0 14px; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; }
+.c-deed > p:not(.j-hand, .c-deed-note) { font: 500 19px/1.5 var(--serif); }
+.c-deed .j-button { gap: 10px; margin-top: 24px; min-height: 54px; padding-inline: 26px; font-size: 19px; }
+.c-deed .j-button span { transition: translate .25s var(--ease-spring); }
+.c-deed .j-button:hover span { translate: 5px 0; }
+.c-deed-note { margin-top: 10px; font-size: 15px; color: var(--soft); }
+
+.c-scribe { position: relative; margin-bottom: 26px; }
+.c-chronicle { position: absolute; left: 50%; bottom: 58%; width: 37%; translate: -50% 0; overflow: visible; }
+.c-unrolls { transform-origin: 0 -216px; transform: scaleY(.84); transition: transform .5s var(--ease-spring); }
+.c-roll { transform: translateY(-32px); transition: transform .5s var(--ease-spring); }
+[data-near] .c-unrolls { transform: none; }
+[data-near] .c-roll { transform: none; }
+.c-seal { transition: fill .3s; }
+[data-near] .c-seal { fill: #ef5a3c; }
+.c-hung-lantern { position: absolute; left: 14%; bottom: 96%; width: 84px; overflow: visible; transform-origin: 50% 0; animation: c-sway 6s ease-in-out infinite; }
+/* Indoors the candle is lit at every hour. */
+.c-scribe .w-lit { opacity: 1; } .c-scribe .w-unlit { opacity: 0; } .c-scribe .n-pool { opacity: .6; }
+.c-castle .c-scribe .j-person { --p: 1.04; right: -46px; bottom: -30px; }
+
+/* The way out */
+.c-leaving.j-footer { padding: 0 24px; }
+.c-exit { height: clamp(620px, 58vw, 980px); margin: 0 -24px; overflow: visible; background: none; }
+.c-view { position: absolute; top: 0; left: 50%; width: max(100%, calc(2400 * var(--u))); height: 100%; translate: -50% 0; background: var(--leave) 50% 0 / calc(2400 * var(--u)) 100% no-repeat, var(--stone) 50% 0 / 920px; mask-image: linear-gradient(#000 90%, #0000); }
+.c-open-sky { position: absolute; left: calc(50% - 390 * var(--u)); top: calc(190 * var(--u)); width: calc(1000 * var(--u)); height: calc(190 * var(--u)); overflow: hidden; mask-image: linear-gradient(90deg, #0000, #000 14% 86%, #0000); }
+.c-board { transform-origin: 0 0; animation: c-sway 7s ease-in-out infinite; }
+.c-owl { z-index: 3; }
+.c-stand .k-wild { left: calc(var(--wide) * -.5 * var(--s) * var(--u)); top: auto; right: auto; bottom: 0; width: calc(var(--wide) * var(--s) * var(--u)); min-width: 0; height: auto; }
+.c-stand .k-deer { --wide: 160; } .c-stand .k-squirrel { --wide: 86; } .c-stand .j-rabbit { --wide: 80; }
+.c-exit .j-signpost { position: absolute; z-index: 3; right: max(26px, calc(50% - 760 * 100cqh / 900)); bottom: 6px; width: 230px; }
+.c-leaving .j-farewell { margin-top: 18px; }
+.c-leaving .j-hello:focus-visible { outline: 3px solid #ffd76e; outline-offset: 3px; }
+
+@container world (max-aspect-ratio: 1/1) {
+  .c-view { width: max(100%, calc(800 * var(--u))); background: var(--leave-tall) 50% 0 / calc(800 * var(--u)) 100% no-repeat, var(--stone) 50% 0 / 720px; }
+  .c-open-sky { left: calc(50% - 150 * var(--u)); top: calc(230 * var(--u)); width: calc(330 * var(--u)); height: calc(150 * var(--u)); }
+}
+@media (max-width: 1160px) { .c-handover { grid-template-columns: minmax(0, 1fr) 46%; } }
+/* Without room beside the workshop, the signpost stands on the grass below the picture. */
+@media (max-width: 1239px) {
+  .c-exit { height: 640px; }
+  .c-exit .j-signpost { position: relative; right: auto; bottom: auto; top: 640px; margin: 0 auto; }
+  .c-leaving .j-farewell { margin-top: 370px; }
+}
+/* Clear of the floating menu buttons, which would otherwise sit on the last link. */
+@media (min-width: 900px) and (max-width: 1239px) { .c-leaving .j-farewell { max-width: calc(100% - 180px); } }
+@media (max-width: 899px) {
+  .c-castle .c-study { padding: 100px 22px 0; background-position: calc(62.5% - 12.5vw) 100%; }
+  .c-study::before, .c-exit::before { height: 48px; }
+  .c-handover { grid-template-columns: minmax(0, 1fr); justify-items: center; min-height: 0; gap: 250px; }
+  .c-deed { padding: 28px 24px 24px; }
+  .c-scribe { width: min(100%, 440px); margin-bottom: 60px; }
+  .c-hung-lantern { left: 6%; bottom: 112%; width: 62px; }
+  .c-castle .c-scribe .j-person { --p: .8; right: -20px; bottom: -34px; }
+  /* He stands by the edge of the screen, so his words lean the other way. */
+  .c-scribe .j-speech { translate: -76% 0; } .c-scribe .j-speech::after { left: 76%; }
+}
+@keyframes c-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useLivingSystemStore } from "@/lib/store";
 import { getVisitorTimeTheme } from "@/lib/presence";
+import { turnTo } from "@/world/turn";
 
 export default function LivingSystemProvider() {
   const { 
@@ -27,8 +28,22 @@ export default function LivingSystemProvider() {
 
   // Reactive theme changes (in case state changes during session)
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', timeOfDayTheme);
+    // Read the store directly: on first mount this render still holds the server's default.
+    document.documentElement.setAttribute('data-theme', useLivingSystemStore.getState().timeOfDayTheme);
   }, [timeOfDayTheme]);
+
+  // The world keeps the visitor's clock: when their morning, afternoon, evening or night begins, so
+  // does the world's. An hour chosen by hand stands until then.
+  useEffect(() => {
+    let real = getVisitorTimeTheme();
+    const timer = window.setInterval(() => {
+      const now = getVisitorTimeTheme();
+      if (now === real) return;
+      real = now;
+      turnTo(now);
+    }, 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // Global Keystroke Listener (The "God Mode" Terminal trigger)
   useEffect(() => {

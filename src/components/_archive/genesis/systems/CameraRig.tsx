@@ -7,7 +7,7 @@ import { useLivingSystemStore } from "@/lib/store";
 import { useMousePhysics } from "@/hooks/useMousePhysics";
 
 /**
- * CameraRig — Cinematic spline-based camera system.
+ * CameraRig: Cinematic spline-based camera system.
  * 
  * Follows a CatmullRomCurve3 through the 60-second journey.
  * Applies handheld Perlin noise, mouse-driven parallax offset,
@@ -31,19 +31,19 @@ export default function CameraRig() {
   
   // Camera path control points (80-second flythrough)
   const cameraPath = useMemo(() => new THREE.CatmullRomCurve3([
-    new THREE.Vector3(  0,   30,  400),  // t=0.00 — drop (high angle)
-    new THREE.Vector3(  8,   15,  300),  // t=0.10 — growth begins
-    new THREE.Vector3(-12,    5,  220),  // t=0.20 — moving through grass
-    new THREE.Vector3(  6,    8,  150),  // t=0.30 — entering forest
-    new THREE.Vector3( -4,   20,   90),  // t=0.45 — forest canopy
-    new THREE.Vector3( 10,    5,   50),  // t=0.60 — intelligence/roots
-    new THREE.Vector3( -6,   10,   30),  // t=0.70 — humanity/glass panels
-    new THREE.Vector3(  2,   12,   10),  // t=0.85 — evolution/core
-    new THREE.Vector3(  0,    2,  -10),  // t=0.95 — approaching end
-    new THREE.Vector3(  0,    0,  -30),  // t=1.00 — transition to website
+    new THREE.Vector3(  0,   30,  400),  // t=0.00: drop (high angle)
+    new THREE.Vector3(  8,   15,  300),  // t=0.10: growth begins
+    new THREE.Vector3(-12,    5,  220),  // t=0.20: moving through grass
+    new THREE.Vector3(  6,    8,  150),  // t=0.30: entering forest
+    new THREE.Vector3( -4,   20,   90),  // t=0.45: forest canopy
+    new THREE.Vector3( 10,    5,   50),  // t=0.60: intelligence/roots
+    new THREE.Vector3( -6,   10,   30),  // t=0.70: humanity/glass panels
+    new THREE.Vector3(  2,   12,   10),  // t=0.85: evolution/core
+    new THREE.Vector3(  0,    2,  -10),  // t=0.95: approaching end
+    new THREE.Vector3(  0,    0,  -30),  // t=1.00: transition to website
   ], false, 'catmullrom', 0.5), []);
 
-  // LookAt target spline — what the camera focuses on
+  // LookAt target spline: what the camera focuses on
   const lookAtPath = useMemo(() => new THREE.CatmullRomCurve3([
     new THREE.Vector3(  0,    0,  380),  // Looking down at drop
     new THREE.Vector3(  0,    0,  280),  // Grass growing
@@ -105,7 +105,7 @@ export default function CameraRig() {
       tempTarget.lerp(tempLookAt, 0.05);
       camera.lookAt(tempTarget);
 
-      // Lens breathing — FoV oscillation
+      // Lens breathing: FoV oscillation
       const breathingFov = 62 + Math.sin(time * (Math.PI * 2 / 4.8)) * 1.4;
       (camera as THREE.PerspectiveCamera).fov = breathingFov;
       (camera as THREE.PerspectiveCamera).updateProjectionMatrix();

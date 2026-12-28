@@ -539,7 +539,7 @@ const SharedEnvironment = ({ children }: { children: React.ReactNode }) => (
   </svg>
 );
 
-// 1. Home — "Evening Meadow"
+// 1. Home: "Evening Meadow"
 const HomeVignette = () => (
   <SharedEnvironment>
     {/* Head */}
@@ -563,7 +563,7 @@ const HomeVignette = () => (
   </SharedEnvironment>
 );
 
-// 2. Research — "Old Fig, Open Scroll"
+// 2. Research: "Old Fig, Open Scroll"
 const ResearchVignette = () => (
   <SharedEnvironment>
     {/* Head above torso */}
@@ -589,7 +589,7 @@ const ResearchVignette = () => (
   </SharedEnvironment>
 );
 
-// 3. Project — "Sapling Through Scaffold"
+// 3. Project: "Sapling Through Scaffold"
 const ProjectVignette = () => (
   <SharedEnvironment>
     {/* Head tilted down */}
@@ -618,7 +618,7 @@ const ProjectVignette = () => (
   </SharedEnvironment>
 );
 
-// 4. Blog — "Writing under the tree"
+// 4. Blog: "Writing under the tree"
 const BlogVignette = () => (
   <SharedEnvironment>
     {/* Head tilted slightly down */}
@@ -653,7 +653,7 @@ const BlogVignette = () => (
   </SharedEnvironment>
 );
 
-// 5. AI Lab — "Firefly in Hand"
+// 5. AI Lab: "Firefly in Hand"
 const AILabVignette = () => (
   <SharedEnvironment>
     {/* Head upright */}
@@ -683,7 +683,7 @@ const AILabVignette = () => (
   </SharedEnvironment>
 );
 
-// 6. Contact — "Garden gate, evening light"
+// 6. Contact: "Garden gate, evening light"
 const ContactVignette = () => (
   <SharedEnvironment>
     {/* Head turned */}
@@ -755,7 +755,7 @@ const ContactVignette = () => (
   </SharedEnvironment>
 );
 
-// 7. Resume — "Presenting credentials"
+// 7. Resume: "Presenting credentials"
 const ResumeVignette = () => (
   <SharedEnvironment>
     {/* Seated upright figure */}

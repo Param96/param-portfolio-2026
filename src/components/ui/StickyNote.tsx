@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
-import { format } from "date-fns";
 
 export type PinStyle = "pin" | "tape" | "thread";
 export type NoteColor = "parchment" | "moss" | "clay" | "dusk";
@@ -131,7 +130,7 @@ export function StickyNote({ note, rotationOffset, className = "", onClick, isNe
 
       {/* Date */}
       <div className="text-[10px] opacity-50 font-inter mb-2 uppercase tracking-widest">
-        {format(new Date(note.publishedAt), "MMM dd, yyyy")}
+        {new Date(note.publishedAt).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}
       </div>
 
       {/* Title */}

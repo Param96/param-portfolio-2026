@@ -1,0 +1,171 @@
+/* The Projects page: the inventor's castle. Ink, paper and wood come from world.css and journey.css. */
+.c-castle.j-journey { background: #6d5f50; }
+:is(.c-castle, .c-leaving) { --stone: url("/world/chamber-day.webp"); --boards: url("/world/storey-day.webp"); --yard: url("/world/yard-day.webp"); --yard-tall: url("/world/yardtall-day.webp"); --drafting: url("/world/drafting-day.webp"); }
+[data-theme="dawn"] :is(.c-castle, .c-leaving) { --stone: url("/world/chamber-dawn.webp"); --boards: url("/world/storey-dawn.webp"); --yard: url("/world/yard-dawn.webp"); --yard-tall: url("/world/yardtall-dawn.webp"); --drafting: url("/world/drafting-dawn.webp"); }
+[data-theme="dusk"] :is(.c-castle, .c-leaving) { --stone: url("/world/chamber-dusk.webp"); --boards: url("/world/storey-dusk.webp"); --yard: url("/world/yard-dusk.webp"); --yard-tall: url("/world/yardtall-dusk.webp"); --drafting: url("/world/drafting-dusk.webp"); }
+[data-theme="night"] :is(.c-castle, .c-leaving) { --stone: url("/world/chamber-night.webp"); --boards: url("/world/storey-night.webp"); --yard: url("/world/yard-night.webp"); --yard-tall: url("/world/yardtall-night.webp"); --drafting: url("/world/drafting-night.webp"); }
+
+/* The courtyard */
+.c-scene { position: absolute; top: 0; left: 50%; width: calc(2400 * var(--u)); height: 100%; margin-left: calc(-1200 * var(--u)); background: var(--yard) 0 0 / 100% 100%; }
+.c-yard .w-title { left: calc(50% - 5cqh); width: min(60cqh, 560px); top: 13cqh; }
+.c-yard .w-title h1 { white-space: normal; text-wrap: balance; font-size: clamp(36px, 7.4cqh, 72px); }
+.c-yard .w-intro { max-width: 36ch; }
+/* The archery sign, hung by two ropes from the main button. */
+.c-trial { position: relative; display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; margin: 15px auto 0; padding: 0 17px 0 11px; border: 2.6px solid #2a1d18; border-radius: 9px 12px 8px 11px; background: repeating-linear-gradient(1deg, #0000 0 17px, #6d452933 17px 19px), linear-gradient(#d9a870, #bd8450); color: #2a1d18; font: 600 16.5px/1.1 var(--font-fraunces), Georgia, serif; text-shadow: none; pointer-events: auto; transform-origin: 50% -17px; transition: rotate .4s var(--ease-spring); }
+.c-trial::before, .c-trial::after { content: ""; position: absolute; bottom: 100%; width: 4px; height: 16px; background: repeating-linear-gradient(#2a1d18 0 2px, #e6c893 2px 5px); left: 18%; } .c-trial::after { left: auto; right: 18%; }
+.c-trial:hover { rotate: 1.6deg; background-color: #ffe9b8; } .c-trial svg { width: 30px; height: 34px; overflow: visible; }
+.c-table svg { background: var(--drafting) 0 0 / 100% 100%; }
+/* People, the cat and the lights measure themselves in pixels elsewhere; here they follow the scene. */
+.c-stand .j-person { left: calc(-105 * var(--s) * var(--u)); top: calc(-262 * var(--s) * var(--u)); width: calc(210 * var(--s) * var(--u)); height: calc(282 * var(--s) * var(--u)); }
+.c-stand .j-body { transform: none; }
+.c-stand .j-body > svg { position: static; width: 100%; height: 100%; transform-origin: 50% 93%; }
+/* His cape is longer than he is once he sits down; the grass takes the rest. */
+.c-caped .j-body > svg { clip-path: inset(-60% -60% 0 -60% round 0 0 40% 40%); }
+.c-stand .j-hello { min-width: 44px; min-height: 44px; }
+.c-stand .n-light { width: calc(70 * var(--s) * var(--u)) !important; }
+.c-stand .n-light svg { position: relative; left: auto; top: auto; width: 100%; height: auto; }
+.c-stand .n-pool { scale: .8; }
+.c-stand .j-cat { left: calc(-66 * var(--s) * var(--u)); right: auto; top: calc(-56 * var(--s) * var(--u)); bottom: auto; width: calc(130 * var(--s) * var(--u)); height: calc(62 * var(--s) * var(--u)); }
+.c-stand .j-cat > svg { left: 0; top: 0; width: 100%; height: 100%; }
+.c-stand .j-speech { z-index: 8; }
+/* Beside the archery sign, not over it. */
+@container world (min-aspect-ratio: 1/1) { .c-caped .q-bubble { margin-left: 124px; } .c-caped .q-bubble::after { margin-left: -130px; } }
+.c-stand:has(.j-speech, .q-bubble) { z-index: 4; }
+.c-cog { transform-box: fill-box; transform-origin: center; animation: w-turn 14s linear infinite; }
+.c-cog-back { animation-duration: 10.5s; animation-direction: reverse; }
+.c-nod { animation: c-nod 5.2s ease-in-out infinite; transform-origin: 0 -20px; }
+.c-wave { animation: c-wave 5.2s ease-in-out infinite; transform-origin: 24px -46px; }
+.c-drift { animation: c-drift 8s ease-in-out infinite; }
+.c-flag { transform-box: fill-box; transform-origin: 0 50%; animation: c-fly 3.4s ease-in-out infinite; }
+
+/* Clouds keep to the open sky between the towers. */
+.c-yard .w-clouds { mask-image: linear-gradient(90deg, #0000 calc(50% - 350 * var(--u)), #000 calc(50% - 230 * var(--u)) calc(50% + 190 * var(--u)), #0000 calc(50% + 300 * var(--u))); }
+/* Beside the music box, which keeps the corner. */
+.c-yard .w-dial { left: 114px; translate: none; }
+/* The site's nameplate and home link stay with the courtyard, so that they never cover the records. */
+:has(> main .c-castle) > a[href="/"] { position: absolute; }
+[data-theme="dusk"] :has(> main .c-castle) > a[href="/"] { --color-text-main: #fff3df; --color-text-dim: #f3dfd2; --bg-page: #4a2f66; }
+
+/* The hall */
+.c-hall { padding: 0 0 1px; background: var(--stone) 50% 0 / 920px; }
+.c-porch { position: relative; display: grid; justify-items: center; padding: 84px 24px 56px; }
+.c-porch::before { content: ""; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(#120b08b3, #120b0800); pointer-events: none; }
+.c-porch .j-sign::before, .c-porch .j-sign::after { top: auto; bottom: 94%; height: 90px; width: 9px; border-bottom: 3px solid var(--ink); }
+.c-castle .c-hall summary:focus-visible { outline: 3px solid #fff6e6; outline-offset: 3px; box-shadow: 0 0 0 7px var(--ink); }
+.c-castle .c-hall :is(a, button):focus-visible { outline: 3px solid #fff6e6; outline-offset: 3px; box-shadow: 0 0 0 7px var(--ink); }
+.c-floor { height: 96px; background: var(--boards) 50% 0 / 1000px 96px; box-shadow: 0 16px 22px -6px #120b0899; position: relative; }
+.c-storey { position: relative; scroll-margin-top: 0; }
+.c-storey::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--tint), color-mix(in srgb, var(--tint) 45%, #0000)); opacity: .2; pointer-events: none; }
+.c-bay { position: relative; display: grid; align-items: end; max-width: 1360px; margin: 0 auto; }
+.c-plate { position: absolute; z-index: 1; padding: 6px 20px 7px; border: 3px solid var(--ink); border-radius: 8px; background: linear-gradient(#f0c968, #cf9a3a); font: 600 17px/1.3 var(--serif); box-shadow: 0 3px 0 var(--ink); }
+.c-plate::before, .c-plate::after { content: ""; position: absolute; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--ink); left: 7px; }
+.c-plate::after { left: auto; right: 7px; }
+.c-lantern { position: absolute; top: 0; left: 50%; width: 58px; margin-left: -29px; overflow: visible; transform-origin: 50% 0; animation: w-swing 6s ease-in-out infinite; }
+.c-room { position: relative; width: 100%; max-width: 660px; margin: 0 auto -40px; z-index: 1; }
+.c-room .j-model { position: absolute; left: 15%; right: 15%; top: 16.5%; height: 53.5%; margin: 0; }
+.c-room .j-sketch { max-width: 74%; margin: 0 auto; }
+.c-room .j-sketch :is(path, circle) { stroke: #3a2a22; }
+.c-room .j-sketch [fill="#27507a"] { fill: #fbf1da; }
+.c-castle .c-room .j-model button:focus-visible { outline-offset: -4px; }
+.c-label { position: absolute; left: 50%; top: 74%; translate: -50% 0; width: 50%; padding: 7px 10px 8px; border: 2.4px solid var(--ink); border-radius: 7px 9px 6px 8px; background: var(--paper); font: 500 14px/1.35 var(--sans); text-align: center; text-wrap: balance; }
+.c-room-easel { max-width: 580px; }
+.c-room-shopfront { max-width: 480px; }
+.c-canvas { position: absolute; left: 8%; right: 8%; top: 15.2%; height: 49.6%; overflow: hidden; }
+.c-canvas img { object-fit: cover; object-position: top; }
+.c-board { position: absolute; left: 6%; right: 6%; top: 6.4%; height: 16%; display: grid; place-items: center; color: #ffe3a6; font: 600 clamp(26px, 8.4cqw, 42px)/1 var(--serif); letter-spacing: .02em; }
+.c-room { container-type: inline-size; }
+
+/* The record: a sheet hung from the beam above */
+.c-record { position: relative; padding: 32px 36px 36px; border: 3px solid var(--ink); border-radius: 6px 9px 7px 10px; background: radial-gradient(130% 60% at 22% 8%, var(--paper-lit), #fff0 62%), linear-gradient(90deg, #c89a5844, #0000 7% 93%, #c89a5844), var(--paper); box-shadow: 0 5px 0 var(--ink), 0 20px 26px #120b0880; }
+.c-record::before, .c-record::after { content: ""; position: absolute; bottom: 100%; width: 4px; height: 400px; background: repeating-linear-gradient(115deg, #d8b77f 0 5px, #8b6a3c 5px 8px); box-shadow: 0 0 0 1.6px var(--ink); left: 44px; clip-path: inset(0 -3px); }
+.c-record::after { left: auto; right: 44px; }
+.c-bay { overflow: clip; }
+.c-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 15px; }
+.c-status strong { padding: 3px 13px; border: 2.4px solid var(--ink); border-radius: 12px 9px 13px 8px; background: #2f7370; color: #fff6e6; font-weight: 700; }
+.c-status[data-status="Live"] strong { background: #3f6b2f; }
+.c-status[data-status="Prototype in development"] strong { background: #8a4a12; }
+.c-status[data-status="Experimental"] strong { background: #6d3f78; }
+.c-status span { font-weight: 600; color: var(--soft); }
+.c-record h3 { margin: 12px 0 10px; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.08; }
+.c-summary { font-size: 17.5px; line-height: 1.5; }
+.c-record dl { display: grid; gap: 12px; margin-top: 18px; padding-top: 18px; border-top: 2px dashed #2a1d1855; }
+.c-record dt { font: 600 18px/1.3 var(--serif); }
+.c-record dd { font-size: 16px; line-height: 1.5; }
+.c-record h4 { margin: 20px 0 0; font-size: 18px; }
+.c-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; counter-reset: step; font-size: 15px; line-height: 1.3; }
+.c-steps li { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px 6px 9px; border: 2.4px solid var(--ink); border-radius: 9px 7px 10px 6px; background: #e8c987; font-weight: 600; counter-increment: step; }
+.c-steps li::before { content: counter(step); flex: none; width: 27px; height: 27px; border: 2px solid var(--ink); border-radius: 50%; background: #fff6e0; text-align: center; font: 600 15px/23px var(--serif); }
+.c-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.c-links .j-button { gap: 10px; }
+.c-links svg { width: 18px; height: 18px; }
+
+/* The drawing kept in the beam under each room */
+.c-drawer { position: relative; margin-top: -73px; z-index: 2; }
+.c-drawer summary { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; min-height: 50px; margin: 0 auto; padding: 0 24px; border: 3px solid var(--ink); border-radius: 10px; background: linear-gradient(#f0c968, #cf9a3a); font: 600 18px/1.1 var(--serif); box-shadow: 0 4px 0 var(--ink); cursor: pointer; list-style: none; transition: translate .2s var(--ease-spring); }
+.c-drawer summary::-webkit-details-marker { display: none; }
+.c-drawer summary:hover { translate: 0 -2px; }
+.c-drawer summary svg { width: 20px; height: 20px; transition: rotate .25s; }
+.c-drawer[open] summary svg { rotate: 180deg; }
+.c-drawer:not([open]) { margin-bottom: 23px; }
+.c-drawing { max-width: 1180px; margin: 44px auto 56px; padding: 28px 36px 24px; border: 3px solid var(--ink); border-radius: 5px 7px 6px 8px; background: linear-gradient(#ffffff12 1px, #0000 1px) 0 0 / 100% 26px, linear-gradient(90deg, #ffffff12 1px, #0000 1px) 0 0 / 26px 100%, #27507a; color: #f4f8ff; box-shadow: 0 -9px 0 -3px #dbe8fa, 0 -9px 0 0 var(--ink), 0 5px 0 var(--ink), 0 20px 26px #120b0880; animation: c-unroll .5s ease-out; }
+.c-drawing h4 { font-size: 26px; }
+.c-drawing ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 22px 26px; margin-top: 20px; counter-reset: part; }
+.c-drawing li { position: relative; padding: 15px 18px 17px 60px; border: 2px dashed #dbe8fa; border-radius: 12px 8px 13px 9px; background: #1f4368; counter-increment: part; }
+.c-drawing li::before { content: counter(part); position: absolute; left: 15px; top: 15px; width: 32px; height: 32px; border: 2px solid #dbe8fa; border-radius: 50%; text-align: center; font: 600 17px/28px var(--serif); }
+.c-drawing strong { font: 600 20px/1.3 var(--serif); }
+.c-drawing li p { margin-top: 4px; font-size: 16px; line-height: 1.5; }
+.c-source { margin-top: 20px; font-size: 15px; color: #dbe8fa; }
+@keyframes c-unroll { from { clip-path: inset(-12px -6px 92% -6px); } to { clip-path: inset(-12px -6px -34px -6px); } }
+
+@media (min-width: 900px) {
+  .c-bay { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; min-height: 640px; padding: 0 40px; }
+  .c-record { margin: 58px 0 46px; align-self: center; padding: 26px 32px 30px; }
+  .c-record dl { grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+  .c-record dl > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .c-record h4 { margin-top: 16px; }
+  .c-links { margin-top: 20px; }
+  .c-storey[data-side="right"] .c-room { order: 2; }
+  .c-storey[data-side="left"] .c-plate { left: 74px; top: 44px; }
+  .c-storey[data-side="right"] .c-plate { right: 74px; top: 44px; }
+}
+@media (max-width: 899px) {
+  .c-porch { padding: 70px 16px 40px; }
+  .c-bay { padding: 84px 16px 0; }
+  .c-plate { left: 16px; top: 18px; }
+  .c-lantern { left: auto; right: 22px; width: 46px; }
+  .c-record { padding: 26px 20px 28px; margin-bottom: 34px; }
+  .c-record::before { left: 24px; }
+  .c-record::after { right: 24px; }
+  .c-summary { font-size: 17px; }
+  .c-drawer { margin-top: -63px; }
+  .c-drawer:not([open]) { margin-bottom: 13px; }
+  .c-drawing { margin: 36px 12px 40px; padding: 22px 16px 20px; }
+  .c-drawing li { padding-right: 14px; }
+  .c-floor { height: 76px; background-size: 792px 76px; }
+  .c-room { margin-bottom: -20px; }
+  .c-label { top: 71%; width: 68%; padding: 5px 9px 6px; line-height: 1.25; }
+  .c-room:not(.c-room-easel, .c-room-shopfront) { width: calc(100% + 24px); margin-inline: -12px; }
+}
+@media (max-width: 380px) { .c-steps { grid-template-columns: 1fr; } }
+@media (max-width: 350px) {
+  .c-label { top: 68%; width: 78%; font-size: 13.5px; line-height: 1.2; }
+  .c-yard .w-dial { gap: 4px; }
+  .c-yard .w-dial > div:first-child { padding: 0; }
+  .c-yard .w-word { padding: 0 6px; }
+}
+
+@container world (max-aspect-ratio: 1/1) {
+  .c-scene { width: calc(800 * var(--u)); margin-left: calc(-400 * var(--u)); background-image: var(--yard-tall); }
+  .c-yard .w-title { left: 50%; top: 10cqh; width: min(88cqw, 480px); }
+  .c-yard .w-title h1 { font-size: clamp(34px, 10.4cqw, 60px); }
+  .c-yard .w-dial { top: auto; bottom: 12px; left: 12px; }
+  .c-yard .w-clouds { mask-image: none; }
+  .c-yard .w-clouds i { top: calc(130 * var(--u)); }
+  .c-yard .w-clouds i:nth-child(2) { top: calc(60 * var(--u)); }
+  .c-yard .w-clouds i:nth-child(3) { top: calc(190 * var(--u)); }
+}
+
+@keyframes c-nod { 0%, 100% { transform: rotate(-2deg); } 45% { transform: rotate(3deg); } 70% { transform: rotate(1deg) translateY(-1.5px); } }
+@keyframes c-wave { 0%, 58%, 100% { transform: rotate(0); } 64%, 76%, 88% { transform: rotate(24deg); } 70%, 82% { transform: rotate(-6deg); } }
+@keyframes c-drift { 0%, 100% { transform: translateY(4px) rotate(-4deg); } 50% { transform: translateY(-9px) rotate(5deg); } }
+@keyframes c-fly { 0%, 100% { transform: skewY(-4deg); } 50% { transform: skewY(6deg) scaleX(.93); } }

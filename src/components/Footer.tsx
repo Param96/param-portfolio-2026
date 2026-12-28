@@ -582,7 +582,7 @@ export default function Footer() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--amber)]"></span>
               </span>
               <span className={cn("font-inter text-[10px] tracking-widest uppercase flex items-center gap-2", config.muted)}>
-                {timePeriodLabel} — {locationLabel} <span className="opacity-50">//</span> {localTime || "..."} LOCAL
+                {timePeriodLabel}, {locationLabel} <span className="opacity-50">//</span> {localTime || "..."} LOCAL
               </span>
             </div>
             {/* Rotating Quote */}

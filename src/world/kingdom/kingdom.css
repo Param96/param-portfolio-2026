@@ -1,0 +1,105 @@
+/* The kingdom, and its people and animals along the rest of the path. */
+.k-kingdom { padding: 40px 24px 190px; }
+.k-view { position: relative; width: max(min(1500px, 100% + 48px), 780px); left: 50%; translate: -50% 0; aspect-ratio: 1400 / 640; }
+.k-view .j-castle { position: absolute; inset: 0; mask-image: linear-gradient(#000 88%, #0000 99%); }
+.k-live { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.k-flag { transform-box: fill-box; transform-origin: 0 50%; animation: k-fly 3.4s ease-in-out infinite; }
+.k-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: k-flicker 1.3s ease-in-out infinite; }
+.k-flock { animation: k-cross 38s linear infinite; }
+.k-flock path { animation: k-beat .62s ease-in-out infinite alternate; }
+.k-owl { opacity: 0; transition: opacity 3s; }
+:is([data-theme="dusk"], [data-theme="night"]) .k-owl { opacity: 1; }
+.k-flying { transition: opacity 4s; }
+:is([data-theme="dusk"], [data-theme="night"]) .k-flying { opacity: 0; }
+.k-gate { --p: .44; left: 36.6%; bottom: 15%; }
+.k-patrol { --p: .46; left: 55.5%; bottom: 13.4%; }
+:is(.k-gate, .k-patrol) .j-hello { inset: 10% 14% 2%; }
+.k-view .j-rabbit { left: 26%; bottom: 7%; }
+.k-lander-at { position: absolute; inset: 0; pointer-events: none; }
+.k-lander { position: absolute; left: 63%; top: 62.5%; width: 3.4%; overflow: visible; animation: k-visit 26s ease-in-out infinite; }
+
+/* Animals. Each moves one thing, now and then. */
+.k-wild { position: absolute; overflow: visible; pointer-events: none; }
+.k-wild :is(.k-head, .k-tail), .j-cat :is(.k-head, .k-tail, .k-breath) { transform-box: fill-box; }
+.k-eye { transform-box: fill-box; transform-origin: center; animation: w-blink 6.4s infinite; }
+.k-deer { width: 6.6%; min-width: 66px; }
+.k-deer .k-head { transform-origin: 20% 90%; }
+.k-doe { left: 12.5%; bottom: 20%; }
+.k-fawn { left: 20.5%; bottom: 14%; width: 4.6%; min-width: 46px; }
+.k-fox { z-index: 1; right: 24%; bottom: -12px; width: 92px; }
+.k-fox .k-tail { transform-origin: 100% 40%; }
+.k-fox .k-head { transform-origin: 40% 90%; }
+.k-squirrel { width: 46px; }
+.k-squirrel .k-tail { transform-origin: 90% 100%; }
+.k-hedgehog { width: 62px; }
+.k-duck { width: 62px; }
+.k-duck .k-head { transform-origin: 40% 100%; }
+.k-duck-a { left: 14%; top: 42%; }
+.k-duck-b { left: 23%; top: 56%; width: 48px; }
+.k-wild[data-stirred] { translate: calc(var(--dx, 0px) * .3) -9px; }
+.k-hedgehog[data-stirred] { translate: 0 2px; scale: .9 .82; }
+
+.j-cat { position: absolute; z-index: 3; width: 104px; aspect-ratio: 130 / 62; }
+.j-cat svg { width: 100%; height: 100%; overflow: visible; }
+.j-cat .j-hello { inset: -14px 0 0; }
+.j-cat .k-breath { transform-origin: 50% 100%; animation: k-breathe 4.4s ease-in-out infinite; }
+.j-cat .k-tail { transform-origin: 100% 90%; animation: k-wag 6s ease-in-out infinite; }
+.j-cat .k-open, .j-cat[data-awake] .k-shut { display: none; }
+.j-cat[data-awake] .k-open { display: inline; }
+.j-cat .k-head { transform-origin: 40% 100%; transition: transform .5s var(--ease-spring); }
+.j-cat[data-awake] .k-head { transform: translate(3px, -7px) rotate(-5deg); }
+
+/* Along the path */
+.j-crossing .j-bridge { position: absolute; left: 50%; top: -22px; width: 158px; translate: -50% 0; }
+.j-education > .k-hedgehog { left: 58%; bottom: 40px; }
+.j-podium > .k-squirrel { left: 208px; bottom: -34px; }
+.j-yard .j-cat { right: 1%; bottom: -22px; }
+.j-under-blossom { position: relative; left: max(0px, calc(50% - 540px)); margin: -30px 0 -60px; width: 330px; height: 300px; }
+.j-under-blossom .j-alder { position: absolute; left: 20px; bottom: 26px; width: 250px; }
+.j-under-blossom .j-person { --p: .74; left: 122px; bottom: 6px; }
+.j-stretch > :is(.n-lookout, .n-library), .j-yard > .j-rack { display: none; }
+@media (min-width: 1240px) {
+  .j-stretch > .n-lookout, .j-yard > .j-rack { display: block; position: absolute; }
+  .j-stretch > .n-lookout { width: 176px; left: calc(50% - 560px); top: 6px; }
+  }
+@media (min-width: 1400px) {
+  .j-stretch > .n-library { display: block; position: absolute; width: 222px; left: max(6px, calc(50% - 720px)); top: 128px; }
+}
+@media (min-width: 1240px) { .j-yard > .j-rack { width: 220px; left: calc(100% + 20px); bottom: -34px; } }
+
+/* Sir Quillion and his record book */
+.k-keeper { display: grid; grid-template-columns: minmax(0, 1fr) 250px; align-items: end; gap: 40px; max-width: 980px; margin: -62px auto 0; }
+.k-keeper .k-quillon { --p: 1.14; position: relative; grid-area: 1 / 2; justify-self: center; align-self: start; z-index: 4; }
+.k-scroll { position: relative; grid-area: 1 / 1; padding: 26px 34px 30px; border-radius: 22px 18px 24px 17px / 18px 22px 17px 23px; background: var(--paper) radial-gradient(120% 90% at 20% 0, var(--paper-lit) 0, #0000 60%); border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink), 0 18px 28px #10180a4d; }
+.k-scroll h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.1; }
+
+@media (max-width: 899px) {
+  .k-kingdom { padding: 20px 20px 130px; }
+  .k-gate, .k-patrol { --p: .36; }
+  .k-gate { left: 35.4%; }
+  .k-doe, .k-lander, .k-view .j-rabbit { display: none; }
+  .k-fawn { left: 28%; bottom: 15%; }
+  .k-keeper { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: -10px; }
+  .k-keeper .k-quillon { --p: .8; grid-area: auto; }
+  .k-scroll { grid-area: auto; padding: 22px 20px 24px; }
+  .k-duck { width: 46px; }
+  .k-duck-a { left: 8%; } .k-duck-b { left: 21%; width: 36px; }
+  .k-fox { right: 5%; width: 62px; }
+  .j-crossing .j-bridge { width: 108px; top: -12px; }
+  .j-education > .k-hedgehog { left: 12%; bottom: 16px; width: 50px; }
+  .j-podium > .k-squirrel { left: 14%; bottom: -10px; }
+  .j-yard .j-cat { width: 76px; right: 2%; bottom: -30px; }
+  .j-under-blossom { left: 0; margin: 30px 0 -50px; height: 220px; width: 250px; }
+  .j-under-blossom .j-alder { width: 180px; left: 0; }
+  .j-under-blossom .j-person { --p: .58; left: 78px; }
+}
+@keyframes k-fly { 0%, 100% { transform: skewY(-5deg) scaleX(1); } 50% { transform: skewY(7deg) scaleX(.9); } }
+@keyframes k-flicker { 0%, 100% { transform: scale(1); } 30% { transform: scale(.92, 1.12) rotate(-2deg); } 65% { transform: scale(1.06, .93) rotate(2deg); } }
+@keyframes k-cross { 0% { transform: translate(180px, 150px); } 60%, 100% { transform: translate(1330px, 20px); } 0%, 6%, 52%, 100% { opacity: 0; } 12%, 44% { opacity: .75; } }
+@keyframes k-beat { from { transform: scaleY(1); } to { transform: scaleY(-.5); } }
+@keyframes k-visit { 0%, 12% { transform: translate(260px, -240px); opacity: 0; } 20%, 62% { transform: none; opacity: 1; } 24% { transform: translateY(-3px); } 26% { transform: none; } 76%, 100% { transform: translate(-300px, -260px); opacity: 0; } }
+@keyframes k-graze { 0%, 22%, 78%, 100% { transform: none; } 34%, 64% { transform: rotate(74deg); } 48% { transform: rotate(68deg); } }
+@keyframes k-wag { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-7deg); } 90% { transform: rotate(4deg); } }
+@keyframes k-tilt { 0%, 60%, 100% { transform: none; } 68%, 88% { transform: rotate(-9deg); } }
+@keyframes k-dabble { 0%, 62%, 84%, 100% { transform: none; } 68%, 78% { transform: rotate(70deg) translateY(4px); } }
+@keyframes k-breathe { 50% { transform: scaleY(1.05); } }

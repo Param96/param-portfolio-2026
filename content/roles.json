@@ -1,0 +1,85 @@
+[
+  {
+    "id": "daten-and-wissen",
+    "kind": "Internship",
+    "title": "Artificial Intelligence Research Intern",
+    "organisation": "Daten and Wissen",
+    "tenure": "Since 22 December 2026, work from home",
+    "summary": "Working on researching, designing and implementing Artificial Intelligence and Deep Learning algorithms, with a focus on NLP solutions, machine learning optimisation and automated data processing pipelines.",
+    "duties": [
+      "Researching, designing and implementing AI and Deep Learning algorithms.",
+      "Developing NLP solutions for text classification, sentiment analysis and information extraction.",
+      "Evaluating and optimising machine learning and deep learning models.",
+      "Working on large-scale data collection, processing and analysis.",
+      "Implementing automated web scraping and data extraction pipelines using Python and relevant frameworks.",
+      "Developing clean, efficient and production-ready code for AI-driven applications."
+    ]
+  },
+  {
+    "id": "cybersecurity-research",
+    "kind": "Research",
+    "title": "Data Verification Team Lead",
+    "organisation": "Cybersecurity Course Research Initiative",
+    "tenure": "Ongoing",
+    "summary": "I lead data verification in a cybersecurity course research initiative backed by CERT-In. My team and I analysed the course data, found discrepancies between the records and their sources, and resolved them. I also developed AI Verify Agent to support that work.",
+    "focus": [
+      "Data verification",
+      "Team leadership",
+      "Cybersecurity education"
+    ]
+  },
+  {
+    "id": "e-cell",
+    "kind": "Leadership",
+    "title": "Founding President",
+    "organisation": "E-Cell, SVKM's Shri Bhagubhai Mafatlal Polytechnic and College of Engineering",
+    "tenure": "1 year 4 months, as of December 2026",
+    "summary": "Founded and led the college's Entrepreneurship Cell. Built and managed its team, planned and ran entrepreneurship events, and worked with external collaborators.",
+    "focus": [
+      "Team building",
+      "Event planning",
+      "Collaboration"
+    ]
+  },
+  {
+    "id": "meraki",
+    "kind": "Leadership",
+    "title": "General Secretary",
+    "organisation": "Meraki Student Council, SVKM's Shri Bhagubhai Mafatlal Polytechnic and College of Engineering",
+    "tenure": "6 months, currently serving as of December 2026",
+    "summary": "Represent students and coordinate between student representatives, committees and the college administration. Help plan and run events and student initiatives.",
+    "focus": [
+      "Student representation",
+      "Coordination",
+      "Events"
+    ]
+  },
+  {
+    "id": "aspire",
+    "kind": "Programme",
+    "title": "Aspire Leaders Program",
+    "organisation": "Aspire Institute",
+    "tenure": "Completed",
+    "summary": "An international leadership development program focused on strengthening self-awareness, communication, critical thinking, personal growth and leadership capabilities through structured learning experiences and masterclasses.",
+    "focus": [
+      "Self-awareness",
+      "Communication",
+      "Critical thinking",
+      "Leadership"
+    ]
+  },
+  {
+    "id": "yiic",
+    "kind": "Internship",
+    "title": "YIIC 2.0",
+    "organisation": "Scaler School of Technology",
+    "tenure": "Completed",
+    "summary": "An experiential learning and internship program where I explored AI tools, digital marketing strategies, no-code website development, marketing fundamentals and emerging digital technologies. The experience helped me understand how technology, creativity and business strategies come together to build and promote digital products.",
+    "focus": [
+      "AI tools",
+      "Digital marketing",
+      "No-code websites",
+      "Marketing fundamentals"
+    ]
+  }
+]

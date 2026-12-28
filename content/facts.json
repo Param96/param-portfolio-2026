@@ -1,0 +1,127 @@
+{
+  "education": {
+    "degree": "Bachelor of Technology (B.Tech) in Computer Science and Engineering",
+    "institution": "SVKM's Shri Bhagubhai Mafatlal Polytechnic and College of Engineering",
+    "expected": "2028"
+  },
+  "award": {
+    "title": "Top 10 among 1,100+ finalists",
+    "event": "eRaksha"
+  },
+  "interests": [
+    "Artificial intelligence",
+    "Machine learning",
+    "Computer vision",
+    "AI-based educational data verification",
+    "Cybersecurity education and course verification"
+  ],
+  "initiative": {
+    "name": "Cybersecurity Course Research Initiative",
+    "role": "Data Verification Team Lead",
+    "summary": "I lead data verification in a cybersecurity course research initiative backed by CERT-In, the Indian Computer Emergency Response Team.",
+    "scope": "We research, evaluate and verify free and paid courses from different platforms and providers, across cybersecurity domains and from beginner to advanced level. The aim is to make cybersecurity education information more reliable.",
+    "work": "My team and I analysed the course data, found discrepancies between the records and their sources, and resolved them."
+  },
+  "skills": {
+    "ai": {
+      "title": "Artificial Intelligence",
+      "about": "Machine learning systems",
+      "skills": [
+        "Machine Learning",
+        "Deep Learning",
+        "Generative AI",
+        "Agentic AI",
+        "AI Automation",
+        "AI Product Development"
+      ]
+    },
+    "softdev": {
+      "title": "Software Development",
+      "about": "End-to-end architecture",
+      "skills": [
+        "Full Stack Development",
+        "Frontend and Backend",
+        "REST APIs",
+        "Databases",
+        "Software Architecture"
+      ]
+    },
+    "data": {
+      "title": "Data & Analytics",
+      "about": "Insights from data",
+      "skills": [
+        "SQL",
+        "Business Intelligence",
+        "Power BI",
+        "Data Analysis"
+      ]
+    },
+    "aitools": {
+      "title": "AI Tools",
+      "about": "LLMs and workflows",
+      "skills": [
+        "LLM Platforms",
+        "AI Coding Assistants",
+        "AI Wrappers",
+        "Workflow Automation"
+      ]
+    },
+    "cloud": {
+      "title": "Cloud & DevOps",
+      "about": "Deployment",
+      "skills": [
+        "Cloud Native",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "Git",
+        "GitHub"
+      ]
+    },
+    "lead": {
+      "title": "Leadership",
+      "about": "Teams and events",
+      "skills": [
+        "Team Management",
+        "Project Management",
+        "Event Management",
+        "Strategic Planning"
+      ]
+    },
+    "business": {
+      "title": "Business",
+      "about": "Strategy and analysis",
+      "skills": [
+        "Product Strategy",
+        "Business Analysis",
+        "Entrepreneurship",
+        "Startup Development"
+      ]
+    },
+    "design": {
+      "title": "Design",
+      "about": "Creative and user experience",
+      "skills": [
+        "UI/UX Design",
+        "Graphic Design",
+        "Brochure and Marketing Design",
+        "Presentation Design"
+      ]
+    },
+    "research": {
+      "title": "Research",
+      "about": "Questions before answers",
+      "skills": [
+        "Technical Research",
+        "Data Verification",
+        "AI/ML Research"
+      ]
+    }
+  },
+  "now": {
+    "title": "Telling one action from another",
+    "status": "Exploring",
+    "text": "I am exploring computer vision and pose-based video analysis: how human keypoints and movement patterns can help tell different actions apart, and reduce false positives.",
+    "caution": "This is a direction, not a result. There is nothing measured to show yet."
+  }
+}

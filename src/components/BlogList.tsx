@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 
 export default function BlogList({ articles }: { articles: any[] }) {
   const [activeCategory, setActiveCategory] = useState<string>("All");

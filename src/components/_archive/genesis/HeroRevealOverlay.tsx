@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLivingSystemStore } from "@/lib/store";
 
 /**
- * HeroRevealOverlay — Typography that fades in during Scene 7 of the cinematic.
+ * HeroRevealOverlay: Typography that fades in during Scene 7 of the cinematic.
  * 
  * Positioned as a full-viewport overlay, this renders the name, role, and
  * scroll indicator at precise timestamps during the reveal sequence.

@@ -1,3 +1,5 @@
+import { themeAt } from "./hours";
+
 export type AvailabilityStatus = 'Asleep' | 'Available' | 'Deep Work' | 'Winding Down';
 
 export interface FounderPresence {
@@ -49,10 +51,4 @@ export function getFounderPresence(): FounderPresence {
   };
 }
 
-export function getVisitorTimeTheme(): 'day' | 'dawn' | 'dusk' | 'night' {
-  const hours = new Date().getHours();
-  if (hours >= 6 && hours < 12) return 'dawn';
-  if (hours >= 12 && hours < 18) return 'day';
-  if (hours >= 18 && hours < 20) return 'dusk';
-  return 'night';
-}
+export const getVisitorTimeTheme = () => themeAt(new Date().getHours());

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Terminal } from "lucide-react";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 import { projects } from "@/content/projects";
 
 const COLORS = ["#D4A373", "#84A98C", "#52796F"];

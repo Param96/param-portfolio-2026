@@ -1,20 +1,17 @@
 import { NextResponse } from 'next/server';
-import { client } from '@/sanity/lib/client';
-import { REPOSITORY_GALAXY_QUERY } from '@/sanity/lib/queries';
+import { projects } from '@/content/projects';
 
 export async function GET() {
   try {
-    // 1. Fetch Sanity Data (Projects and Tech Stack connections)
-    const projects = await client.fetch(REPOSITORY_GALAXY_QUERY);
-    
-    const activeCount = projects.filter((p: any) => p.status === 'Active').length;
-    const trainingCount = projects.filter((p: any) => p.status === 'Experimental' || p.status === 'In Development').length;
-    const archivedCount = projects.filter((p: any) => p.status === 'Archived').length;
-    
+    // 1. The projects on the site, by how far along they are. Every status counts as one of the three.
+    const archivedCount = projects.filter(({ status }) => /archived/i.test(status)).length;
+    const trainingCount = projects.filter(({ status }) => /experiment|develop|prototype/i.test(status)).length;
+    const activeCount = projects.length - archivedCount - trainingCount;
+
     // 2. Fetch Vercel Deployment Status
-    // Graceful fallback if VERCEL_TOKEN is not provided in env
-    let deploymentStatus = 'Operational';
-    let lastDeployment = new Date().toISOString();
+    // Null means not known. Nothing here is ever made up.
+    let deploymentStatus: string | null = null;
+    let lastDeployment: string | null = null;
     
     if (process.env.VERCEL_TOKEN && process.env.VERCEL_PROJECT_ID) {
       try {
@@ -32,8 +29,7 @@ export async function GET() {
     }
 
     // 3. Fetch GitHub Activity for Param96
-    let recentCommits = 42; 
-    let activeBranches = 7;
+    let recentCommits: number | null = null;
     
     try {
       // Fetch public events for the user without requiring a token
@@ -45,7 +41,8 @@ export async function GET() {
         const ghData = await ghRes.json();
         if (Array.isArray(ghData)) {
           const pushEvents = ghData.filter(event => event.type === 'PushEvent');
-          recentCommits = pushEvents.reduce((acc, event) => acc + (event.payload.commits?.length || 0), 0);
+          // GitHub may leave the commits out of an event. A partial count would be a wrong one.
+          if (pushEvents.every(event => Array.isArray(event.payload.commits))) recentCommits = pushEvents.reduce((acc, event) => acc + event.payload.commits.length, 0);
         }
       } else {
         console.warn("GitHub API fetch returned non-200 status", ghRes.status);
@@ -63,8 +60,7 @@ export async function GET() {
         activeNodes: activeCount,
         trainingNodes: trainingCount,
         archivedNodes: archivedCount,
-        recentCommits,
-        activeBranches
+        recentCommits
       },
       timestamp: new Date().toISOString()
     });

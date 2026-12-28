@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 import { Github, ExternalLink, ChevronDown } from "lucide-react";
 import ProjectVisual from "@/components/ProjectVisual";
 import type { Project } from "@/content/projects";

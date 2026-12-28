@@ -6,9 +6,8 @@ import { BM25 } from "../src/lib/bm25.ts";
 import { knowledge } from "../src/content/knowledge.ts";
 import { roles } from "../src/content/profile.ts";
 import { projects } from "../src/content/projects.ts";
-import { cmsProjects } from "../scripts/cms-projects.ts";
 
-const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "src", "scripts", "data", "public"], {
+const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "src", "scripts", "data", "public", "content"], {
   encoding: "utf8",
 })
   .split("\n")
@@ -22,6 +21,9 @@ const BANNED = [
   /CERT-In[- ](certified|aligned|approved)/i,
   /Google Business Intelligence/i,
   /\bCGPA\b/i,
+  /94\s*%/,
+  // Renamed to Synphi.
+  /\bneuro\b/i,
 ];
 
 function findMatches(patterns) {
@@ -63,9 +65,14 @@ test("the assistant finds the right note for common questions", () => {
     "What is CERT-In's role in the initiative?": "research-initiative",
     "Tell me about the E-Cell president role": "experience-e-cell",
     "What does the Meraki council do?": "experience-meraki",
+    "What is Synphi?": "project-synphi",
+    "What is Himdrishti?": "project-himdrishti",
+    "What does he do at Daten and Wissen?": "experience-daten-and-wissen",
     "What is Jarvis?": "project-jarvis",
     "How does AI Verify Agent work?": "project-ai-verify-agent",
     "Which certifications has he completed?": "certifications",
+    "How can I contact him?": "contact",
+    "What skills does he have?": "skill-branches",
   };
   for (const [question, id] of Object.entries(expected)) {
     const ranked = search.scoreAll(question).sort((a, b) => b.score - a.score).slice(0, 3);
@@ -73,9 +80,13 @@ test("the assistant finds the right note for common questions", () => {
   }
 });
 
-test("project images exist and CMS entries have valid statuses", () => {
+test("project images exist", () => {
   for (const project of projects) if (project.image) assert.ok(fs.existsSync(`public${project.image.src}`), project.slug);
-  const allowed = ["Active", "Archived", "In Development", "Experimental", "Evolving"];
-  for (const entry of cmsProjects) assert.ok(allowed.includes(entry.status), entry.title);
   assert.equal(roles.find((role) => role.id === "e-cell").title, "Founding President");
+});
+
+test("AI Verify Agent is credited to Param, who developed it, and never to the team", () => {
+  assert.match(projects.find((project) => project.slug === "ai-verify-agent").summary, /I developed/);
+  const files = ["src/content/projects.ts", "src/content/profile.ts", "src/content/research.ts", "src/world/library/Halls.tsx", "content/projects.json", "content/roles.json", "content/site.json", "data/knowledge-base.json", "data/knowledge-base-embedded.json"];
+  for (const file of files) assert.doesNotMatch(fs.readFileSync(file, "utf8"), /(developed|built) by (our|the) team|source,? and developed AI Verify Agent|team’s tool/, file);
 });

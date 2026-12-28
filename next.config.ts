@@ -1,10 +1,19 @@
 import type { NextConfig } from "next";
+import AVIF from "./src/lib/avif.json";
+
+// The paintings, sounds and photographs keep their names when they change, so they are kept for a week, not for ever.
+const KEEP = { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" };
 
 const nextConfig: NextConfig = {
   // Resolve metadata (including missing-article checks) before sending HTML.
   htmlLimitedBots: /.*/,
   async redirects() {
     return [
+      // The old picture for shared links, still remembered by places where the site was posted.
+      { source: "/opengraph-image", destination: "/social/home.jpg", permanent: true },
+      // The old editor was here.
+      { source: "/admin/studio/:path*", destination: "/admin", permanent: false },
+      { source: "/blog/travels", destination: "/blog#travels", permanent: false },
       {
         source: "/resume",
         destination: "/resume.pdf",
@@ -29,7 +38,16 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
+    return {
+      // Smaller AVIF copies of some paintings, for browsers that accept them (scripts/world/avif.cjs).
+      beforeFiles: [
+        {
+          source: `/world/:kind(${AVIF.join("|")})-:time(dawn|day|dusk|night).webp`,
+          has: [{ type: "header", key: "accept", value: ".*image/avif.*" }],
+          destination: "/world/avif/:kind-:time.avif",
+        },
+      ],
+      afterFiles: [
       {
         source: "/ingest/static/:path*",
         destination: "https://us-assets.i.posthog.com/static/:path*",
@@ -42,19 +60,24 @@ const nextConfig: NextConfig = {
         source: "/ingest/:path*",
         destination: "https://us.i.posthog.com/:path*",
       },
-    ];
+      ],
+      fallback: [],
+    };
   },
   trailingSlash: false,
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.sanity.io",
-      },
-    ],
+    formats: ["image/avif", "image/webp"],
+    // The higher one is for a photograph that fills the screen.
+    qualities: [75, 85],
   },
   async headers() {
     return [
+      { source: "/world/:path*", headers: [KEEP, { key: "Vary", value: "Accept" }] },
+      { source: "/audio/:path*", headers: [KEEP] },
+      { source: "/:photo(founder-portrait.webp|noise.svg)", headers: [KEEP] },
+      { source: "/project-images/:path*", headers: [KEEP] },
+      { source: "/uploads/:path*", headers: [KEEP] },
+      { source: "/social/:path*", headers: [KEEP] },
       {
         source: "/(.*)",
         headers: [
@@ -69,6 +92,11 @@ const nextConfig: NextConfig = {
           {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
+          },
+          // Nothing here asks for any of these.
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
           },
         ],
       },
@@ -101,15 +129,6 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/sign-up/:path*",
-        headers: [
-          {
-            key: "X-Robots-Tag",
-            value: "noindex, nofollow",
-          },
-        ],
-      },
-      {
-        source: "/studio/:path*",
         headers: [
           {
             key: "X-Robots-Tag",

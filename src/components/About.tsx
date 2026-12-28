@@ -15,7 +15,7 @@ const highlights = [
   {
     icon: Globe,
     title: "Full-Stack Engineering",
-    desc: "React, Next.js, Node.js, Python — end to end",
+    desc: "React, Next.js, Node.js, Python, end to end",
     glowColor: "emerald" as const,
   },
   {
@@ -39,7 +39,7 @@ export default function About() {
         </AnimatedSection>
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* ─── Left Column — Abstract Geometric Visual ─── */}
+          {/* ─── Left Column: Abstract Geometric Visual ─── */}
           <AnimatedSection direction="left" delay={100}>
             <div className="animate-float relative">
               <div className="glass rounded-3xl p-8 aspect-square relative overflow-hidden">
@@ -101,7 +101,7 @@ export default function About() {
                 <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
               </div>
 
-              {/* IBM Certification Badge — overlay at bottom-right */}
+              {/* IBM Certification Badge: overlay at bottom-right */}
               <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 z-10">
                 <div className="glass-strong p-4 md:p-5 rounded-2xl border border-blue-500/30 shadow-[0_0_30px_rgba(59,130,246,0.15)] max-w-[240px]">
                   <div className="flex items-center gap-2 mb-2">
@@ -120,7 +120,7 @@ export default function About() {
             </div>
           </AnimatedSection>
 
-          {/* ─── Right Column — Narrative ─── */}
+          {/* ─── Right Column: Narrative ─── */}
           <div className="space-y-8">
             <AnimatedSection direction="right" delay={150}>
               <h3 className="text-3xl font-bold gradient-text mb-6">

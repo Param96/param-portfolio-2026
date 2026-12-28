@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import posthog from "posthog-js";
+import posthog from "@/lib/track";
 import { ReactNode } from "react";
 
 export function ResearchLink({

@@ -96,7 +96,7 @@ export default function PostSubmitLetter({ isOpen, onClose }: PostSubmitLetterPr
                   Thank you for reaching out. I&apos;ve received your transmission.
                 </p>
                 <p>
-                  I built this space not just as a portfolio, but as a living system—an environment for experimentation, craft, and exploring the strange and interesting edges of technology. Whether you&apos;re building a startup, researching new paradigms, or just saying hi, I appreciate you taking the time to connect.
+                  I built this space not just as a portfolio, but as a living system: an environment for experimentation, craft, and exploring the strange and interesting edges of technology. Whether you&apos;re building a startup, researching new paradigms, or just saying hi, I appreciate you taking the time to connect.
                 </p>
                 <p>
                   I read every message, and I&apos;ll get back to you soon.
@@ -104,7 +104,7 @@ export default function PostSubmitLetter({ isOpen, onClose }: PostSubmitLetterPr
               </div>
 
               <div className="mt-10 font-display text-[#0d1114] text-xl italic">
-                — Param
+                Param
               </div>
             </div>
 

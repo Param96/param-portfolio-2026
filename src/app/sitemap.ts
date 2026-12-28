@@ -1,23 +1,18 @@
+import { PRIVACY_APPROVED, TERMS_APPROVED } from '@/content/terms';
 import { MetadataRoute } from 'next';
-import { client } from '@/sanity/lib/client';
-import { SITEMAP_QUERY } from '@/sanity/lib/queries';
+import { readReports, readShelves, readArticle, readTravels } from '@/content/published';
 import { SITE_URL } from '@/lib/seo';
 
 export const revalidate = 60;
 
-type SitemapDocument = { type: 'blog' | 'research'; slug: string; _updatedAt?: string };
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL;
 
-  // Never inherit the editor's draft perspective or stega annotations.
-  // Fail on CMS errors rather than silently caching an incomplete sitemap.
-  const documents = await client.fetch<SitemapDocument[]>(SITEMAP_QUERY, {}, {
-    perspective: 'published',
-    stega: false,
-    useCdn: false,
-    next: { revalidate },
-  });
+  const documents = [
+    ...await Promise.all((await readShelves()).map(async ({ slug }) => ({ type: 'blog', slug, _updatedAt: (await readArticle(slug))?._updatedAt }))),
+    ...(await readTravels()).map(({ slug, updatedAt }) => ({ type: 'blog/travels', slug, _updatedAt: updatedAt })),
+    ...(await readReports()).map(({ slug, updatedAt }) => ({ type: 'research', slug, _updatedAt: updatedAt })),
+  ];
 
   const staticRoutes = [
     { route: '', priority: 1.0, changeFrequency: 'weekly' as const },
@@ -26,6 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { route: '/blog', priority: 0.8, changeFrequency: 'daily' as const },
     { route: '/ai-lab', priority: 0.7, changeFrequency: 'monthly' as const },
     { route: '/contact', priority: 0.6, changeFrequency: 'monthly' as const },
+    ...(PRIVACY_APPROVED ? [{ route: '/privacy', priority: 0.2, changeFrequency: 'yearly' as const }] : []),
+    ...(TERMS_APPROVED ? [{ route: '/terms', priority: 0.2, changeFrequency: 'yearly' as const }] : []),
   ].map((item) => ({
     url: `${baseUrl}${item.route}`,
     changeFrequency: item.changeFrequency,
