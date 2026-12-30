@@ -6,6 +6,7 @@ import { live } from "../behaviour/live";
 import { Bird, Butterfly } from "../characters/animals";
 import { Zzz } from "../characters/slumber";
 import { LampPost, NestBack, NestFront } from "../environment/props";
+import { whenNear } from "./near";
 
 const ease = (x: number) => x * x * (3 - 2 * x);
 /** The rim of the nest, in the lamp's own drawing units. */
@@ -16,7 +17,7 @@ type Spot = readonly [x: number, y: number];
  * A lamppost, its nest, and the bird that lives there. By day it flies between `perches`; at dusk
  * it comes home and sleeps beside the lamp. `ground` is where it looks for food.
  */
-export default function NestLamp({ seed, perches, ground, className = "" }: { seed: string; perches: readonly Spot[]; ground: Spot; className?: string }) {
+function NestLampDrawn({ seed, perches, ground, className = "" }: { seed: string; perches: readonly Spot[]; ground: Spot; className?: string }) {
   const root = useRef<SVGSVGElement>(null);
   const places = useRef({ perches, ground });
   useEffect(() => {
@@ -85,3 +86,6 @@ export default function NestLamp({ seed, perches, ground, className = "" }: { se
     </svg>
   );
 }
+
+const NestLamp = whenNear(NestLampDrawn);
+export default NestLamp;

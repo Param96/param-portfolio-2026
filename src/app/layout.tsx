@@ -18,7 +18,7 @@ const fraunces = localFont({
 
 const inter = localFont({
   src: "./fonts/inter-latin.woff2",
-  weight: "100 900",
+  weight: "400 700",
   variable: "--font-inter",
   display: "swap",
 });

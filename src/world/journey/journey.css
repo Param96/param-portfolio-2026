@@ -7,7 +7,23 @@
 [data-theme="dawn"] :is(.j-journey, .j-footer) { background-image: url("/world/ground-dawn.webp"); }
 [data-theme="dusk"] :is(.j-journey, .j-footer) { background-image: url("/world/ground-dusk.webp"); background-color: #5d6647; }
 [data-theme="night"] :is(.j-journey, .j-footer) { background-image: url("/world/ground-night.webp"); background-color: #2f5440; --paper: #ebdfc3; --paper-lit: #f5ecd6; }
+/* On the homepage the ground begins below the first screen, so that it does not hold up the paintings there. */
+:root .j-journey.j-path { background: none; }
+.j-path::before { content: ""; position: absolute; inset: max(100svh, 620px) 0 0; background: #5f8f45 url("/world/ground-day.webp") 50% 0 / 1200px; }
+[data-theme="dawn"] .j-path::before { background-image: url("/world/ground-dawn.webp"); }
+[data-theme="dusk"] .j-path::before { background-image: url("/world/ground-dusk.webp"); background-color: #5d6647; }
+[data-theme="night"] .j-path::before { background-image: url("/world/ground-night.webp"); background-color: #2f5440; }
 .j-stretch { position: relative; padding: 96px 24px; overflow: clip; scroll-margin-top: 0; }
+/* Not laid out or painted, and none of its paintings fetched, until it is nearly in view. Until then it is taken to be as high as it was when
+   measured, first on a wide screen and then on a phone; a rough figure is enough, but one far too low brings in what lies beyond it. Padding is not counted.
+   Someone on their way to a place further down gets the whole path at once, or they would be taken to where it was thought to be (lib/arrival.ts). */
+:root:not([data-whole]) :is(.j-path > .j-stretch, [data-home] ~ .j-footer) { content-visibility: auto; contain-intrinsic-block-size: auto var(--high); }
+.j-footer { --high: 640px; }
+#about { --high: 808px; } #kingdom { --high: 878px; } #experience { --high: 3418px; } #education { --high: 458px; } #skills { --high: 928px; } #experiments { --high: 2338px; } #research { --high: 1758px; } #achievements { --high: 828px; } #contact { --high: 778px; }
+@media (max-width: 899px) {
+  .j-footer { --high: 1030px; }
+  #about { --high: 1316px; } #kingdom { --high: 846px; } #experience { --high: 5626px; } #education { --high: 836px; } #skills { --high: 996px; } #experiments { --high: 3886px; } #research { --high: 3036px; } #achievements { --high: 1446px; } #contact { --high: 1056px; }
+}
 /* Weak on purpose: the order of the style files differs between dev and the build, and a thing's own place must win in both. */
 :where(.j-stretch > *) { position: relative; }
 .j-wrap { display: grid; align-items: center; gap: 64px; max-width: 1120px; margin: 0 auto; }
@@ -29,17 +45,23 @@
 .j-track-end .j-track-stones { stroke-linecap: butt; }
 .j-crossing { position: relative; pointer-events: none; }
 .j-crossing-stream { height: 190px; }
-.j-crossing-stream b { position: absolute; inset: 0; background: url("/world/stream-day.webp") 50% 0 / 1630px 190px repeat-x; }
-[data-theme="dawn"] .j-crossing-stream b { background-image: url("/world/stream-dawn.webp"); }
-[data-theme="dusk"] .j-crossing-stream b { background-image: url("/world/stream-dusk.webp"); }
-[data-theme="night"] .j-crossing-stream b { background-image: url("/world/stream-night.webp"); }
+/* Painted on ::before, which is only made, and its picture only fetched, when the crossing is nearly in view. */
+.j-crossing :is(b, i) { content-visibility: auto; }
+.j-crossing :is(b, i)::before { content: ""; position: absolute; inset: 0; }
+.j-crossing-stream b { position: absolute; inset: 0; }
+.j-crossing-stream b::before { background: url("/world/stream-day.webp") 50% 0 / 1630px 190px repeat-x; }
+[data-theme="dawn"] .j-crossing-stream b::before { background-image: url("/world/stream-dawn.webp"); }
+[data-theme="dusk"] .j-crossing-stream b::before { background-image: url("/world/stream-dusk.webp"); }
+[data-theme="night"] .j-crossing-stream b::before { background-image: url("/world/stream-night.webp"); }
 .j-crossing-hedge { height: 118px; }
-.j-crossing-hedge i { position: absolute; bottom: 0; width: calc(50% - 74px); height: 118px; background: url("/world/hedge-day.webp") 100% 100% / 1271px 118px repeat-x; }
+.j-crossing-hedge i { position: absolute; bottom: 0; width: calc(50% - 74px); height: 118px; }
+.j-crossing-hedge i::before { background: url("/world/hedge-day.webp") 100% 100% / 1271px 118px repeat-x; }
 .j-crossing-hedge i:first-of-type { left: 0; border-radius: 0 70px 34px 0 / 0 80px 30px 0; }
-.j-crossing-hedge i:last-of-type { right: 0; border-radius: 70px 0 0 34px / 80px 0 0 30px; background-position: 0 100%; }
-[data-theme="dawn"] .j-crossing-hedge i { background-image: url("/world/hedge-dawn.webp"); }
-[data-theme="dusk"] .j-crossing-hedge i { background-image: url("/world/hedge-dusk.webp"); }
-[data-theme="night"] .j-crossing-hedge i { background-image: url("/world/hedge-night.webp"); }
+.j-crossing-hedge i:last-of-type { right: 0; border-radius: 70px 0 0 34px / 80px 0 0 30px; }
+.j-crossing-hedge i:last-of-type::before { background-position: 0 100%; }
+[data-theme="dawn"] .j-crossing-hedge i::before { background-image: url("/world/hedge-dawn.webp"); }
+[data-theme="dusk"] .j-crossing-hedge i::before { background-image: url("/world/hedge-dusk.webp"); }
+[data-theme="night"] .j-crossing-hedge i::before { background-image: url("/world/hedge-night.webp"); }
 .j-crossing-hedge .j-art { position: absolute; bottom: -10px; width: 210px; }
 .j-crossing-hedge .j-blossom { right: calc(50% + 12px); }
 .j-crossing-hedge .j-alder { left: calc(50% + 12px); }
@@ -421,14 +443,16 @@ h3.j-slip { font-size: 23px; }
 /* One column: people and places move between the pages rather than shrinking beside them. */
 @media (max-width: 899px) {
   .j-journey, .j-footer { --p: .64; background-size: 860px; font-size: 16px; }
+  .j-path::before { background-size: 860px; }
   .j-stretch { padding: 72px 18px; }
   .j-track { --tw: 40px !important; }
   .j-wrap, .j-about .j-wrap, .j-education .j-wrap, .j-contact .j-wrap { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .j-lead { font-size: 18px; }
   .j-crossing-stream { height: 140px; }
-  .j-crossing-stream b { background-size: 1200px 140px; }
+  .j-crossing-stream b::before { background-size: 1200px 140px; }
   .j-crossing-hedge { height: 88px; }
-  .j-crossing-hedge i { width: calc(50% - 48px); height: 88px; background-size: 948px 88px; }
+  .j-crossing-hedge i { width: calc(50% - 48px); height: 88px; }
+  .j-crossing-hedge i::before { background-size: 948px 88px; }
   .j-crossing-hedge .j-art { width: 140px; }
   .j-sign { padding: 18px 28px 22px; }
   .j-about { padding-top: 90px; }

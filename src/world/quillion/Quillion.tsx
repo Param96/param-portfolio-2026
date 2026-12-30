@@ -7,6 +7,7 @@ import { herald, keeper } from "../characters/knights";
 import { Person } from "../characters/Person";
 import { Blanket } from "../characters/slumber";
 import { AFTER_DARK, ASLEEP, LINES, PATH_LINES } from "../home/lines";
+import { whenNear } from "../journey/near";
 import { usePuppet, type Part } from "../journey/puppet";
 import Encounter from "./Encounter";
 import { INVITATION } from "./words";
@@ -36,7 +37,7 @@ interface Props {
  * Sir Quillion, anywhere in the world. Placing him is all a page has to do: the invitation and the chat come with him.
  * The page needs `.world`, its colours (worldColourCss) and journey.css, like everyone else who lives here.
  */
-export default function Quillion({ as = "herald", greeting = INVITATION, flip = false, late, saying, className = "", children }: Props) {
+function QuillionDrawn({ as = "herald", greeting = INVITATION, flip = false, late, saying, className = "", children }: Props) {
   const { look, part } = DRESS[as];
   const { root, puppet } = usePuppet(part, `${as} ${className}`);
   const time = useLivingSystemStore((state) => state.timeOfDayTheme);
@@ -61,3 +62,6 @@ export default function Quillion({ as = "herald", greeting = INVITATION, flip = 
     </div>
   );
 }
+
+const Quillion = whenNear(QuillionDrawn);
+export default Quillion;

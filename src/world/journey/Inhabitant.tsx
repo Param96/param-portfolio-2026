@@ -11,6 +11,7 @@ import { Blanket } from "../characters/slumber";
 import { HABITS, type Habits } from "../behaviour/day";
 import type { Colour } from "../colours";
 import { AFTER_DARK, ASLEEP, PATH_LINES } from "../home/lines";
+import { whenNear } from "./near";
 import { usePuppet, type Part as Puppetry } from "./puppet";
 
 interface Part extends Puppetry { look: Look; name: string; lines: readonly string[]; blanket: [Colour, Colour] }
@@ -62,7 +63,7 @@ interface Props {
 }
 
 /** One of the meadow's people, somewhere along the path. Say hello and they answer. Sir Quillion has a component of his own (quillion/Quillion.tsx). */
-export default function Inhabitant({ who, flip = false, stroll = 0, saying, className = "" }: Props) {
+function InhabitantDrawn({ who, flip = false, stroll = 0, saying, className = "" }: Props) {
   const part: Part = PARTS[who];
   const { look, routine, start, name, lines, blanket } = part;
   const { root, puppet } = usePuppet(part, className, stroll);
@@ -102,3 +103,6 @@ export default function Inhabitant({ who, flip = false, stroll = 0, saying, clas
     </div>
   );
 }
+
+const Inhabitant = whenNear(InhabitantDrawn);
+export default Inhabitant;

@@ -90,7 +90,8 @@ export function usePuppet({ who, routine, start, as, door }: Part, seed: string,
       const now = attending ? "interacting" : day.doing;
       if (now !== doing) {
         doing = now;
-        if (door) way = mark(door.at);
+        // Placed where they stand, nobody is on the way there yet; it is measured when they set off.
+        if (door && !snap) way = mark(door.at);
         const state = stateFor(now, start, as);
         if (snap) person.settle(state); else if (person.state !== state) person.enter(state);
         if (now === "interacting" && !attending && !snap) hail();

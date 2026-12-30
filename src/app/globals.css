@@ -1,4 +1,11 @@
-@import "tailwindcss";
+/* Only the parts of src that the site uses. Left to itself, Tailwind also reads the retired components, the notes and the scripts, and every page waits for their styles.
+   A component taken back into use has to be added here (tests/polish.test.mjs says so if it is forgotten). */
+@import "tailwindcss" source(none);
+@source "../{app,admin,world,content,lib,providers,hooks,data}";
+@source "../components/{Breadcrumbs,Blocks,CustomCursor,PublicLayoutWrapper}.tsx";
+@source "../components/{analytics,blog}";
+@source "../components/global/{LivingSystemProvider,SynestheticAudio}.tsx";
+@source "../components/ui/{OracleRootTrigger,OracleRootTerminal}.tsx";
 @plugin "@tailwindcss/typography";
 
 @theme {

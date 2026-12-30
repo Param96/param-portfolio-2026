@@ -135,6 +135,19 @@
   .w-notes { top: 58px; bottom: auto; z-index: 6; }
 }
 
+/* A phone held upright shows only the middle of the tall scene, so it gets just that (scripts/world/avif.cjs, lib/arrival.ts). */
+@container world (max-aspect-ratio: 5/8) {
+  .w-sky { width: calc(577.5 * var(--u)); margin-left: calc(-288.75 * var(--u)); }
+  [data-theme="dawn"] .w-sky[data-sky="dawn"], .w-sky[data-sky="dawn"][data-keep] { background-image: url("/world/slim-dawn.webp"); }
+  [data-theme="day"] .w-sky[data-sky="day"], .w-sky[data-sky="day"][data-keep] { background-image: url("/world/slim-day.webp"); }
+  [data-theme="dusk"] .w-sky[data-sky="dusk"], .w-sky[data-sky="dusk"][data-keep] { background-image: url("/world/slim-dusk.webp"); }
+  [data-theme="night"] .w-sky[data-sky="night"], .w-sky[data-sky="night"][data-keep] { background-image: url("/world/slim-night.webp"); }
+  [data-theme="dawn"] .w-bough[data-sky="dawn"], .w-bough[data-sky="dawn"][data-keep] { background-image: url("/world/bough-dawn.webp"); }
+  [data-theme="day"] .w-bough[data-sky="day"], .w-bough[data-sky="day"][data-keep] { background-image: url("/world/bough-day.webp"); }
+  [data-theme="dusk"] .w-bough[data-sky="dusk"], .w-bough[data-sky="dusk"][data-keep] { background-image: url("/world/bough-dusk.webp"); }
+  [data-theme="night"] .w-bough[data-sky="night"], .w-bough[data-sky="night"][data-keep] { background-image: url("/world/bough-night.webp"); }
+}
+
 /* Squarer than a laptop: the three on the right bank move in, clear of the round buttons at the edge. */
 @container world (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2) {
   .w-researcher, .w-welcome { margin-left: calc(-78 * var(--u)); }

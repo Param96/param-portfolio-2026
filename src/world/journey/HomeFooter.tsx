@@ -10,6 +10,7 @@ import Haunt from "../kingdom/Haunt";
 import Creature, { Burrow } from "./Creature";
 import { Farewell, Signpost } from "./Farewell";
 import Inhabitant from "./Inhabitant";
+import { Near, useNear } from "./near";
 import NestLamp from "./NestLamp";
 import { Painted, SmallLife, Track, useOnScreen, useStill } from "./scenery";
 import "../world.css";
@@ -24,6 +25,7 @@ const BENCH_PERCHES = [[-118, -84], [-300, -262], [-160, -86]] as const;
 export default function HomeFooter({ resume = false }: { resume?: boolean }) {
   const time = useLivingSystemStore((state) => state.timeOfDayTheme);
   const [ref, onScreen] = useOnScreen<HTMLElement>();
+  const near = useNear(ref);
   const still = useStill();
   const alive = onScreen && !still;
   const [turn, setTurn] = useState(0);
@@ -38,6 +40,7 @@ export default function HomeFooter({ resume = false }: { resume?: boolean }) {
     <footer ref={ref} className="world j-footer" data-paused={!onScreen || undefined} data-still={still || undefined}>
       <style dangerouslySetInnerHTML={{ __html: worldColourCss }} />
       <Track d="M50 0C50 16 44 22 44 38S50 56 49 66" className="j-track-end" />
+      <Near value={near}>
       <SmallLife seed={17} petals={8} />
       <div className="j-footer-scene">
         <div className="j-keep">
@@ -53,6 +56,7 @@ export default function HomeFooter({ resume = false }: { resume?: boolean }) {
         </div>
         <Signpost />
       </div>
+      </Near>
       {resume && <p className="j-take"><a className="j-button" href="/resume.pdf" download="Param_Patel_Resume.pdf">Download my résumé<Download aria-hidden="true" /></a></p>}
       <Farewell quote={QUOTES[Math.floor(turn / 2) % QUOTES.length]} />
       <Grass time={time} running={alive} />

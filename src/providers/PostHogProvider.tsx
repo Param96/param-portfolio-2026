@@ -3,6 +3,7 @@
 import { Suspense, useEffect } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import analytics, { startTracking } from '@/lib/track'
+import { whenFree } from '@/lib/when-free'
 
 function PostHogPageView() {
   const pathname = usePathname()
@@ -41,10 +42,7 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (asked) return
     asked = true
-    const start = () => void load().catch((error) => console.warn('Analytics did not load:', error))
-    const whenFree = () => ('requestIdleCallback' in window ? window.requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 1500))
-    if (document.readyState === 'complete') whenFree()
-    else window.addEventListener('load', whenFree, { once: true })
+    whenFree(() => void load().catch((error) => console.warn('Analytics did not load:', error)))
   }, [])
 
   return (

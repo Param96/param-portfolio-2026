@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useLivingSystemStore } from "@/lib/store";
+import { whenFree } from "@/lib/when-free";
 import { WORLD_TIMES } from "../palette";
 import { PERSPECTIVES, useWorldStore, type Perspective } from "../store";
 import { sound } from "./engine";
@@ -52,8 +53,8 @@ export default function Player({ realm, quiet = false }: { realm: Realm; quiet?:
   const tried = useRef(false);
   useEffect(() => {
     if (quiet || tried.current) return;
-    tried.current = true;
-    void arrive();
+    // Asking the browser starts its sound system, so it waits for a free moment.
+    return whenFree(() => { tried.current = true; void arrive(); });
   }, [quiet, arrive]);
   // Someone who has already said yes is not asked again: it begins with the first thing they press.
   const willing = blocked && wish === "on" && !playing;

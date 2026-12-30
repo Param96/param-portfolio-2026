@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { PRIVACY_SHOWN, TERMS_SHOWN } from "@/content/terms";
 import { AUTHOR_EMAIL, SOCIAL_PROFILES } from "@/lib/seo";
 import { useLivingSystemStore } from "@/lib/store";
+import { whenFree } from "@/lib/when-free";
 
 const PLACE_NAME = { dawn: "Horizon", day: "Meadows", dusk: "Mountains", night: "Star" } as const;
 const SIGNS = [["Home", "/"], ["Research", "/research"], ["Projects", "/projects"], ["AI Lab", "/ai-lab"], ["Blog", "/blog"], ["Contact", "/contact"]] as const;
@@ -29,9 +30,10 @@ export function Farewell({ quote }: { quote: string }) {
   const [clock, setClock] = useState("");
   useEffect(() => {
     const update = () => setClock(new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true }));
-    update();
+    // The first time costs a phone a while, and this is at the very end of the page.
+    const cancel = whenFree(update);
     const timer = window.setInterval(update, 60000);
-    return () => window.clearInterval(timer);
+    return () => { cancel(); window.clearInterval(timer); };
   }, []);
   return (
     <div className="j-farewell">

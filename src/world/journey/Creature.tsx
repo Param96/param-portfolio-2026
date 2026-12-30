@@ -6,6 +6,7 @@ import { live } from "../behaviour/live";
 import { Rabbit } from "../characters/animals";
 import { WILD, type Wild } from "../characters/wildlife";
 import { v } from "../colours";
+import { whenNear } from "./near";
 
 /** How each one gets about: speed in its own widths a second, height of the hop, hops a second. */
 const GAIT = {
@@ -27,7 +28,7 @@ interface Props {
 }
 
 /** An animal that wanders, feeds, goes home at dusk and sleeps there. */
-export default function Creature({ kind, who = kind, className = "", home = [0, 0], roam = [0, 0] }: Props) {
+function CreatureDrawn({ kind, who = kind, className = "", home = [0, 0], roam = [0, 0] }: Props) {
   const drawing = useRef<SVGSVGElement>(null);
   const [homeX, homeY] = home, [roamX, roamY] = roam;
   useEffect(() => {
@@ -72,6 +73,9 @@ export default function Creature({ kind, who = kind, className = "", home = [0, 
   const { box, Drawing } = DRAWN[kind];
   return <svg ref={drawing} className={`${kind === "rabbit" ? "j-rabbit" : `k-${kind}`} k-wild ${className}`} viewBox={box} aria-hidden="true"><Drawing /></svg>;
 }
+
+const Creature = whenNear(CreatureDrawn);
+export default Creature;
 
 /** Where a rabbit lives. */
 export function Burrow({ className = "" }: { className?: string }) {

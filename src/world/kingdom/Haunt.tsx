@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLivingSystemStore } from "@/lib/store";
 import { HABITS, seeded } from "../behaviour/day";
 import { live } from "../behaviour/live";
+import { whenNear } from "../journey/near";
 import { HAUNTINGS, type Spirit } from "./spirits";
 
 const ink = { stroke: "#1d3340", strokeWidth: 2.4, strokeLinejoin: "round", strokeLinecap: "round" } as const;
@@ -73,7 +74,7 @@ export const Runes = () => (
 );
 
 /** A spirit, its light, and a word with it. It exists only between dusk and dawn. */
-export default function Haunt({ who }: { who: Spirit }) {
+function HauntDrawn({ who }: { who: Spirit }) {
   const { label, lines, path, shy } = HAUNTINGS[who], { box, glow, body } = DRAWINGS[who];
   const about = useLivingSystemStore((state) => state.timeOfDayTheme === "night");
   const root = useRef<HTMLDivElement>(null);
@@ -125,3 +126,6 @@ export default function Haunt({ who }: { who: Spirit }) {
     </div>
   );
 }
+
+const Haunt = whenNear(HauntDrawn);
+export default Haunt;

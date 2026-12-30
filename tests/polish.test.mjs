@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import test from "node:test";
-import { SCENES } from "../src/lib/arrival.ts";
+import { ARRIVAL_SCRIPT, SCENES } from "../src/lib/arrival.ts";
 import * as track from "../src/lib/track.ts";
 import { generateProjectsJsonLd, pageMetadata, socialImage } from "../src/lib/seo.ts";
 import { projects } from "../src/content/projects.ts";
@@ -72,4 +72,38 @@ test("the order in which style files load never moves a character or a light", (
 
 test("the ordinary cursor comes back in every window opened over the page", () => {
   assert.match(read("src/app/globals.css"), /\* \{\s+cursor: none !important;\s+\}[^}]*dialog:modal, dialog:modal::backdrop, dialog:modal \* \{ cursor: auto !important; \}/);
+});
+
+test("Tailwind reads every component the site uses, and none of the retired ones", async () => {
+  const { default: ts } = await import("typescript");
+  const [, inUi] = read("src/app/globals.css").match(/components\/ui\/\{([^}]*)\}/), [, loose] = read("src/app/globals.css").match(/components\/\{([A-Z][^}]*)\}/);
+  const listed = (file) => /^src\/components\/(analytics\/|blog\/|global\/(LivingSystemProvider|SynestheticAudio)\.tsx$)/.test(file) || inUi.split(",").some((name) => file === `src/components/ui/${name}.tsx`) || loose.split(",").some((name) => file === `src/components/${name}.tsx`);
+  const find = (from, name) => {
+    const base = name.startsWith("@/") ? `src/${name.slice(2)}` : name.startsWith(".") ? new URL(name, `file:///${from}`).pathname.slice(1) : null;
+    return base && ["", ".ts", ".tsx", "/index.ts", "/index.tsx"].map((end) => base + end).find((file) => /\.tsx?$/.test(file) && existsSync(at(file)));
+  };
+  const seen = new Set(), left = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "src/app"], { cwd: at("."), encoding: "utf8" }).split("\n").filter((file) => /\.tsx?$/.test(file) && existsSync(at(file)));
+  while (left.length) {
+    const file = left.pop();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    for (const { fileName } of ts.preProcessFile(read(file)).importedFiles) { const next = find(file, fileName); if (next) left.push(next); }
+  }
+  const styled = [...seen].filter((file) => file.startsWith("src/components/") && file.endsWith(".tsx") && /className/.test(read(file)));
+  assert.ok(styled.length >= 5);
+  assert.deepEqual(styled.filter((file) => !listed(file)), [], "add it to @source in globals.css");
+});
+
+test("the script that asks for the first painting stands on its own, and asks for the one this screen shows", () => {
+  const ask = (path, innerWidth, innerHeight) => {
+    const asked = [], root = { dataset: { theme: "day" }, setAttribute: (_, value) => { root.dataset.theme = value; } };
+    const document = { documentElement: root, addEventListener() {}, createElement: () => ({}), head: { appendChild: ({ href }) => asked.push(href.replace(/^\/world\/|-\w+\.webp$/g, "")) } };
+    new Function("document", "location", "innerWidth", "innerHeight", ARRIVAL_SCRIPT)(document, { pathname: path }, innerWidth, innerHeight);
+    return asked;
+  };
+  assert.deepEqual(ask("/", 1350, 940), ["wide", "tree"]);
+  assert.deepEqual(ask("/", 820, 1180), ["tall", "tree"]);
+  assert.deepEqual(ask("/", 412, 823), ["slim", "bough"]);
+  assert.deepEqual(ask("/projects", 412, 823), ["yardtall"]);
+  assert.deepEqual(ask("/nowhere", 412, 823), []);
 });

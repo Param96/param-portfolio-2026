@@ -14,6 +14,7 @@ import { WORLD_TIMES } from "../palette";
 import Haunt from "../kingdom/Haunt";
 import { useWorldStore } from "../store";
 import Creature from "./Creature";
+import { Near, useNear, whenNear } from "./near";
 import "../night.css";
 
 /** Size of each painting in scripts/world/places.js. */
@@ -77,11 +78,12 @@ function stir(event: PointerEvent<HTMLElement>) {
 /** One stretch of the path. Its ambient movement stops while it is off screen. */
 export function Stretch({ id, labelledBy, className = "", children }: { id?: string; labelledBy: string; className?: string; children: ReactNode }) {
   const [ref, onScreen] = useOnScreen<HTMLElement>();
+  const near = useNear(ref);
   const still = useStill();
   const gentle = useWorldStore((state) => state.gentle);
   return (
     <section ref={ref} id={id} aria-labelledby={labelledBy} className={`j-stretch ${className}`} data-paused={!onScreen || undefined} data-still={still || undefined} data-gentle={gentle || undefined} onPointerMove={still ? undefined : stir}>
-      {children}
+      <Near value={near}>{children}</Near>
     </section>
   );
 }
@@ -98,9 +100,11 @@ export function Track({ d, className = "" }: { d: string; className?: string }) 
 /** What you cross on the way to the next stretch. The path runs through the middle. */
 export function Crossing({ over, bridge = false, fox = false }: { over: "stream" | "hedge"; bridge?: boolean; fox?: boolean }) {
   const [ref, onScreen] = useOnScreen<HTMLDivElement>();
+  const near = useNear(ref);
   const still = useStill();
   return (
     <div ref={ref} className={`j-crossing j-crossing-${over}`} data-paused={!onScreen || undefined} data-still={still || undefined}>
+      <Near value={near}>
       <Track d="M50 0V100" />
       {over === "stream" && <b />}
       {over === "stream" && <><Creature kind="duck" className="k-duck-a" home={[-1.4, 0.22]} roam={[2, 0.05]} /><Creature kind="duck" className="k-duck-b" home={[-2.6, 0.2]} roam={[2.2, -0.04]} /></>}
@@ -108,6 +112,7 @@ export function Crossing({ over, bridge = false, fox = false }: { over: "stream"
       {over === "stream" ? !bridge && <Light kind="post" x="calc(50% - 62px)" y="26px" after={0.4} flip /> : <Light kind="post" x="calc(50% + 62px)" y="100%" after={0.8} />}
       {fox && <Creature kind="fox" />}
       {over === "hedge" && <><i /><i /><Painted name="blossom" /><Painted name="alder" /></>}
+      </Near>
     </div>
   );
 }
@@ -143,7 +148,7 @@ function Clump({ i }: { i: number }) {
 }
 
 /** A few butterflies by day, fireflies after dark, and petals on the wind. */
-export function SmallLife({ seed = 0, petals = 4 }: { seed?: number; petals?: number }) {
+function SmallLifeDrawn({ seed = 0, petals = 4 }: { seed?: number; petals?: number }) {
   return (
     <div className="j-life" aria-hidden="true">
       {Array.from({ length: 6 }, (_, i) => <div key={i} className="j-clump-at" style={{ left: `${i % 2 ? 72 + ((seed * 7 + i * 5) % 24) : (seed * 5 + i * 4) % 22}%`, top: `${10 + ((seed * 13 + i * 31) % 84)}%`, "--begin": `${-i * 0.9}s` } as CSSProperties}><Clump i={i + seed} /></div>)}
@@ -156,9 +161,10 @@ export function SmallLife({ seed = 0, petals = 4 }: { seed?: number; petals?: nu
     </div>
   );
 }
+export const SmallLife = whenNear(SmallLifeDrawn);
 
 /** The hero's dog, further down the path. */
-export function PathDog({ className = "" }: { className?: string }) {
+function PathDogDrawn({ className = "" }: { className?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const dog = useRef<ReturnType<typeof createDog> | null>(null);
   const [answer, setAnswer] = useState(0);
@@ -183,9 +189,10 @@ export function PathDog({ className = "" }: { className?: string }) {
     </div>
   );
 }
+export const PathDog = whenNear(PathDogDrawn);
 
 /** The workshop cat. Up at dawn, asleep in the sun by day and in the warm by night. */
-export function WorkshopCat() {
+function WorkshopCatDrawn() {
   const root = useRef<HTMLDivElement>(null);
   const [purrs, setPurrs] = useState(0);
   useEffect(() => (root.current ? live(root.current, HABITS.cat, "cat", (_dt, _clock, daily) => daily.arrive()).stop : undefined), []);
@@ -202,3 +209,4 @@ export function WorkshopCat() {
     </div>
   );
 }
+export const WorkshopCat = whenNear(WorkshopCatDrawn);

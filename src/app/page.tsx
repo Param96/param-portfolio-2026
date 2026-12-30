@@ -22,7 +22,7 @@ export default function Home() {
   const websiteJsonLd = [WEBSITE_JSONLD, PROFILE_PAGE_JSONLD];
 
   return (
-    <div className="world j-journey relative">
+    <div className="world j-journey j-path relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
